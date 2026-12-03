@@ -20,57 +20,22 @@ void AShooterPlayerController::BeginPlay()
 
 void AShooterPlayerController::SetupInputComponent()
 {
+	// the base class adds the input mapping contexts, touch controls and the inventory key
 	Super::SetupInputComponent();
 
-	// only add IMCs for local player controllers
+	// only for local player controllers
 	if (IsLocalPlayerController())
 	{
-		// add the input mapping contexts
-		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer()))
-		{
-			for (UInputMappingContext* CurrentContext : DefaultMappingContexts)
-			{
-				Subsystem->AddMappingContext(CurrentContext, 0);
-			}
-
-			// only add these IMCs if we're not using mobile touch input
-			if (!ShouldUseTouchControls())
-			{
-				for (UInputMappingContext* CurrentContext : MobileExcludedMappingContexts)
-				{
-					Subsystem->AddMappingContext(CurrentContext, 0);
-				}
-			}
-		}
-
-		if (ShouldUseTouchControls())
-		{
-			// spawn the mobile controls widget
-			MobileControlsWidget = CreateWidget<UUserWidget>(this, MobileControlsWidgetClass);
-
-			if (MobileControlsWidget)
-			{
-				// add the controls to the player screen
-				MobileControlsWidget->AddToPlayerScreen(0);
-
-			} else {
-
-				UE_LOG(LogEmpty, Error, TEXT("Could not spawn mobile controls widget."));
-
-			}
-		}
-
 		// create the bullet counter widget and add it to the screen
 		BulletCounterUI = CreateWidget<UShooterBulletCounterUI>(this, BulletCounterUIClass);
 
 		if (BulletCounterUI)
 		{
 			BulletCounterUI->AddToPlayerScreen(0);
-
-		} else {
-
+		}
+		else
+		{
 			UE_LOG(LogEmpty, Error, TEXT("Could not spawn bullet counter widget."));
-
 		}
 	}
 }
@@ -172,11 +137,6 @@ void AShooterPlayerController::OnPawnDamaged(float LifePercent)
 	}
 }
 
-bool AShooterPlayerController::ShouldUseTouchControls() const
-{
-	// are we on a mobile platform? Should we force touch?
-	return SVirtualJoystick::ShouldDisplayTouchInterface() || bForceTouchControls;
-}
 
 void AShooterPlayerController::SetTeam(uint8 Team)
 {
