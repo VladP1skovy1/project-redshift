@@ -54,6 +54,36 @@ struct EMPTY_API FBeastAnimationSet
 	TObjectPtr<UAnimSequenceBase> Notice;
 };
 
+/** What the beast does while nothing is happening */
+UENUM(BlueprintType)
+enum class EBeastIdleMovement : uint8
+{
+	/** Stands at its spawn point (walks back there after fleeing/chasing) */
+	Stationary,
+
+	/** Walks to random points within Wander Radius around its spawn point */
+	WanderAroundHome,
+
+	/** Walks to random points inside a Beast Roam Area placed on the level */
+	WanderInArea,
+
+	/** Follows a Beast Patrol Route placed on the level */
+	PatrolRoute
+};
+
+/** Current AI state */
+UENUM(BlueprintType)
+enum class EBeastAIState : uint8
+{
+	/** Doing its idle movement */
+	Idle,
+
+	/** Walking back to its home / area / route */
+	Return,
+
+	Dead
+};
+
 /** One-shot animation slots */
 UENUM(BlueprintType)
 enum class EBeastAnimSlot : uint8

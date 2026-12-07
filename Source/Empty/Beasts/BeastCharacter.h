@@ -15,6 +15,8 @@ class UMaterialInterface;
 class UAnimSequenceBase;
 class AController;
 class UDamageType;
+class ABeastRoamArea;
+class ABeastPatrolRoute;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnBeastDied, ABeastCharacter*, Beast, AController*, Killer);
 
@@ -80,6 +82,56 @@ public:
 
 	UFUNCTION(BlueprintPure, Category="Beast|Movement")
 	bool IsRunning() const { return bRunning; }
+
+	// ---------- Idle movement ----------
+
+	/** What the beast does while nothing is happening */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Idle Movement")
+	EBeastIdleMovement IdleMovement = EBeastIdleMovement::WanderAroundHome;
+
+	/** How far from its spawn point the beast wanders */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Idle Movement", meta=(ClampMin=100, Units="cm", EditCondition="IdleMovement == EBeastIdleMovement::WanderAroundHome", EditConditionHides))
+	float WanderRadius = 800.0f;
+
+	/** Area to wander in. Select the beast on the level and pick a Beast Roam Area actor */
+	UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Beast|Idle Movement", meta=(EditCondition="IdleMovement == EBeastIdleMovement::WanderInArea", EditConditionHides))
+	TObjectPtr<ABeastRoamArea> RoamArea;
+
+	/** Route to follow. Select the beast on the level and pick a Beast Patrol Route actor */
+	UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Beast|Idle Movement", meta=(EditCondition="IdleMovement == EBeastIdleMovement::PatrolRoute", EditConditionHides))
+	TObjectPtr<ABeastPatrolRoute> PatrolRoute;
+
+	/** Pause between wander walks (random between min and max) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Idle Movement", meta=(ClampMin=0, Units="s", EditCondition="IdleMovement == EBeastIdleMovement::WanderAroundHome || IdleMovement == EBeastIdleMovement::WanderInArea", EditConditionHides))
+	float WanderWaitMin = 2.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Idle Movement", meta=(ClampMin=0, Units="s", EditCondition="IdleMovement == EBeastIdleMovement::WanderAroundHome || IdleMovement == EBeastIdleMovement::WanderInArea", EditConditionHides))
+	float WanderWaitMax = 6.0f;
+
+	/** Where the beast was placed / spawned */
+	UFUNCTION(BlueprintPure, Category="Beast|Idle Movement")
+	FVector GetHomeLocation() const { return HomeLocation; }
+
+	UFUNCTION(BlueprintPure, Category="Beast|Idle Movement")
+	FRotator GetHomeRotation() const { return HomeRotation; }
+
+	// ---------- Perception ----------
+
+	/** Distance at which the beast notices the player */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Perception", meta=(ClampMin=0, Units="cm"))
+	float SightRadius = 1500.0f;
+
+	/** Once noticed, the player is seen until this distance (should be a bit bigger than Sight Radius) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Perception", meta=(ClampMin=0, Units="cm"))
+	float LoseSightRadius = 2000.0f;
+
+	/** Field of view: angle from the forward direction to each side (70 = 140 degree cone). 180 = sees all around */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Perception", meta=(ClampMin=1, ClampMax=180, Units="deg"))
+	float VisionHalfAngle = 70.0f;
+
+	/** Called by the AI when the player is spotted / lost from sight */
+	void NotifyTargetSpotted(AActor* Target);
+	void NotifyTargetLost(AActor* Target);
 
 	// ---------- Animation ----------
 
@@ -156,6 +208,14 @@ protected:
 	UFUNCTION(BlueprintImplementableEvent, Category="Beast", meta=(DisplayName="On Death"))
 	void BP_OnDeath(AController* Killer);
 
+	/** The player came into view */
+	UFUNCTION(BlueprintImplementableEvent, Category="Beast", meta=(DisplayName="On Target Spotted"))
+	void BP_OnTargetSpotted(AActor* Target);
+
+	/** The player went out of view */
+	UFUNCTION(BlueprintImplementableEvent, Category="Beast", meta=(DisplayName="On Target Lost"))
+	void BP_OnTargetLost(AActor* Target);
+
 	// ---------- Internals ----------
 
 	bool HasRealMesh() const;
@@ -176,6 +236,8 @@ protected:
 	TObjectPtr<UMaterialInstanceDynamic> PlaceholderMID;
 
 	bool bDead = false;
+	FVector HomeLocation = FVector::ZeroVector;
+	FRotator HomeRotation = FRotator::ZeroRotator;
 	bool bRunning = false;
 
 	// simple animation mode state

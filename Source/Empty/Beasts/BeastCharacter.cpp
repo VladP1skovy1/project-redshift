@@ -1,6 +1,7 @@
 // Base class for all animals and monsters
 
 #include "Beasts/BeastCharacter.h"
+#include "Beasts/AI/BeastAIController.h"
 #include "Combat/HealthComponent.h"
 #include "Loot/LootDropComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -55,6 +56,7 @@ ABeastCharacter::ABeastCharacter(const FObjectInitializer& ObjectInitializer)
 	GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
 
 	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
+	AIControllerClass = ABeastAIController::StaticClass();
 }
 
 void ABeastCharacter::OnConstruction(const FTransform& Transform)
@@ -69,6 +71,9 @@ void ABeastCharacter::BeginPlay()
 	Super::BeginPlay();
 
 	RefreshPlaceholder();
+
+	HomeLocation = GetActorLocation();
+	HomeRotation = GetActorRotation();
 
 	GetCharacterMovement()->RotationRate = FRotator(0.0f, TurnRate, 0.0f);
 	SetRunning(false);
@@ -141,6 +146,16 @@ void ABeastCharacter::SetRunning(bool bRun)
 {
 	bRunning = bRun;
 	GetCharacterMovement()->MaxWalkSpeed = bRun ? RunSpeed : WalkSpeed;
+}
+
+void ABeastCharacter::NotifyTargetSpotted(AActor* Target)
+{
+	BP_OnTargetSpotted(Target);
+}
+
+void ABeastCharacter::NotifyTargetLost(AActor* Target)
+{
+	BP_OnTargetLost(Target);
 }
 
 // ---------------------------------------------------------------------------

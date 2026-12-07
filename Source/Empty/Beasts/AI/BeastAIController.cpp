@@ -1,0 +1,474 @@
+// AI brain for beasts: perception + state machine
+
+#include "Beasts/AI/BeastAIController.h"
+#include "Beasts/BeastCharacter.h"
+#include "Beasts/World/BeastRoamArea.h"
+#include "Beasts/World/BeastPatrolRoute.h"
+#include "Perception/AIPerceptionComponent.h"
+#include "Perception/AISenseConfig_Sight.h"
+#include "Navigation/PathFollowingComponent.h"
+#include "NavigationSystem.h"
+#include "GameFramework/Pawn.h"
+#include "Engine/World.h"
+#include "TimerManager.h"
+#include "DrawDebugHelpers.h"
+#include "HAL/IConsoleManager.h"
+
+static TAutoConsoleVariable<bool> CVarBeastsDebug(
+	TEXT("Beasts.Debug"),
+	false,
+	TEXT("Draw beast AI debug info (state, sight radius, home, movement goal)"),
+	ECVF_Cheat);
+
+ABeastAIController::ABeastAIController(const FObjectInitializer& ObjectInitializer)
+	: Super(ObjectInitializer)
+{
+	PrimaryActorTick.bCanEverTick = true;
+
+	SightConfig = CreateDefaultSubobject<UAISenseConfig_Sight>(TEXT("SightConfig"));
+	SightConfig->SightRadius = 1500.0f;
+	SightConfig->LoseSightRadius = 2000.0f;
+	SightConfig->PeripheralVisionAngleDegrees = 70.0f;
+	SightConfig->DetectionByAffiliation.bDetectEnemies = true;
+	SightConfig->DetectionByAffiliation.bDetectNeutrals = true;
+	SightConfig->DetectionByAffiliation.bDetectFriendlies = true;
+	SightConfig->SetMaxAge(5.0f);
+
+	BeastPerception = CreateDefaultSubobject<UAIPerceptionComponent>(TEXT("Perception"));
+	BeastPerception->ConfigureSense(*SightConfig);
+	BeastPerception->SetDominantSense(SightConfig->GetSenseImplementation());
+	SetPerceptionComponent(*BeastPerception);
+}
+
+void ABeastAIController::OnPossess(APawn* InPawn)
+{
+	Super::OnPossess(InPawn);
+
+	Beast = Cast<ABeastCharacter>(InPawn);
+	if (!Beast)
+	{
+		return;
+	}
+
+	ApplyPerceptionSettings();
+	BeastPerception->OnTargetPerceptionUpdated.AddUniqueDynamic(this, &ABeastAIController::HandleTargetPerceptionUpdated);
+
+	// start a moment later (pawn BeginPlay may not have run yet) and desync beasts from each other
+	State = EBeastAIState::Idle;
+	GetWorldTimerManager().SetTimer(IdleTimer, this, &ABeastAIController::StartIdleBehavior, FMath::FRandRange(0.2f, 1.0f), false);
+}
+
+void ABeastAIController::OnUnPossess()
+{
+	GetWorldTimerManager().ClearTimer(IdleTimer);
+	StopMovement();
+	State = EBeastAIState::Dead;
+	Beast = nullptr;
+
+	Super::OnUnPossess();
+}
+
+void ABeastAIController::ApplyPerceptionSettings()
+{
+	SightConfig->SightRadius = Beast->SightRadius;
+	SightConfig->LoseSightRadius = FMath::Max(Beast->LoseSightRadius, Beast->SightRadius);
+	SightConfig->PeripheralVisionAngleDegrees = Beast->VisionHalfAngle;
+	BeastPerception->ConfigureSense(*SightConfig);
+	BeastPerception->RequestStimuliListenerUpdate();
+}
+
+// ---------------------------------------------------------------------------
+// State machine
+// ---------------------------------------------------------------------------
+
+void ABeastAIController::SetState(EBeastAIState NewState)
+{
+	if (State == NewState)
+	{
+		return;
+	}
+
+	GetWorldTimerManager().ClearTimer(IdleTimer);
+	bIdleWaiting = false;
+	State = NewState;
+}
+
+void ABeastAIController::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+
+	if (!Beast || Beast->IsDead())
+	{
+		return;
+	}
+
+	if (State == EBeastAIState::Idle && GetEffectiveIdleMovement() == EBeastIdleMovement::Stationary)
+	{
+		UpdateStationaryFacing(DeltaSeconds);
+	}
+
+#if ENABLE_DRAW_DEBUG
+	if (CVarBeastsDebug.GetValueOnGameThread())
+	{
+		DrawDebug();
+	}
+#endif
+}
+
+void ABeastAIController::OnMoveCompleted(FAIRequestID RequestID, const FPathFollowingResult& Result)
+{
+	Super::OnMoveCompleted(RequestID, Result);
+
+	// replaced by a new move or stopped on purpose: the new owner of the movement handles it
+	if (Result.IsInterrupted())
+	{
+		return;
+	}
+
+	bHasMoveGoal = false;
+
+	if (!Beast)
+	{
+		return;
+	}
+
+	switch (State)
+	{
+	case EBeastAIState::Idle:
+		// reached the point (or could not): rest a bit and pick the next one
+		if (GetEffectiveIdleMovement() == EBeastIdleMovement::PatrolRoute)
+		{
+			WaitThenContinueIdle(Beast->PatrolRoute->WaitTimeMin, Beast->PatrolRoute->WaitTimeMax);
+		}
+		else if (GetEffectiveIdleMovement() != EBeastIdleMovement::Stationary)
+		{
+			const bool bFailed = !Result.IsSuccess();
+			WaitThenContinueIdle(bFailed ? 0.5f : Beast->WanderWaitMin, bFailed ? 1.0f : Beast->WanderWaitMax);
+		}
+		break;
+
+	case EBeastAIState::Return:
+		SetState(EBeastAIState::Idle);
+		StartIdleBehavior();
+		break;
+
+	default:
+		break;
+	}
+}
+
+bool ABeastAIController::MoveTo(const FVector& Location, float AcceptanceRadius)
+{
+	const EPathFollowingRequestResult::Type Request = MoveToLocation(Location, AcceptanceRadius, true, true, true, false);
+
+	bHasMoveGoal = Request == EPathFollowingRequestResult::RequestSuccessful;
+	MoveGoal = Location;
+
+	return Request != EPathFollowingRequestResult::Failed;
+}
+
+// ---------------------------------------------------------------------------
+// Idle
+// ---------------------------------------------------------------------------
+
+EBeastIdleMovement ABeastAIController::GetEffectiveIdleMovement() const
+{
+	if (!Beast)
+	{
+		return EBeastIdleMovement::Stationary;
+	}
+
+	// missing area / route: fall back to wandering around home
+	switch (Beast->IdleMovement)
+	{
+	case EBeastIdleMovement::WanderInArea:
+		return Beast->RoamArea ? EBeastIdleMovement::WanderInArea : EBeastIdleMovement::WanderAroundHome;
+
+	case EBeastIdleMovement::PatrolRoute:
+		return Beast->PatrolRoute && Beast->PatrolRoute->GetNumPoints() > 0 ? EBeastIdleMovement::PatrolRoute : EBeastIdleMovement::WanderAroundHome;
+
+	default:
+		return Beast->IdleMovement;
+	}
+}
+
+void ABeastAIController::StartIdleBehavior()
+{
+	if (!Beast || Beast->IsDead())
+	{
+		return;
+	}
+
+	SetState(EBeastAIState::Idle);
+	Beast->SetRunning(false);
+
+	// start the patrol from the closest point
+	if (GetEffectiveIdleMovement() == EBeastIdleMovement::PatrolRoute)
+	{
+		PatrolIndex = Beast->PatrolRoute->FindClosestPoint(Beast->GetActorLocation()) - 1;
+		PatrolDirection = 1;
+	}
+
+	ContinueIdle();
+}
+
+void ABeastAIController::WaitThenContinueIdle(float MinTime, float MaxTime)
+{
+	bIdleWaiting = true;
+	const float Delay = FMath::Max(0.05f, FMath::FRandRange(MinTime, FMath::Max(MinTime, MaxTime)));
+	GetWorldTimerManager().SetTimer(IdleTimer, this, &ABeastAIController::ContinueIdle, Delay, false);
+}
+
+void ABeastAIController::ContinueIdle()
+{
+	bIdleWaiting = false;
+
+	if (!Beast || State != EBeastAIState::Idle)
+	{
+		return;
+	}
+
+	switch (GetEffectiveIdleMovement())
+	{
+	case EBeastIdleMovement::Stationary:
+		// walk back to the spawn point if pushed away, otherwise just stand
+		if (FVector::Dist2D(Beast->GetActorLocation(), Beast->GetHomeLocation()) > 100.0f)
+		{
+			MoveTo(Beast->GetHomeLocation(), 30.0f);
+		}
+		break;
+
+	case EBeastIdleMovement::WanderAroundHome:
+	case EBeastIdleMovement::WanderInArea:
+		{
+			FVector Point;
+			if (PickWanderPoint(Point) && MoveTo(Point))
+			{
+				break;
+			}
+
+			// no valid point (no nav mesh?): try again later
+			WaitThenContinueIdle(1.0f, 2.0f);
+		}
+		break;
+
+	case EBeastIdleMovement::PatrolRoute:
+		MoveToNextPatrolPoint();
+		break;
+	}
+}
+
+bool ABeastAIController::PickWanderPoint(FVector& OutLocation) const
+{
+	if (GetEffectiveIdleMovement() == EBeastIdleMovement::WanderInArea)
+	{
+		return Beast->RoamArea->GetRandomPoint(OutLocation);
+	}
+
+	const UNavigationSystemV1* NavSys = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+	if (!NavSys)
+	{
+		return false;
+	}
+
+	FNavLocation NavLocation;
+	if (NavSys->GetRandomReachablePointInRadius(Beast->GetHomeLocation(), Beast->WanderRadius, NavLocation))
+	{
+		OutLocation = NavLocation.Location;
+		return true;
+	}
+
+	return false;
+}
+
+void ABeastAIController::MoveToNextPatrolPoint()
+{
+	ABeastPatrolRoute* Route = Beast->PatrolRoute;
+
+	PatrolIndex = PatrolIndex < 0 ? 0 : Route->GetNextIndex(PatrolIndex, PatrolDirection);
+
+	if (!MoveTo(Route->GetPoint(PatrolIndex)))
+	{
+		WaitThenContinueIdle(1.0f, 2.0f);
+	}
+}
+
+void ABeastAIController::UpdateStationaryFacing(float DeltaSeconds)
+{
+	// standing at home: slowly turn back to the placed rotation
+	if (bHasMoveGoal || Beast->GetVelocity().SizeSquared2D() > 25.0f)
+	{
+		return;
+	}
+
+	const FRotator Current = Beast->GetActorRotation();
+	const FRotator Wanted(Current.Pitch, Beast->GetHomeRotation().Yaw, Current.Roll);
+	if (!Current.Equals(Wanted, 1.0f))
+	{
+		Beast->SetActorRotation(FMath::RInterpConstantTo(Current, Wanted, DeltaSeconds, Beast->TurnRate * 0.5f));
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Returning
+// ---------------------------------------------------------------------------
+
+void ABeastAIController::ReturnToIdle()
+{
+	if (!Beast || Beast->IsDead())
+	{
+		return;
+	}
+
+	FVector Point;
+	if (GetReturnPoint(Point))
+	{
+		SetState(EBeastAIState::Return);
+		Beast->SetRunning(false);
+		if (MoveTo(Point, 80.0f))
+		{
+			return;
+		}
+	}
+
+	// already in its zone (or no way back): just continue the idle behavior
+	StartIdleBehavior();
+}
+
+bool ABeastAIController::GetReturnPoint(FVector& OutLocation)
+{
+	const FVector Location = Beast->GetActorLocation();
+
+	switch (GetEffectiveIdleMovement())
+	{
+	case EBeastIdleMovement::Stationary:
+		OutLocation = Beast->GetHomeLocation();
+		return FVector::Dist2D(Location, OutLocation) > 100.0f;
+
+	case EBeastIdleMovement::WanderAroundHome:
+		OutLocation = Beast->GetHomeLocation();
+		return FVector::Dist2D(Location, OutLocation) > Beast->WanderRadius;
+
+	case EBeastIdleMovement::WanderInArea:
+		return !Beast->RoamArea->ContainsLocation(Location) && Beast->RoamArea->GetRandomPoint(OutLocation);
+
+	case EBeastIdleMovement::PatrolRoute:
+		{
+			const int32 Closest = Beast->PatrolRoute->FindClosestPoint(Location);
+			OutLocation = Beast->PatrolRoute->GetPoint(Closest);
+			return FVector::Dist2D(Location, OutLocation) > 150.0f;
+		}
+	}
+
+	return false;
+}
+
+// ---------------------------------------------------------------------------
+// Perception
+// ---------------------------------------------------------------------------
+
+void ABeastAIController::HandleTargetPerceptionUpdated(AActor* Actor, FAIStimulus Stimulus)
+{
+	if (!Beast || Beast->IsDead())
+	{
+		return;
+	}
+
+	// only the player matters (not other beasts, props, etc.)
+	const APawn* SeenPawn = Cast<APawn>(Actor);
+	if (!SeenPawn || !SeenPawn->IsPlayerControlled())
+	{
+		return;
+	}
+
+	if (Stimulus.WasSuccessfullySensed())
+	{
+		const bool bNewlySpotted = !bTargetVisible || Target.Get() != Actor;
+
+		Target = Actor;
+		bTargetVisible = true;
+		LastKnownTargetLocation = Actor->GetActorLocation();
+		LastSeenTime = GetWorld()->GetTimeSeconds();
+
+		if (bNewlySpotted)
+		{
+			OnTargetSpotted(Actor);
+		}
+	}
+	else if (Target.Get() == Actor && bTargetVisible)
+	{
+		bTargetVisible = false;
+		LastKnownTargetLocation = Stimulus.StimulusLocation;
+		LastSeenTime = GetWorld()->GetTimeSeconds();
+
+		OnTargetLost(Actor);
+	}
+}
+
+void ABeastAIController::OnTargetSpotted(AActor* NewTarget)
+{
+	Beast->NotifyTargetSpotted(NewTarget);
+}
+
+void ABeastAIController::OnTargetLost(AActor* LostTarget)
+{
+	Beast->NotifyTargetLost(LostTarget);
+}
+
+// ---------------------------------------------------------------------------
+// Debug
+// ---------------------------------------------------------------------------
+
+void ABeastAIController::DrawDebug() const
+{
+#if ENABLE_DRAW_DEBUG
+	const UWorld* World = GetWorld();
+	const FVector Location = Beast->GetActorLocation();
+	const FVector Forward = Beast->GetActorForwardVector();
+
+	// state text
+	const UEnum* StateEnum = StaticEnum<EBeastAIState>();
+	FString Text = StateEnum->GetNameStringByValue(static_cast<int64>(State));
+	if (bIdleWaiting)
+	{
+		Text += TEXT(" (waiting)");
+	}
+	if (bTargetVisible)
+	{
+		Text += TEXT("\nSEES PLAYER");
+	}
+	DrawDebugString(World, Location + FVector(0.0f, 0.0f, 130.0f), Text, nullptr, bTargetVisible ? FColor::Red : FColor::White, 0.0f, true, 1.2f);
+
+	// sight radius and field of view
+	const FColor SightColor = bTargetVisible ? FColor::Red : FColor::Yellow;
+	DrawDebugCircle(World, Location, Beast->SightRadius, 48, SightColor, false, -1.0f, 0, 2.0f, FVector::ForwardVector, FVector::RightVector, false);
+	if (Beast->VisionHalfAngle < 180.0f)
+	{
+		const FVector Left = Forward.RotateAngleAxis(-Beast->VisionHalfAngle, FVector::UpVector);
+		const FVector Right = Forward.RotateAngleAxis(Beast->VisionHalfAngle, FVector::UpVector);
+		DrawDebugLine(World, Location, Location + Left * Beast->SightRadius, SightColor, false, -1.0f, 0, 2.0f);
+		DrawDebugLine(World, Location, Location + Right * Beast->SightRadius, SightColor, false, -1.0f, 0, 2.0f);
+	}
+
+	// home and wander radius
+	const FVector Home = Beast->GetHomeLocation();
+	DrawDebugSphere(World, Home, 25.0f, 8, FColor::Green, false, -1.0f, 0, 2.0f);
+	if (GetEffectiveIdleMovement() == EBeastIdleMovement::WanderAroundHome)
+	{
+		DrawDebugCircle(World, Home, Beast->WanderRadius, 48, FColor::Green, false, -1.0f, 0, 2.0f, FVector::ForwardVector, FVector::RightVector, false);
+	}
+
+	// current movement goal
+	if (bHasMoveGoal)
+	{
+		DrawDebugLine(World, Location, MoveGoal, FColor::Cyan, false, -1.0f, 0, 2.0f);
+		DrawDebugSphere(World, MoveGoal, 20.0f, 8, FColor::Cyan, false, -1.0f, 0, 2.0f);
+	}
+
+	// last known player position
+	if (Target.IsValid() && !bTargetVisible)
+	{
+		DrawDebugSphere(World, LastKnownTargetLocation, 30.0f, 8, FColor::Orange, false, -1.0f, 0, 2.0f);
+	}
+#endif
+}
