@@ -121,7 +121,7 @@ float UHealthComponent::ApplyHealthDamage(float Amount, AController* InstigatedB
 		{
 			bDead = true;
 			UpdateRegenTick();
-			OnDeath.Broadcast(this, InstigatedBy, DamageCauser);
+			BroadcastDeath(InstigatedBy, DamageCauser);
 		}
 	}
 
@@ -150,7 +150,7 @@ void UHealthComponent::Kill(AController* Killer, AActor* DamageCauser)
 	SetHealthInternal(0.0f);
 	bDead = true;
 	UpdateRegenTick();
-	OnDeath.Broadcast(this, Killer, DamageCauser);
+	BroadcastDeath(Killer, DamageCauser);
 }
 
 void UHealthComponent::Revive(float HealthFraction)
@@ -203,4 +203,12 @@ void UHealthComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActo
 		const float RegenCap = MaxHealth * RegenMaxFraction;
 		SetHealthInternal(FMath::Min(Health + RegenPerSecond * DeltaTime, FMath::Max(Health, RegenCap)));
 	}
+}
+
+void UHealthComponent::BroadcastDeath(AController* Killer, AActor* DamageCauser)
+{
+	// native listeners first: a Blueprint OnDeath handler may destroy the actor,
+	// and destroyed components no longer receive dynamic delegate calls
+	OnDeathNative.Broadcast(this, Killer, DamageCauser);
+	OnDeath.Broadcast(this, Killer, DamageCauser);
 }

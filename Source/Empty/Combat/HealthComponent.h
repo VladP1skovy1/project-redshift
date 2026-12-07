@@ -14,6 +14,9 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_FiveParams(FOnHealthDamaged, UHealthComponent
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnHealthChanged, UHealthComponent*, HealthComponent, float, NewHealth, float, Delta);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnHealthDeath, UHealthComponent*, HealthComponent, AController*, Killer, AActor*, DamageCauser);
 
+/** C++ only death event, always broadcast BEFORE the Blueprint OnDeath (so loot etc. runs even if BP destroys the actor) */
+DECLARE_MULTICAST_DELEGATE_ThreeParams(FOnHealthDeathNative, UHealthComponent*, AController*, AActor*);
+
 /**
  *  Reusable hit point container.
  *  Listens to the owner's OnTakeAnyDamage / OnTakePointDamage, so anything that calls
@@ -89,6 +92,9 @@ public:
 	UPROPERTY(BlueprintAssignable, Category="Health")
 	FOnHealthDeath OnDeath;
 
+	/** C++ listeners (loot, AI, beast death handling). Fired before OnDeath */
+	FOnHealthDeathNative OnDeathNative;
+
 	// ---------- API ----------
 
 	/** Applies damage directly (bypasses the actor damage pipeline). Returns damage actually dealt */
@@ -147,6 +153,7 @@ protected:
 	float ComputeDamage(float RawDamage, const UDamageType* DamageType) const;
 	void SetHealthInternal(float NewHealth);
 	void UpdateRegenTick();
+	void BroadcastDeath(AController* Killer, AActor* DamageCauser);
 
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="Health")
 	float Health = 0.0f;
