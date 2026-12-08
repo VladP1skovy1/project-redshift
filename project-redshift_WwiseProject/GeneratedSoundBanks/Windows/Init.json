@@ -68,6 +68,12 @@
         "GUID": "{FAD9830B-2E8C-4448-8EBC-1CEB19E99504}"
        },
        {
+        "Id": "2195636714",
+        "Name": "Dirt",
+        "ObjectPath": "\\Switches\\Default Work Unit\\Footsteps_SurfaceMaterial\\Dirt",
+        "GUID": "{4EBE515E-EF2D-4D0E-B012-B92DC4FF3D23}"
+       },
+       {
         "Id": "2473969246",
         "Name": "Metal",
         "ObjectPath": "\\Switches\\Default Work Unit\\Footsteps_SurfaceMaterial\\Metal",
@@ -90,6 +96,6 @@
     ]
    }
   ],
-  "FileHash": "{93BA72A2-F7CF-1B6F-96B9-BC12B7C2238C}"
+  "FileHash": "{68D1DE8A-CB9B-600C-1A14-D1008BF24068}"
  }
 }
