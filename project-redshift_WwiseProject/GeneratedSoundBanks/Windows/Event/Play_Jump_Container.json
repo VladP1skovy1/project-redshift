@@ -10,19 +10,19 @@
     "Type": "Event",
     "GUID": "{F2EA7C41-EA27-4AA4-962F-0A6FFBAE93D0}",
     "Language": "SFX",
-    "Hash": "{9DDDC500-33E0-675E-76C7-4B81DFFF8067}",
+    "Hash": "{DC2EC4F7-DAC5-D4CF-13E2-0541A4AB9B21}",
     "ObjectPath": "Play_Jump_Container",
     "ShortName": "Play_Jump_Container",
     "Path": "Event/Play_Jump_Container.bnk",
     "Media": [
      {
-      "Id": "1048744929",
+      "Id": "365832158",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Loose",
-      "ShortName": "real-wet-fart.wav",
-      "Path": "Media/1048744929.wem",
-      "CachePath": "85/{858C44C4-7180-34D1-2D37-76BE9FA16F32}.wem"
+      "ShortName": "678839__cartchaos__jump.wav",
+      "Path": "Media/365832158.wem",
+      "CachePath": "B0/{B031F12D-96E9-38E4-E5EB-CCC1F95AE8D1}.wem"
      }
     ],
     "Events": [
@@ -32,17 +32,17 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Jump_Container",
       "GUID": "{F2EA7C41-EA27-4AA4-962F-0A6FFBAE93D0}",
       "DurationType": "OneShot",
-      "DurationMin": "0.7489403",
-      "DurationMax": "0.7489403",
+      "DurationMin": "0.31622148",
+      "DurationMax": "0.34484193",
       "MediaRefs": [
        {
-        "Id": "1048744929"
+        "Id": "365832158"
        }
       ]
      }
     ]
    }
   ],
-  "FileHash": "{97E03535-5D23-AF71-D9CC-F2FA0FE3DB21}"
+  "FileHash": "{2143B87A-310A-EC11-80AB-7D126E1669CD}"
  }
 }

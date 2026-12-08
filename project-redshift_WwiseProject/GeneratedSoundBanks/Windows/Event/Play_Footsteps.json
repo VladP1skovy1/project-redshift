@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{0EF5244B-4869-423A-8023-96794E7E4B76}",
     "Language": "SFX",
-    "Hash": "{12548FE0-2F44-BDD7-94B9-BA9110434F5A}",
+    "Hash": "{901BDA56-916C-8EB9-B6B9-91DE9E073FAD}",
     "ObjectPath": "Play_Footsteps",
     "ShortName": "Play_Footsteps",
     "Path": "Event/Play_Footsteps.bnk",
@@ -194,6 +194,6 @@
     ]
    }
   ],
-  "FileHash": "{5118AF38-6F76-E6F5-6E93-9EB3FBA2BF76}"
+  "FileHash": "{C3006C57-BE06-05B8-CE5D-B68ABFF0CCBC}"
  }
 }
