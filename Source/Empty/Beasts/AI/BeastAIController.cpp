@@ -8,6 +8,7 @@
 #include "Perception/AISenseConfig_Sight.h"
 #include "Navigation/PathFollowingComponent.h"
 #include "NavigationSystem.h"
+#include "NavigationPath.h"
 #include "GameFramework/Pawn.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
@@ -107,6 +108,11 @@ void ABeastAIController::Tick(float DeltaSeconds)
 		UpdateStationaryFacing(DeltaSeconds);
 	}
 
+	if (State == EBeastAIState::Flee)
+	{
+		UpdateFlee();
+	}
+
 #if ENABLE_DRAW_DEBUG
 	if (CVarBeastsDebug.GetValueOnGameThread())
 	{
@@ -150,6 +156,14 @@ void ABeastAIController::OnMoveCompleted(FAIRequestID RequestID, const FPathFoll
 	case EBeastAIState::Return:
 		SetState(EBeastAIState::Idle);
 		StartIdleBehavior();
+		break;
+
+	case EBeastAIState::Flee:
+		// reached the flee point: keep running if the player is still close, otherwise wait to calm down
+		if (IsThreatTooClose() || !Result.IsSuccess())
+		{
+			FleeFurther();
+		}
 		break;
 
 	default:
@@ -320,6 +334,10 @@ void ABeastAIController::ReturnToIdle()
 		return;
 	}
 
+	// stop running wherever we were going
+	StopMovement();
+	bHasMoveGoal = false;
+
 	FVector Point;
 	if (GetReturnPoint(Point))
 	{
@@ -361,6 +379,199 @@ bool ABeastAIController::GetReturnPoint(FVector& OutLocation)
 	}
 
 	return false;
+}
+
+// ---------------------------------------------------------------------------
+// Fleeing
+// ---------------------------------------------------------------------------
+
+void ABeastAIController::HandleBeastDamaged(AActor* Attacker)
+{
+	if (!Beast || Beast->IsDead())
+	{
+		return;
+	}
+
+	// remember who hit us even if we could not see them
+	if (APawn* AttackerPawn = Cast<APawn>(Attacker); AttackerPawn && AttackerPawn->IsPlayerControlled())
+	{
+		Target = Attacker;
+		LastKnownTargetLocation = Attacker->GetActorLocation();
+	}
+
+	switch (Beast->Temperament)
+	{
+	case EBeastTemperament::Skittish:
+	case EBeastTemperament::Passive:
+		StartFlee(Attacker);
+		break;
+
+	default:
+		// Defensive / Aggressive: fighting back comes in the next step
+		break;
+	}
+}
+
+void ABeastAIController::StartFlee(AActor* From)
+{
+	if (!Beast || Beast->IsDead())
+	{
+		return;
+	}
+
+	if (From)
+	{
+		Threat = From;
+		LastThreatLocation = From->GetActorLocation();
+	}
+	else if (!Threat.IsValid())
+	{
+		// unknown attacker: just run forward
+		LastThreatLocation = Beast->GetActorLocation() - Beast->GetActorForwardVector() * 100.0f;
+	}
+
+	LastScareTime = GetWorld()->GetTimeSeconds();
+
+	// already running: only pick a new direction if the threat is close
+	if (State == EBeastAIState::Flee)
+	{
+		if (IsThreatTooClose())
+		{
+			FleeFurther();
+		}
+		return;
+	}
+
+	SetState(EBeastAIState::Flee);
+	Beast->SetRunning(true);
+	FleeFurther();
+}
+
+FVector ABeastAIController::GetThreatLocation() const
+{
+	return Threat.IsValid() ? Threat->GetActorLocation() : LastThreatLocation;
+}
+
+bool ABeastAIController::IsThreatTooClose() const
+{
+	return FVector::Dist2D(Beast->GetActorLocation(), GetThreatLocation()) < Beast->FleeSafeDistance;
+}
+
+void ABeastAIController::FleeFurther()
+{
+	LastThreatLocation = GetThreatLocation();
+	NextFleeRepickTime = GetWorld()->GetTimeSeconds() + 0.75f;
+
+	FVector Point;
+	if (PickFleePoint(LastThreatLocation, Point) && MoveTo(Point, 50.0f))
+	{
+		return;
+	}
+
+	// cornered: stay put, try again shortly (UpdateFlee)
+	StopMovement();
+	bHasMoveGoal = false;
+}
+
+void ABeastAIController::UpdateFlee()
+{
+	const float Now = GetWorld()->GetTimeSeconds();
+
+	// skittish beasts stay scared while they can see the player
+	if (Beast->Temperament == EBeastTemperament::Skittish && bTargetVisible)
+	{
+		LastScareTime = Now;
+	}
+
+	// calmed down: walk back home
+	if (Now - LastScareTime > Beast->FleeCalmDownTime && !IsThreatTooClose())
+	{
+		ReturnToIdle();
+		return;
+	}
+
+	// re-check the direction from time to time: the player may cut us off
+	if (Now >= NextFleeRepickTime)
+	{
+		const FVector ThreatNow = GetThreatLocation();
+		const bool bThreatMoved = FVector::Dist2D(ThreatNow, LastThreatLocation) > 300.0f;
+		const bool bGoalTowardsThreat = bHasMoveGoal
+			&& FVector::Dist2D(MoveGoal, ThreatNow) < FVector::Dist2D(Beast->GetActorLocation(), ThreatNow);
+
+		if (IsThreatTooClose() && (!bHasMoveGoal || bThreatMoved || bGoalTowardsThreat))
+		{
+			FleeFurther();
+		}
+		else
+		{
+			NextFleeRepickTime = Now + 0.75f;
+		}
+	}
+}
+
+bool ABeastAIController::PickFleePoint(const FVector& ThreatLocation, FVector& OutLocation) const
+{
+	const UNavigationSystemV1* NavSys = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+	if (!NavSys)
+	{
+		return false;
+	}
+
+	const FVector Location = Beast->GetActorLocation();
+	FVector Away = (Location - ThreatLocation).GetSafeNormal2D();
+	if (Away.IsNearlyZero())
+	{
+		Away = -Beast->GetActorForwardVector();
+	}
+
+	// straight away first, then gradually wider angles (walls, cliffs...)
+	static const float Angles[] = { 0.0f, 25.0f, -25.0f, 50.0f, -50.0f, 80.0f, -80.0f, 115.0f, -115.0f };
+
+	for (const float Angle : Angles)
+	{
+		const FVector Direction = Away.RotateAngleAxis(Angle + FMath::FRandRange(-10.0f, 10.0f), FVector::UpVector);
+		const FVector Candidate = Location + Direction * Beast->FleeDistance;
+
+		FNavLocation NavLocation;
+		if (!NavSys->ProjectPointToNavigation(Candidate, NavLocation, FVector(300.0f, 300.0f, 500.0f)))
+		{
+			continue;
+		}
+
+		// must actually take us further from the threat, and be reachable
+		if (FVector::Dist2D(NavLocation.Location, ThreatLocation) <= FVector::Dist2D(Location, ThreatLocation) + 200.0f)
+		{
+			continue;
+		}
+
+		const UNavigationPath* Path = NavSys->FindPathToLocationSynchronously(GetWorld(), Location, NavLocation.Location, Beast);
+		if (Path && Path->IsValid() && !Path->IsPartial())
+		{
+			OutLocation = NavLocation.Location;
+			return true;
+		}
+	}
+
+	// fallback: the reachable random point that is furthest from the threat
+	float BestDistance = FVector::Dist2D(Location, ThreatLocation);
+	bool bFound = false;
+
+	for (int32 Attempt = 0; Attempt < 8; ++Attempt)
+	{
+		FNavLocation NavLocation;
+		if (NavSys->GetRandomReachablePointInRadius(Location, Beast->FleeDistance, NavLocation))
+		{
+			const float Distance = FVector::Dist2D(NavLocation.Location, ThreatLocation);
+			if (Distance > BestDistance + 100.0f)
+			{
+				BestDistance = Distance;
+				OutLocation = NavLocation.Location;
+				bFound = true;
+			}
+		}
+	}
+
+	return bFound;
 }
 
 // ---------------------------------------------------------------------------
@@ -408,6 +619,11 @@ void ABeastAIController::HandleTargetPerceptionUpdated(AActor* Actor, FAIStimulu
 void ABeastAIController::OnTargetSpotted(AActor* NewTarget)
 {
 	Beast->NotifyTargetSpotted(NewTarget);
+
+	if (Beast->Temperament == EBeastTemperament::Skittish)
+	{
+		StartFlee(NewTarget);
+	}
 }
 
 void ABeastAIController::OnTargetLost(AActor* LostTarget)
@@ -463,6 +679,14 @@ void ABeastAIController::DrawDebug() const
 	{
 		DrawDebugLine(World, Location, MoveGoal, FColor::Cyan, false, -1.0f, 0, 2.0f);
 		DrawDebugSphere(World, MoveGoal, 20.0f, 8, FColor::Cyan, false, -1.0f, 0, 2.0f);
+	}
+
+	// fleeing: who from, and time left until calm
+	if (State == EBeastAIState::Flee)
+	{
+		DrawDebugLine(World, Location, GetThreatLocation(), FColor::Magenta, false, -1.0f, 0, 1.5f);
+		const float CalmIn = FMath::Max(0.0f, Beast->FleeCalmDownTime - (World->GetTimeSeconds() - LastScareTime));
+		DrawDebugString(World, Location + FVector(0.0f, 0.0f, 100.0f), FString::Printf(TEXT("calm in %.1fs"), CalmIn), nullptr, FColor::Magenta, 0.0f, true, 1.0f);
 	}
 
 	// last known player position

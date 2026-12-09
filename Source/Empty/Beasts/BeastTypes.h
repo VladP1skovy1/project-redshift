@@ -71,6 +71,23 @@ enum class EBeastIdleMovement : uint8
 	PatrolRoute
 };
 
+/** How the beast reacts to the player */
+UENUM(BlueprintType)
+enum class EBeastTemperament : uint8
+{
+	/** Runs away as soon as it sees the player (or gets hit) */
+	Skittish,
+
+	/** Ignores the player, runs away when hit */
+	Passive,
+
+	/** Ignores the player, fights back when hit */
+	Defensive,
+
+	/** Attacks the player on sight */
+	Aggressive
+};
+
 /** Current AI state */
 UENUM(BlueprintType)
 enum class EBeastAIState : uint8
@@ -80,6 +97,9 @@ enum class EBeastAIState : uint8
 
 	/** Walking back to its home / area / route */
 	Return,
+
+	/** Running away from the player */
+	Flee,
 
 	Dead
 };

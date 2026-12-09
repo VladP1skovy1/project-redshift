@@ -45,6 +45,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Beast AI")
 	void ReturnToIdle();
 
+	/** Called by the beast when it takes damage. Attacker may be null */
+	void HandleBeastDamaged(AActor* Attacker);
+
+	/** Start running away from the given actor */
+	UFUNCTION(BlueprintCallable, Category="Beast AI")
+	void StartFlee(AActor* From);
+
 protected:
 
 	virtual void OnPossess(APawn* InPawn) override;
@@ -73,6 +80,13 @@ protected:
 	// returning
 	bool GetReturnPoint(FVector& OutLocation);
 
+	// fleeing
+	void UpdateFlee();
+	void FleeFurther();
+	bool PickFleePoint(const FVector& ThreatLocation, FVector& OutLocation) const;
+	bool IsThreatTooClose() const;
+	FVector GetThreatLocation() const;
+
 	bool MoveTo(const FVector& Location, float AcceptanceRadius = 50.0f);
 	EBeastIdleMovement GetEffectiveIdleMovement() const;
 
@@ -98,6 +112,12 @@ protected:
 	bool bIdleWaiting = false;
 	int32 PatrolIndex = -1;
 	int32 PatrolDirection = 1;
+
+	// flee state
+	TWeakObjectPtr<AActor> Threat;
+	FVector LastThreatLocation = FVector::ZeroVector;
+	float LastScareTime = -1000.0f;
+	float NextFleeRepickTime = 0.0f;
 
 	bool bHasMoveGoal = false;
 	FVector MoveGoal = FVector::ZeroVector;

@@ -344,6 +344,13 @@ void ABeastCharacter::OnHit(float DamageAmount, AController* InstigatedBy, AActo
 
 	FlashHit();
 
+	// let the AI react (flee, fight back...)
+	if (ABeastAIController* BeastAI = Cast<ABeastAIController>(GetController()))
+	{
+		AActor* Attacker = InstigatedBy && InstigatedBy->GetPawn() ? InstigatedBy->GetPawn() : DamageCauser;
+		BeastAI->HandleBeastDamaged(Attacker);
+	}
+
 	const float Now = GetWorld()->GetTimeSeconds();
 	if (Now - LastHitReactTime < HitReactCooldown)
 	{

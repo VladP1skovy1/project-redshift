@@ -83,6 +83,24 @@ public:
 	UFUNCTION(BlueprintPure, Category="Beast|Movement")
 	bool IsRunning() const { return bRunning; }
 
+	// ---------- Behavior ----------
+
+	/** How the beast reacts to the player */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior")
+	EBeastTemperament Temperament = EBeastTemperament::Passive;
+
+	/** How far the beast runs in one go when fleeing */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Flee", meta=(ClampMin=200, Units="cm", EditCondition="Temperament == EBeastTemperament::Skittish || Temperament == EBeastTemperament::Passive", EditConditionHides))
+	float FleeDistance = 1500.0f;
+
+	/** Keeps running until the player is at least this far away */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Flee", meta=(ClampMin=0, Units="cm", EditCondition="Temperament == EBeastTemperament::Skittish || Temperament == EBeastTemperament::Passive", EditConditionHides))
+	float FleeSafeDistance = 2000.0f;
+
+	/** Seconds without being scared (seen / hit) before the beast calms down and walks back home */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Flee", meta=(ClampMin=0, Units="s", EditCondition="Temperament == EBeastTemperament::Skittish || Temperament == EBeastTemperament::Passive", EditConditionHides))
+	float FleeCalmDownTime = 5.0f;
+
 	// ---------- Idle movement ----------
 
 	/** What the beast does while nothing is happening */
