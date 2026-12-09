@@ -14,6 +14,11 @@
 #include "TimerManager.h"
 #include "DrawDebugHelpers.h"
 #include "HAL/IConsoleManager.h"
+#include "Kismet/GameplayStatics.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/DamageType.h"
+#include "Components/CapsuleComponent.h"
+#include "Variant_Shooter/ShooterCharacter.h"
 
 static TAutoConsoleVariable<bool> CVarBeastsDebug(
 	TEXT("Beasts.Debug"),
@@ -62,6 +67,9 @@ void ABeastAIController::OnPossess(APawn* InPawn)
 void ABeastAIController::OnUnPossess()
 {
 	GetWorldTimerManager().ClearTimer(IdleTimer);
+	GetWorldTimerManager().ClearTimer(AttackHitTimer);
+	GetWorldTimerManager().ClearTimer(AttackEndTimer);
+	bAttacking = false;
 	StopMovement();
 	State = EBeastAIState::Dead;
 	Beast = nullptr;
@@ -113,6 +121,20 @@ void ABeastAIController::Tick(float DeltaSeconds)
 		UpdateFlee();
 	}
 
+	if (State == EBeastAIState::Chase || State == EBeastAIState::Attack)
+	{
+		UpdateChase(DeltaSeconds);
+	}
+
+	// aggressive beast that calmed down but still sees the player: attack again (after a short pause)
+	if ((State == EBeastAIState::Idle || State == EBeastAIState::Return)
+		&& Beast->Temperament == EBeastTemperament::Aggressive
+		&& bTargetVisible && IsTargetAlive(Target.Get())
+		&& GetWorld()->GetTimeSeconds() >= ReaggroAllowedTime)
+	{
+		StartChase(Target.Get(), false);
+	}
+
 #if ENABLE_DRAW_DEBUG
 	if (CVarBeastsDebug.GetValueOnGameThread())
 	{
@@ -158,6 +180,11 @@ void ABeastAIController::OnMoveCompleted(FAIRequestID RequestID, const FPathFoll
 		StartIdleBehavior();
 		break;
 
+	case EBeastAIState::Chase:
+		// arrived at the last known spot / lost the path: UpdateChase decides what next
+		bMovingToActor = false;
+		break;
+
 	case EBeastAIState::Flee:
 		// reached the flee point: keep running if the player is still close, otherwise wait to calm down
 		if (IsThreatTooClose() || !Result.IsSuccess())
@@ -171,7 +198,7 @@ void ABeastAIController::OnMoveCompleted(FAIRequestID RequestID, const FPathFoll
 	}
 }
 
-bool ABeastAIController::MoveTo(const FVector& Location, float AcceptanceRadius)
+bool ABeastAIController::MoveToPoint(const FVector& Location, float AcceptanceRadius)
 {
 	const EPathFollowingRequestResult::Type Request = MoveToLocation(Location, AcceptanceRadius, true, true, true, false);
 
@@ -248,7 +275,7 @@ void ABeastAIController::ContinueIdle()
 		// walk back to the spawn point if pushed away, otherwise just stand
 		if (FVector::Dist2D(Beast->GetActorLocation(), Beast->GetHomeLocation()) > 100.0f)
 		{
-			MoveTo(Beast->GetHomeLocation(), 30.0f);
+			MoveToPoint(Beast->GetHomeLocation(), 30.0f);
 		}
 		break;
 
@@ -256,7 +283,7 @@ void ABeastAIController::ContinueIdle()
 	case EBeastIdleMovement::WanderInArea:
 		{
 			FVector Point;
-			if (PickWanderPoint(Point) && MoveTo(Point))
+			if (PickWanderPoint(Point) && MoveToPoint(Point))
 			{
 				break;
 			}
@@ -301,7 +328,7 @@ void ABeastAIController::MoveToNextPatrolPoint()
 
 	PatrolIndex = PatrolIndex < 0 ? 0 : Route->GetNextIndex(PatrolIndex, PatrolDirection);
 
-	if (!MoveTo(Route->GetPoint(PatrolIndex)))
+	if (!MoveToPoint(Route->GetPoint(PatrolIndex)))
 	{
 		WaitThenContinueIdle(1.0f, 2.0f);
 	}
@@ -343,7 +370,7 @@ void ABeastAIController::ReturnToIdle()
 	{
 		SetState(EBeastAIState::Return);
 		Beast->SetRunning(false);
-		if (MoveTo(Point, 80.0f))
+		if (MoveToPoint(Point, 80.0f))
 		{
 			return;
 		}
@@ -406,8 +433,18 @@ void ABeastAIController::HandleBeastDamaged(AActor* Attacker)
 		StartFlee(Attacker);
 		break;
 
-	default:
-		// Defensive / Aggressive: fighting back comes in the next step
+	case EBeastTemperament::Defensive:
+	case EBeastTemperament::Aggressive:
+		{
+			const float Now = GetWorld()->GetTimeSeconds();
+			LastProvokeTime = Now;
+			LastSeenTime = Now; // being hit counts as knowing where the attacker is
+
+			if (State != EBeastAIState::Chase && State != EBeastAIState::Attack)
+			{
+				StartChase(Attacker ? Attacker : Target.Get(), false);
+			}
+		}
 		break;
 	}
 }
@@ -463,7 +500,7 @@ void ABeastAIController::FleeFurther()
 	NextFleeRepickTime = GetWorld()->GetTimeSeconds() + 0.75f;
 
 	FVector Point;
-	if (PickFleePoint(LastThreatLocation, Point) && MoveTo(Point, 50.0f))
+	if (PickFleePoint(LastThreatLocation, Point) && MoveToPoint(Point, 50.0f))
 	{
 		return;
 	}
@@ -575,6 +612,261 @@ bool ABeastAIController::PickFleePoint(const FVector& ThreatLocation, FVector& O
 }
 
 // ---------------------------------------------------------------------------
+// Chasing and attacking
+// ---------------------------------------------------------------------------
+
+bool ABeastAIController::IsTargetAlive(const AActor* Actor)
+{
+	if (!IsValid(Actor))
+	{
+		return false;
+	}
+
+	if (const AShooterCharacter* Player = Cast<AShooterCharacter>(Actor))
+	{
+		return !Player->IsDead();
+	}
+
+	return !Actor->ActorHasTag(FName("Dead"));
+}
+
+void ABeastAIController::StartChase(AActor* NewTarget, bool bPlayNotice)
+{
+	if (!Beast || Beast->IsDead() || !IsTargetAlive(NewTarget))
+	{
+		return;
+	}
+
+	const float Now = GetWorld()->GetTimeSeconds();
+
+	Target = NewTarget;
+	LastKnownTargetLocation = NewTarget->GetActorLocation();
+	LastProvokeTime = Now;
+
+	SetState(EBeastAIState::Chase);
+	Beast->SetRunning(true);
+	bMovingToActor = false;
+	NoticeEndTime = 0.0f;
+
+	// roar first, then run
+	if (bPlayNotice)
+	{
+		StopMovement();
+		bHasMoveGoal = false;
+		const float NoticeTime = Beast->PlayBeastAnimation(EBeastAnimSlot::Notice);
+		NoticeEndTime = Now + (NoticeTime > 0.0f ? FMath::Min(NoticeTime, 3.0f) : 0.3f);
+	}
+}
+
+float ABeastAIController::GetBodyDistance(const AActor* Actor) const
+{
+	float Distance = FVector::Dist2D(Beast->GetActorLocation(), Actor->GetActorLocation());
+	Distance -= Beast->GetCapsuleComponent()->GetScaledCapsuleRadius();
+
+	if (const ACharacter* OtherCharacter = Cast<ACharacter>(Actor))
+	{
+		Distance -= OtherCharacter->GetCapsuleComponent()->GetScaledCapsuleRadius();
+	}
+
+	return FMath::Max(0.0f, Distance);
+}
+
+bool ABeastAIController::IsFacing(const AActor* Actor, float MaxAngle) const
+{
+	const FVector ToActor = (Actor->GetActorLocation() - Beast->GetActorLocation()).GetSafeNormal2D();
+	const float CosAngle = FVector::DotProduct(Beast->GetActorForwardVector().GetSafeNormal2D(), ToActor);
+	return CosAngle >= FMath::Cos(FMath::DegreesToRadians(MaxAngle));
+}
+
+void ABeastAIController::FaceActor(const AActor* Actor, float DeltaSeconds)
+{
+	const FVector ToActor = Actor->GetActorLocation() - Beast->GetActorLocation();
+	if (ToActor.SizeSquared2D() < 1.0f)
+	{
+		return;
+	}
+
+	const FRotator Current = Beast->GetActorRotation();
+	const FRotator Wanted(Current.Pitch, ToActor.Rotation().Yaw, Current.Roll);
+	Beast->SetActorRotation(FMath::RInterpConstantTo(Current, Wanted, DeltaSeconds, Beast->TurnRate));
+}
+
+bool ABeastAIController::ShouldGiveUpChase() const
+{
+	const float Now = GetWorld()->GetTimeSeconds();
+
+	if (Beast->Temperament == EBeastTemperament::Defensive)
+	{
+		if (Beast->DefensiveGiveUpTime > 0.0f && Now - LastProvokeTime > Beast->DefensiveGiveUpTime)
+		{
+			return true;
+		}
+
+		if (Beast->DefensiveMaxDistanceFromHome > 0.0f
+			&& FVector::Dist2D(Beast->GetActorLocation(), Beast->GetHomeLocation()) > Beast->DefensiveMaxDistanceFromHome)
+		{
+			return true;
+		}
+
+		return false;
+	}
+
+	if (Beast->Temperament == EBeastTemperament::Aggressive)
+	{
+		if (Beast->AggressiveGiveUpMode == EBeastGiveUpMode::LostSightForTime)
+		{
+			return !bTargetVisible && Now - LastSeenTime > Beast->LoseSightGiveUpTime;
+		}
+
+		const AActor* Current = Target.Get();
+		return Current && FVector::Dist2D(Beast->GetActorLocation(), Current->GetActorLocation()) > Beast->GiveUpRadius;
+	}
+
+	// skittish / passive beasts never chase
+	return true;
+}
+
+void ABeastAIController::UpdateChase(float DeltaSeconds)
+{
+	AActor* Current = Target.Get();
+
+	if (!IsTargetAlive(Current) || ShouldGiveUpChase())
+	{
+		GiveUpChase();
+		return;
+	}
+
+	const float Now = GetWorld()->GetTimeSeconds();
+
+	// roaring or swinging: just keep turning to the player
+	if (Now < NoticeEndTime || bAttacking)
+	{
+		FaceActor(Current, DeltaSeconds);
+		return;
+	}
+
+	// a defensive beast knows who hit it; an aggressive one only knows what it sees
+	const bool bKnowsWhere = bTargetVisible || Beast->Temperament == EBeastTemperament::Defensive || Now - LastSeenTime < 0.5f;
+	if (bKnowsWhere)
+	{
+		LastKnownTargetLocation = Current->GetActorLocation();
+	}
+
+	// close enough: stop, turn, hit
+	const bool bSameHeight = FMath::Abs(Current->GetActorLocation().Z - Beast->GetActorLocation().Z) < 200.0f;
+	if (bKnowsWhere && bSameHeight && GetBodyDistance(Current) <= Beast->AttackRange)
+	{
+		if (bHasMoveGoal || bMovingToActor)
+		{
+			StopMovement();
+			bHasMoveGoal = false;
+			bMovingToActor = false;
+		}
+
+		FaceActor(Current, DeltaSeconds);
+
+		if (Now >= NextAttackTime && IsFacing(Current, Beast->AttackFacingAngle))
+		{
+			StartAttack();
+		}
+		return;
+	}
+
+	// run after the player, or to where it was last seen
+	if (bKnowsWhere)
+	{
+		if (!bMovingToActor)
+		{
+			const EPathFollowingRequestResult::Type Result = MoveToActor(Current, FMath::Max(10.0f, Beast->AttackRange * 0.5f), true, true, false);
+			bMovingToActor = Result == EPathFollowingRequestResult::RequestSuccessful;
+			bHasMoveGoal = bMovingToActor;
+		}
+		MoveGoal = Current->GetActorLocation();
+	}
+	else if (bMovingToActor || (!bHasMoveGoal && FVector::Dist2D(Beast->GetActorLocation(), LastKnownTargetLocation) > 100.0f))
+	{
+		bMovingToActor = false;
+		MoveToPoint(LastKnownTargetLocation, 50.0f);
+	}
+}
+
+void ABeastAIController::StartAttack()
+{
+	const float Now = GetWorld()->GetTimeSeconds();
+
+	bAttacking = true;
+	NextAttackTime = Now + Beast->AttackCooldown;
+	SetState(EBeastAIState::Attack);
+
+	const float AnimTime = Beast->PlayBeastAnimation(EBeastAnimSlot::Attack);
+
+	// damage lands after the wind-up; the beast is locked in place until the swing is over
+	const float HitDelay = FMath::Max(0.01f, Beast->AttackHitDelay);
+	const float LockTime = FMath::Clamp(AnimTime > 0.0f ? AnimTime : HitDelay + 0.25f, HitDelay + 0.1f, Beast->AttackCooldown);
+
+	GetWorldTimerManager().SetTimer(AttackHitTimer, this, &ABeastAIController::PerformAttackHit, HitDelay, false);
+	GetWorldTimerManager().SetTimer(AttackEndTimer, this, &ABeastAIController::FinishAttack, LockTime, false);
+}
+
+void ABeastAIController::PerformAttackHit()
+{
+	AActor* Victim = Target.Get();
+	if (!Beast || Beast->IsDead() || !IsTargetAlive(Victim))
+	{
+		return;
+	}
+
+	// the player can step out of reach or to the side during the wind-up
+	const bool bInReach = GetBodyDistance(Victim) <= Beast->AttackRange * 1.3f
+		&& IsFacing(Victim, Beast->AttackFacingAngle + 30.0f)
+		&& FMath::Abs(Victim->GetActorLocation().Z - Beast->GetActorLocation().Z) < 200.0f;
+
+	if (!bInReach)
+	{
+		return;
+	}
+
+	TSubclassOf<UDamageType> DamageType = Beast->AttackDamageType ? Beast->AttackDamageType : TSubclassOf<UDamageType>(UDamageType::StaticClass());
+	UGameplayStatics::ApplyDamage(Victim, Beast->AttackDamage, this, Beast, DamageType);
+	Beast->NotifyAttackHit(Victim);
+}
+
+void ABeastAIController::FinishAttack()
+{
+	bAttacking = false;
+
+	if (Beast && !Beast->IsDead())
+	{
+		Beast->StopBeastOneShot();
+	}
+
+	if (State == EBeastAIState::Attack)
+	{
+		SetState(EBeastAIState::Chase);
+	}
+}
+
+void ABeastAIController::GiveUpChase()
+{
+	GetWorldTimerManager().ClearTimer(AttackHitTimer);
+	GetWorldTimerManager().ClearTimer(AttackEndTimer);
+
+	if (bAttacking && Beast)
+	{
+		Beast->StopBeastOneShot();
+	}
+
+	bAttacking = false;
+	bMovingToActor = false;
+	NoticeEndTime = 0.0f;
+
+	// don't re-attack the very next frame if the player is still in view
+	ReaggroAllowedTime = GetWorld()->GetTimeSeconds() + 3.0f;
+
+	ReturnToIdle();
+}
+
+// ---------------------------------------------------------------------------
 // Perception
 // ---------------------------------------------------------------------------
 
@@ -623,6 +915,12 @@ void ABeastAIController::OnTargetSpotted(AActor* NewTarget)
 	if (Beast->Temperament == EBeastTemperament::Skittish)
 	{
 		StartFlee(NewTarget);
+	}
+	else if (Beast->Temperament == EBeastTemperament::Aggressive
+		&& State != EBeastAIState::Chase && State != EBeastAIState::Attack
+		&& GetWorld()->GetTimeSeconds() >= ReaggroAllowedTime)
+	{
+		StartChase(NewTarget, Beast->bNoticeBeforeChase);
 	}
 }
 
@@ -679,6 +977,29 @@ void ABeastAIController::DrawDebug() const
 	{
 		DrawDebugLine(World, Location, MoveGoal, FColor::Cyan, false, -1.0f, 0, 2.0f);
 		DrawDebugSphere(World, MoveGoal, 20.0f, 8, FColor::Cyan, false, -1.0f, 0, 2.0f);
+	}
+
+	// chasing: attack reach and give-up info
+	if (State == EBeastAIState::Chase || State == EBeastAIState::Attack)
+	{
+		const float Reach = Beast->GetCapsuleComponent()->GetScaledCapsuleRadius() + Beast->AttackRange;
+		DrawDebugCircle(World, Location, Reach, 32, FColor::Red, false, -1.0f, 0, 2.0f, FVector::ForwardVector, FVector::RightVector, false);
+
+		FString Info;
+		const float Now = World->GetTimeSeconds();
+		if (Beast->Temperament == EBeastTemperament::Defensive && Beast->DefensiveGiveUpTime > 0.0f)
+		{
+			Info = FString::Printf(TEXT("gives up in %.1fs"), FMath::Max(0.0f, Beast->DefensiveGiveUpTime - (Now - LastProvokeTime)));
+		}
+		else if (Beast->Temperament == EBeastTemperament::Aggressive && Beast->AggressiveGiveUpMode == EBeastGiveUpMode::LostSightForTime && !bTargetVisible)
+		{
+			Info = FString::Printf(TEXT("lost sight, gives up in %.1fs"), FMath::Max(0.0f, Beast->LoseSightGiveUpTime - (Now - LastSeenTime)));
+		}
+
+		if (!Info.IsEmpty())
+		{
+			DrawDebugString(World, Location + FVector(0.0f, 0.0f, 100.0f), Info, nullptr, FColor::Red, 0.0f, true, 1.0f);
+		}
 	}
 
 	// fleeing: who from, and time left until calm

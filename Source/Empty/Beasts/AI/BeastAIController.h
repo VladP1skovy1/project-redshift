@@ -52,6 +52,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Beast AI")
 	void StartFlee(AActor* From);
 
+	/** Start chasing and attacking the given actor */
+	UFUNCTION(BlueprintCallable, Category="Beast AI")
+	void StartChase(AActor* NewTarget, bool bPlayNotice = false);
+
 protected:
 
 	virtual void OnPossess(APawn* InPawn) override;
@@ -87,7 +91,19 @@ protected:
 	bool IsThreatTooClose() const;
 	FVector GetThreatLocation() const;
 
-	bool MoveTo(const FVector& Location, float AcceptanceRadius = 50.0f);
+	// chasing / attacking
+	void UpdateChase(float DeltaSeconds);
+	bool ShouldGiveUpChase() const;
+	void GiveUpChase();
+	void StartAttack();
+	void PerformAttackHit();
+	void FinishAttack();
+	void FaceActor(const AActor* Actor, float DeltaSeconds);
+	bool IsFacing(const AActor* Actor, float MaxAngle) const;
+	float GetBodyDistance(const AActor* Actor) const;
+	static bool IsTargetAlive(const AActor* Actor);
+
+	bool MoveToPoint(const FVector& Location, float AcceptanceRadius = 50.0f);
 	EBeastIdleMovement GetEffectiveIdleMovement() const;
 
 	void DrawDebug() const;
@@ -118,6 +134,16 @@ protected:
 	FVector LastThreatLocation = FVector::ZeroVector;
 	float LastScareTime = -1000.0f;
 	float NextFleeRepickTime = 0.0f;
+
+	// chase state
+	float LastProvokeTime = -1000.0f;
+	float NoticeEndTime = 0.0f;
+	float NextAttackTime = 0.0f;
+	float ReaggroAllowedTime = 0.0f;
+	bool bAttacking = false;
+	bool bMovingToActor = false;
+	FTimerHandle AttackHitTimer;
+	FTimerHandle AttackEndTimer;
 
 	bool bHasMoveGoal = false;
 	FVector MoveGoal = FVector::ZeroVector;

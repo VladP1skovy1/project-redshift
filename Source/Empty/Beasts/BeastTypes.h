@@ -88,6 +88,17 @@ enum class EBeastTemperament : uint8
 	Aggressive
 };
 
+/** When an aggressive beast stops chasing the player */
+UENUM(BlueprintType)
+enum class EBeastGiveUpMode : uint8
+{
+	/** Gives up after not seeing the player for Lose Sight Give Up Time seconds (goes to the last seen spot meanwhile) */
+	LostSightForTime,
+
+	/** Gives up as soon as the player is further than Give Up Radius */
+	OutOfRadius
+};
+
 /** Current AI state */
 UENUM(BlueprintType)
 enum class EBeastAIState : uint8
@@ -100,6 +111,12 @@ enum class EBeastAIState : uint8
 
 	/** Running away from the player */
 	Flee,
+
+	/** Going after the player */
+	Chase,
+
+	/** Hitting the player */
+	Attack,
 
 	Dead
 };

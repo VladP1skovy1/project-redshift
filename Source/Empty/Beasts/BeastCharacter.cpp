@@ -158,6 +158,26 @@ void ABeastCharacter::NotifyTargetLost(AActor* Target)
 	BP_OnTargetLost(Target);
 }
 
+void ABeastCharacter::NotifyAttackHit(AActor* Victim)
+{
+	BP_OnAttackHit(Victim);
+}
+
+void ABeastCharacter::StopBeastOneShot()
+{
+	if (UsesAnimBlueprint())
+	{
+		if (UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance())
+		{
+			AnimInstance->StopAllMontages(0.2f);
+		}
+		return;
+	}
+
+	GetWorldTimerManager().ClearTimer(SimpleOneShotTimer);
+	OnSimpleOneShotFinished();
+}
+
 // ---------------------------------------------------------------------------
 // Animation
 // ---------------------------------------------------------------------------

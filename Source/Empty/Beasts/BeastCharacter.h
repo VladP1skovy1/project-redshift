@@ -101,6 +101,62 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Flee", meta=(ClampMin=0, Units="s", EditCondition="Temperament == EBeastTemperament::Skittish || Temperament == EBeastTemperament::Passive", EditConditionHides))
 	float FleeCalmDownTime = 5.0f;
 
+	// ---------- Combat (Defensive / Aggressive) ----------
+
+	/** Damage dealt by one attack */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Combat", meta=(ClampMin=0, EditCondition="Temperament == EBeastTemperament::Defensive || Temperament == EBeastTemperament::Aggressive", EditConditionHides))
+	float AttackDamage = 20.0f;
+
+	/** How close (body to body) the player must be to get hit */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Combat", meta=(ClampMin=0, Units="cm", EditCondition="Temperament == EBeastTemperament::Defensive || Temperament == EBeastTemperament::Aggressive", EditConditionHides))
+	float AttackRange = 100.0f;
+
+	/** Time from the start of the swing to the moment damage is dealt (the player can dodge) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Combat", meta=(ClampMin=0, Units="s", EditCondition="Temperament == EBeastTemperament::Defensive || Temperament == EBeastTemperament::Aggressive", EditConditionHides))
+	float AttackHitDelay = 0.4f;
+
+	/** Minimum time between two attacks */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Combat", meta=(ClampMin=0.1, Units="s", EditCondition="Temperament == EBeastTemperament::Defensive || Temperament == EBeastTemperament::Aggressive", EditConditionHides))
+	float AttackCooldown = 1.5f;
+
+	/** The beast must face the player within this angle to attack */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Combat", meta=(ClampMin=5, ClampMax=180, Units="deg", EditCondition="Temperament == EBeastTemperament::Defensive || Temperament == EBeastTemperament::Aggressive", EditConditionHides))
+	float AttackFacingAngle = 45.0f;
+
+	/** Optional damage type (for resistances, death messages...) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Combat", meta=(EditCondition="Temperament == EBeastTemperament::Defensive || Temperament == EBeastTemperament::Aggressive", EditConditionHides))
+	TSubclassOf<UDamageType> AttackDamageType;
+
+	/** Aggressive: play the Notice animation (roar) before running at the player */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Combat", meta=(EditCondition="Temperament == EBeastTemperament::Aggressive", EditConditionHides))
+	bool bNoticeBeforeChase = true;
+
+	/** Defensive: stops fighting this many seconds after the last time it was hit (0 = never) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Give Up", meta=(ClampMin=0, Units="s", EditCondition="Temperament == EBeastTemperament::Defensive", EditConditionHides))
+	float DefensiveGiveUpTime = 10.0f;
+
+	/** Defensive: stops chasing when it gets this far from home (0 = never) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Give Up", meta=(ClampMin=0, Units="cm", EditCondition="Temperament == EBeastTemperament::Defensive", EditConditionHides))
+	float DefensiveMaxDistanceFromHome = 2500.0f;
+
+	/** Aggressive: what makes it stop chasing */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Give Up", meta=(EditCondition="Temperament == EBeastTemperament::Aggressive", EditConditionHides))
+	EBeastGiveUpMode AggressiveGiveUpMode = EBeastGiveUpMode::LostSightForTime;
+
+	/** Aggressive: seconds without seeing the player before giving up (counted from the moment it lost sight) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Give Up", meta=(ClampMin=0, Units="s", EditCondition="Temperament == EBeastTemperament::Aggressive && AggressiveGiveUpMode == EBeastGiveUpMode::LostSightForTime", EditConditionHides))
+	float LoseSightGiveUpTime = 5.0f;
+
+	/** Aggressive: gives up when the player is further than this */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Behavior|Give Up", meta=(ClampMin=0, Units="cm", EditCondition="Temperament == EBeastTemperament::Aggressive && AggressiveGiveUpMode == EBeastGiveUpMode::OutOfRadius", EditConditionHides))
+	float GiveUpRadius = 3000.0f;
+
+	/** Called by the AI when an attack lands */
+	void NotifyAttackHit(AActor* Victim);
+
+	/** Stops a playing one-shot animation (attack, hit...) and goes back to locomotion */
+	void StopBeastOneShot();
+
 	// ---------- Idle movement ----------
 
 	/** What the beast does while nothing is happening */
@@ -233,6 +289,10 @@ protected:
 	/** The player went out of view */
 	UFUNCTION(BlueprintImplementableEvent, Category="Beast", meta=(DisplayName="On Target Lost"))
 	void BP_OnTargetLost(AActor* Target);
+
+	/** An attack hit the player (sounds, camera shake...) */
+	UFUNCTION(BlueprintImplementableEvent, Category="Beast", meta=(DisplayName="On Attack Hit"))
+	void BP_OnAttackHit(AActor* Victim);
 
 	// ---------- Internals ----------
 
