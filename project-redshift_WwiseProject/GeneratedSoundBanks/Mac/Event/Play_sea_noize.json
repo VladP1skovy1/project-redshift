@@ -1,0 +1,47 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "419756495",
+    "Type": "Event",
+    "GUID": "{06FB3692-E642-4FC1-AECE-7C90803118F7}",
+    "Language": "SFX",
+    "Hash": "{1FBBB1C7-DF74-1802-7206-B76A75197EC8}",
+    "ObjectPath": "Play_sea_noize",
+    "ShortName": "Play_sea_noize",
+    "Path": "Event/Play_sea_noize.bnk",
+    "Media": [
+     {
+      "Id": "488217162",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "sea_noize.wav",
+      "Path": "Media/488217162.wem",
+      "CachePath": "C7/{C7F264AF-D81B-AE48-C173-B87DA99A9364}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "419756495",
+      "Name": "Play_sea_noize",
+      "ObjectPath": "\\Events\\Ambient\\Play_sea_noize",
+      "GUID": "{06FB3692-E642-4FC1-AECE-7C90803118F7}",
+      "MaxAttenuation": "1500",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "488217162"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{521DA523-EFF4-3E6F-D36C-F90301B3FC78}"
+ }
+}
