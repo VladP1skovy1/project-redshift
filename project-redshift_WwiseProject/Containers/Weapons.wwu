@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{A6DE19A1-6A6F-41A9-A394-5A0C91408F22}" SchemaVersion="133" RootDocumentID="{58E78E05-E98E-4049-8F70-9351DB8773C8}" ParentDocumentID="{58E78E05-E98E-4049-8F70-9351DB8773C8}">
+	<Containers>
+		<WorkUnit Name="Weapons" ID="{A6DE19A1-6A6F-41A9-A394-5A0C91408F22}" OwnerID="{58E78E05-E98E-4049-8F70-9351DB8773C8}" PersistMode="Nested">
+			<ChildrenList>
+				<Folder Name="Pistol" ID="{91964121-2BC5-44D7-B3D1-FEE42107D042}" ShortID="822218756">
+					<ChildrenList>
+						<PropertyContainer Name="Pistol" ID="{59605CE9-CF54-4AFE-9927-E1C68D9B59A7}" ShortID="35178119">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<RandomSequenceContainer Name="PistolContainer" ID="{32E7D9D6-D7B5-4E1F-A7A2-53226016251C}" ShortID="545240802">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="gunshots_1" ID="{0DB834E2-B47E-4E37-857E-3AADB7C9EBC3}" ShortID="616097775">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="gunshots_1" ID="{72585CAD-5D49-43FB-8986-D295465E974B}">
+													<PropertyList>
+														<Property Name="LoopBegin" Type="Real64" Value="0.04409"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.04409"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>gunshots_1.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="947060492"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="gunshots_1" ID="{72585CAD-5D49-43FB-8986-D295465E974B}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="gunshots_2" ID="{ACC5C2F6-BAE0-453E-8DC3-00E01191B0E8}" ShortID="61917733">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>2</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="gunshots_2" ID="{1F9BA596-8C8F-4F18-9AFD-B62BE231AA5F}">
+													<PropertyList>
+														<Property Name="LoopBegin" Type="Real64" Value="0.03918"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.03918"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>gunshots_2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="907350919"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="gunshots_2" ID="{1F9BA596-8C8F-4F18-9AFD-B62BE231AA5F}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="gunshots_3" ID="{0C4CFF49-A813-41D0-BCB7-AFC18DA5DFA8}" ShortID="745357685">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="gunshots_3" ID="{9048568B-45C4-4F65-ADA4-68BA77447848}">
+													<PropertyList>
+														<Property Name="LoopBegin" Type="Real64" Value="0.03912"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.03912"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>gunshots_3.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="190246332"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="gunshots_3" ID="{9048568B-45C4-4F65-ADA4-68BA77447848}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="gunshots_4" ID="{F6CD3096-82B8-4B75-83A9-9C8BD7E75E78}" ShortID="909251008">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="gunshots_4" ID="{1639C9C9-7519-4F04-91FF-ADE9A9E1CDAB}">
+													<PropertyList>
+														<Property Name="LoopBegin" Type="Real64" Value="0.03787"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.03787"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>gunshots_4.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1058221278"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="gunshots_4" ID="{1639C9C9-7519-4F04-91FF-ADE9A9E1CDAB}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</RandomSequenceContainer>
+							</ChildrenList>
+						</PropertyContainer>
+					</ChildrenList>
+				</Folder>
+			</ChildrenList>
+		</WorkUnit>
+	</Containers>
+</WwiseDocument>

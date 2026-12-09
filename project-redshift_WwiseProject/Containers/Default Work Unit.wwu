@@ -4,6 +4,9 @@
 		<WorkUnit Name="Default Work Unit" ID="{58E78E05-E98E-4049-8F70-9351DB8773C8}" PersistMode="Standalone">
 			<ChildrenList>
 				<WorkUnit Name="Locomotion" ID="{13654D08-5A7C-4668-8A7B-7D383B66D58F}" PersistMode="Reference"/>
+				<WorkUnit Name="Weapons" ID="{A6DE19A1-6A6F-41A9-A394-5A0C91408F22}" PersistMode="Reference"/>
+				<WorkUnit Name="UI" ID="{B15F4F76-DB6E-419A-B9ED-6CEEA59C46E6}" PersistMode="Reference"/>
+				<WorkUnit Name="Ambient" ID="{65DA5AB4-B68F-4F1B-B2B5-60C98A42BB4D}" PersistMode="Reference"/>
 			</ChildrenList>
 		</WorkUnit>
 	</Containers>

@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	230504296	Play_PistolContainer			\Default Work Unit\Play_PistolContainer	
+

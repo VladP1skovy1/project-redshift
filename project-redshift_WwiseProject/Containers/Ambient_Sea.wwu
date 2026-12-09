@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{B47C828C-CCF7-4A27-BD0E-EF7FEB488774}" SchemaVersion="133" RootDocumentID="{58E78E05-E98E-4049-8F70-9351DB8773C8}" ParentDocumentID="{65DA5AB4-B68F-4F1B-B2B5-60C98A42BB4D}">
+	<Containers>
+		<WorkUnit Name="Ambient_Sea" ID="{B47C828C-CCF7-4A27-BD0E-EF7FEB488774}" OwnerID="{65DA5AB4-B68F-4F1B-B2B5-60C98A42BB4D}" PersistMode="Nested">
+			<ChildrenList>
+				<RandomSequenceContainer Name="Sea_Noise" ID="{6EC3D039-A708-4CCB-A7B0-4DAAB897C3AD}" ShortID="648748085">
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+						</Reference>
+					</ReferenceList>
+				</RandomSequenceContainer>
+			</ChildrenList>
+		</WorkUnit>
+	</Containers>
+</WwiseDocument>

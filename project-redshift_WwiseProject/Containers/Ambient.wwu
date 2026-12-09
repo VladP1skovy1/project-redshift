@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{65DA5AB4-B68F-4F1B-B2B5-60C98A42BB4D}" SchemaVersion="133" RootDocumentID="{58E78E05-E98E-4049-8F70-9351DB8773C8}" ParentDocumentID="{58E78E05-E98E-4049-8F70-9351DB8773C8}">
+	<Containers>
+		<WorkUnit Name="Ambient" ID="{65DA5AB4-B68F-4F1B-B2B5-60C98A42BB4D}" OwnerID="{58E78E05-E98E-4049-8F70-9351DB8773C8}" PersistMode="Nested">
+			<ChildrenList>
+				<WorkUnit Name="Ambient_Sea" ID="{B47C828C-CCF7-4A27-BD0E-EF7FEB488774}" PersistMode="Reference"/>
+			</ChildrenList>
+		</WorkUnit>
+	</Containers>
+</WwiseDocument>
