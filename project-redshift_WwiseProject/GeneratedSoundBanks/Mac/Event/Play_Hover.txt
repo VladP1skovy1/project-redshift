@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	1962302600	Play_Hover			\UI\Play_Hover	
+

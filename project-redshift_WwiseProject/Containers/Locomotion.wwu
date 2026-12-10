@@ -1,0 +1,1198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{13654D08-5A7C-4668-8A7B-7D383B66D58F}" SchemaVersion="133" RootDocumentID="{58E78E05-E98E-4049-8F70-9351DB8773C8}" ParentDocumentID="{58E78E05-E98E-4049-8F70-9351DB8773C8}">
+	<Containers>
+		<WorkUnit Name="Locomotion" ID="{13654D08-5A7C-4668-8A7B-7D383B66D58F}" OwnerID="{58E78E05-E98E-4049-8F70-9351DB8773C8}" PersistMode="Nested">
+			<ChildrenList>
+				<Folder Name="Jump" ID="{D19F1680-D48D-416E-812E-33F53890A953}" ShortID="785134752">
+					<ChildrenList>
+						<RandomSequenceContainer Name="Jump_Container" ID="{10119E8B-63E0-4888-A90C-B1626C63388E}" ShortID="677944339">
+							<PropertyList>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{D40D1D13-08E7-4E94-ACA1-EDADC6F72A99}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="75"/>
+													<Property Name="Min" Type="Real64" Value="-75"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Jump_bcp" ID="{1A9E9199-71AF-40B1-94A7-9D3CAF298A4A}" ShortID="860851943">
+									<PropertyList>
+										<Property Name="Inclusion" Type="bool">
+											<ValueList>
+												<Value>False</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="real-wet-fart" ID="{3F90D384-80A5-4ADE-9467-43CF3AE99030}">
+											<PropertyList>
+												<Property Name="LoopBegin" Type="Real64" Value="0.26174"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+												<Property Name="TrimBegin" Type="Real64" Value="0.26174"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>real-wet-fart.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="1048744929"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="real-wet-fart" ID="{3F90D384-80A5-4ADE-9467-43CF3AE99030}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="678839__cartchaos__jump" ID="{001601A8-92FF-4681-BCB9-BA8AA9357F5B}" ShortID="544286169">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="678839__cartchaos__jump" ID="{D432198A-DB64-4CBC-B4F7-7C0C870E8F7F}">
+											<PropertyList>
+												<Property Name="FadeOutDuration" Type="Real64" Value="0.0917"/>
+												<Property Name="LoopEnd" Type="Real64" Value="0.5144"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+												<Property Name="TrimBegin" Type="Real64" Value="0.1842"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>678839__cartchaos__jump.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="365832158"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="678839__cartchaos__jump" ID="{D432198A-DB64-4CBC-B4F7-7C0C870E8F7F}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</RandomSequenceContainer>
+					</ChildrenList>
+				</Folder>
+				<PropertyContainer Name="Footsteps" ID="{CB902994-79CC-48EE-BA76-8B855EDA563D}" ShortID="496156998">
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<SwitchContainer Name="Footsteps" ID="{5A3B1698-33A2-4BD1-A9E4-74D6CAE347BA}" ShortID="348448334">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+								</Reference>
+								<Reference Name="DefaultSwitchOrState">
+									<ObjectRef Name="Stone" ID="{FAD9830B-2E8C-4448-8EBC-1CEB19E99504}" WorkUnitID="{6E156210-027C-4C6F-A8DD-2FA7EF73A654}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+								</Reference>
+								<Reference Name="SwitchGroupOrStateGroup">
+									<ObjectRef Name="Footsteps_SurfaceMaterial" ID="{42DCFA1D-540D-473D-8539-4BD0774C79C3}" WorkUnitID="{6E156210-027C-4C6F-A8DD-2FA7EF73A654}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<RandomSequenceContainer Name="Stone" ID="{7500ABCC-E2C8-4D87-A81F-2C2DECC1A326}" ShortID="364971687">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ModifierList>
+												<ModifierInfo>
+													<Modifier Name="" ID="{79692C5B-39F9-446A-A8CE-7804349B3E1D}">
+														<PropertyList>
+															<Property Name="Enabled" Type="bool" Value="True"/>
+															<Property Name="Max" Type="Real64" Value="150"/>
+															<Property Name="Min" Type="Real64" Value="-175"/>
+														</PropertyList>
+													</Modifier>
+												</ModifierInfo>
+											</ModifierList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="freesound_community-concrete-footsteps-6752" ID="{4759C013-9D1D-4085-BE78-46AA6C19F9CC}" ShortID="738345791">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="freesound_community-concrete-footsteps-6752" ID="{52A70DDE-805C-4C4D-B711-DB4C4F9BC416}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.20045"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.02226"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.32256"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>freesound_community-concrete-footsteps-6752.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="792486933"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="freesound_community-concrete-footsteps-6752" ID="{52A70DDE-805C-4C4D-B711-DB4C4F9BC416}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="freesound_community-concrete-footsteps-6752_01" ID="{78CBB6BB-B967-4DA6-9EDB-C49D9CE11A3C}" ShortID="194124268">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="freesound_community-concrete-footsteps-6752" ID="{59566B68-FC64-4629-87F8-CC9A60E545FE}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.07112"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.4367"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.64491"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>freesound_community-concrete-footsteps-6752.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="963974167"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="freesound_community-concrete-footsteps-6752" ID="{59566B68-FC64-4629-87F8-CC9A60E545FE}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="freesound_community-concrete-footsteps-6752_02" ID="{4568CAC8-19D7-4EC2-AD42-AEAF1331AF26}" ShortID="95487042">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="freesound_community-concrete-footsteps-6752" ID="{4E543B1B-CC46-4A89-87BB-F8DEF113C621}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.09227"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="1.65488"/>
+														<Property Name="TrimEnd" Type="Real64" Value="1.94529"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>freesound_community-concrete-footsteps-6752.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="443667404"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="freesound_community-concrete-footsteps-6752" ID="{4E543B1B-CC46-4A89-87BB-F8DEF113C621}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="freesound_community-concrete-footsteps-6752_03" ID="{02AB4351-BDCD-43EF-8E29-5DC43B500C43}" ShortID="1045704638">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="freesound_community-concrete-footsteps-6752" ID="{A77C287B-CDE3-4110-B17C-086792C6813D}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.12271"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="1.67009"/>
+														<Property Name="TrimEnd" Type="Real64" Value="1.97521"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>freesound_community-concrete-footsteps-6752.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="351578754"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="freesound_community-concrete-footsteps-6752" ID="{A77C287B-CDE3-4110-B17C-086792C6813D}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</RandomSequenceContainer>
+								<RandomSequenceContainer Name="Grass" ID="{C604DF18-906F-443D-9321-03BCFF8E0BED}" ShortID="221565660">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ModifierList>
+												<ModifierInfo>
+													<Modifier Name="" ID="{985B0405-155F-45A0-A118-40C8ADE6F997}">
+														<PropertyList>
+															<Property Name="Enabled" Type="bool" Value="True"/>
+															<Property Name="Max" Type="Real64" Value="150"/>
+															<Property Name="Min" Type="Real64" Value="-175"/>
+														</PropertyList>
+													</Modifier>
+												</ModifierInfo>
+											</ModifierList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects" ID="{35D2E965-131B-4F45-AB34-6F9645E62F53}" ShortID="303587375">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects" ID="{68B40FF5-9D08-4A8B-A643-069A483517AA}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.33036"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.10164"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.81714"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="648580235"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects" ID="{68B40FF5-9D08-4A8B-A643-069A483517AA}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects_01" ID="{04FC57DB-93E3-478C-9216-ED8AB587B4AC}" ShortID="761069308">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects" ID="{27719959-0E6E-462E-8EE8-BC5DEDD58BFA}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.29786"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.81784"/>
+														<Property Name="TrimEnd" Type="Real64" Value="1.39223"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="538930333"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects" ID="{27719959-0E6E-462E-8EE8-BC5DEDD58BFA}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects_02" ID="{480B7123-9DD9-49AE-BC72-B55CEDE70608}" ShortID="1069187063">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects" ID="{16B1D3D6-8426-4C5C-9DBA-924B8E5216A7}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.31879"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="1.62209"/>
+														<Property Name="TrimEnd" Type="Real64" Value="2.12499"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="117395306"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects" ID="{16B1D3D6-8426-4C5C-9DBA-924B8E5216A7}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects_03" ID="{E320F99D-495F-44C3-90DD-E61B4DCC1001}" ShortID="415847910">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects" ID="{8EC9F81D-4EA0-4737-B01B-6EC1C74295E6}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.23717"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="2.24817"/>
+														<Property Name="TrimEnd" Type="Real64" Value="2.72116"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="202428915"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects" ID="{8EC9F81D-4EA0-4737-B01B-6EC1C74295E6}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</RandomSequenceContainer>
+								<RandomSequenceContainer Name="Leaves" ID="{4612157B-6BDF-40C7-8711-F5245825957E}" ShortID="920651104">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ModifierList>
+												<ModifierInfo>
+													<Modifier Name="" ID="{0852C558-AE7A-4CD5-B398-C6874FF2A73F}">
+														<PropertyList>
+															<Property Name="Enabled" Type="bool" Value="True"/>
+															<Property Name="Max" Type="Real64" Value="150"/>
+															<Property Name="Min" Type="Real64" Value="-175"/>
+														</PropertyList>
+													</Modifier>
+												</ModifierInfo>
+											</ModifierList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+										</Reference>
+									</ReferenceList>
+								</RandomSequenceContainer>
+								<RandomSequenceContainer Name="Metal" ID="{9F79EC4A-1AAB-43C8-8BE7-3506E9139844}" ShortID="146088320">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ModifierList>
+												<ModifierInfo>
+													<Modifier Name="" ID="{C8A72168-76D8-4FBE-A8D7-C9F7E15795DC}">
+														<PropertyList>
+															<Property Name="Enabled" Type="bool" Value="True"/>
+															<Property Name="Max" Type="Real64" Value="150"/>
+															<Property Name="Min" Type="Real64" Value="-175"/>
+														</PropertyList>
+													</Modifier>
+												</ModifierInfo>
+											</ModifierList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="398937__softdistortionfx__metal-footsteps" ID="{8DFFE26C-C15C-4292-9E07-CCC26FEC52C5}" ShortID="98516012">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="398937__softdistortionfx__metal-footsteps" ID="{8A4D00BD-9054-4AEB-BC29-78BAF2900E70}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.16532"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.36584"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>398937__softdistortionfx__metal-footsteps.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="795500012"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="398937__softdistortionfx__metal-footsteps" ID="{8A4D00BD-9054-4AEB-BC29-78BAF2900E70}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="398937__softdistortionfx__metal-footsteps_01" ID="{7FEE0930-02F6-4ED6-A189-F25EBA541B1F}" ShortID="677410756">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="398937__softdistortionfx__metal-footsteps" ID="{8699C85B-A45B-474C-85BD-999221DA884F}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.16532"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.64018"/>
+														<Property Name="TrimEnd" Type="Real64" Value="1.04573"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>398937__softdistortionfx__metal-footsteps.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1036767805"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="398937__softdistortionfx__metal-footsteps" ID="{8699C85B-A45B-474C-85BD-999221DA884F}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="398937__softdistortionfx__metal-footsteps_02" ID="{54A0AA07-A7FB-4313-ABF4-5341D0662E88}" ShortID="1040476649">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="398937__softdistortionfx__metal-footsteps" ID="{8DBDF2CF-48E2-4F93-8AB5-296C15039F23}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.17958"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="1.2434"/>
+														<Property Name="TrimEnd" Type="Real64" Value="1.57201"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>398937__softdistortionfx__metal-footsteps.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="560993117"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="398937__softdistortionfx__metal-footsteps" ID="{8DBDF2CF-48E2-4F93-8AB5-296C15039F23}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="398937__softdistortionfx__metal-footsteps_03" ID="{AB83A12C-0E0F-4D78-BE1B-C7CB092D48C8}" ShortID="334692529">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="398937__softdistortionfx__metal-footsteps" ID="{00C3055D-F477-4983-A1C2-9E8E7004DE22}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.09864"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="1.85816"/>
+														<Property Name="TrimEnd" Type="Real64" Value="2.14935"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>398937__softdistortionfx__metal-footsteps.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="473295430"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="398937__softdistortionfx__metal-footsteps" ID="{00C3055D-F477-4983-A1C2-9E8E7004DE22}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="398937__softdistortionfx__metal-footsteps_04" ID="{002969A0-29F1-4013-AD2B-8C80F8BF119C}" ShortID="424354324">
+											<PropertyList>
+												<Property Name="Weight" Type="Real64">
+													<ValueList>
+														<Value>20</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="398937__softdistortionfx__metal-footsteps" ID="{755700D7-A625-462B-AE4D-20A98C44EC58}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.09864"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="2.46469"/>
+														<Property Name="TrimEnd" Type="Real64" Value="2.84839"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>398937__softdistortionfx__metal-footsteps.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="462833613"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="398937__softdistortionfx__metal-footsteps" ID="{755700D7-A625-462B-AE4D-20A98C44EC58}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</RandomSequenceContainer>
+								<RandomSequenceContainer Name="Sand" ID="{71C6694D-4CB7-427B-A4AD-881B023D66D7}" ShortID="384326544">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ModifierList>
+												<ModifierInfo>
+													<Modifier Name="" ID="{AAAD57EA-0DA5-4A9B-A72A-785FE1A9BF02}">
+														<PropertyList>
+															<Property Name="Enabled" Type="bool" Value="True"/>
+															<Property Name="Max" Type="Real64" Value="150"/>
+															<Property Name="Min" Type="Real64" Value="-175"/>
+														</PropertyList>
+													</Modifier>
+												</ModifierInfo>
+											</ModifierList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono" ID="{65933533-48A0-43CC-9E6D-37D6AE13E7C4}" ShortID="406776481">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono" ID="{A02407D7-4E41-409A-8AC8-996E582D81E7}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.20845"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.04499"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.53038"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="749311345"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono" ID="{A02407D7-4E41-409A-8AC8-996E582D81E7}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono_01" ID="{133F528A-AE0E-41D9-BDC7-316B5DD70820}" ShortID="705712710">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono" ID="{C89B9957-BD50-457E-B31C-ACAC3F144EE1}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.20845"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="1.0097"/>
+														<Property Name="TrimEnd" Type="Real64" Value="1.51776"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="487809490"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono" ID="{C89B9957-BD50-457E-B31C-ACAC3F144EE1}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono_02" ID="{DFF5E3EC-1D28-4455-A220-7C25ACE47C24}" ShortID="833988741">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono" ID="{96A8F1E5-7CB7-4586-AC5A-738B7DD19FF2}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.20845"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="2.18633"/>
+														<Property Name="TrimEnd" Type="Real64" Value="2.79837"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="769503224"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono" ID="{96A8F1E5-7CB7-4586-AC5A-738B7DD19FF2}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono_03" ID="{A3ECDE5B-A17B-4902-AB0C-321706024A29}" ShortID="812830181">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono" ID="{B76D849E-C828-4FB7-9410-A481E67D66FA}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.20845"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="3.38695"/>
+														<Property Name="TrimEnd" Type="Real64" Value="4.03488"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="496515443"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono" ID="{B76D849E-C828-4FB7-9410-A481E67D66FA}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono_04" ID="{C884A6DD-373A-4D56-A0C6-3878F660CA3B}" ShortID="400636847">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono" ID="{1BBB2E55-997D-4A31-8F92-27A3EEB055C3}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.20845"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="4.61307"/>
+														<Property Name="TrimEnd" Type="Real64" Value="5.19218"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="248899925"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono" ID="{1BBB2E55-997D-4A31-8F92-27A3EEB055C3}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</RandomSequenceContainer>
+								<RandomSequenceContainer Name="Water" ID="{C4F37C26-9E0E-4E40-B7E2-0813B243E445}" ShortID="195629108">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ModifierList>
+												<ModifierInfo>
+													<Modifier Name="" ID="{2FAE2665-9940-480D-ADE0-A88257D02D3B}">
+														<PropertyList>
+															<Property Name="Enabled" Type="bool" Value="True"/>
+															<Property Name="Max" Type="Real64" Value="150"/>
+															<Property Name="Min" Type="Real64" Value="-175"/>
+														</PropertyList>
+													</Modifier>
+												</ModifierInfo>
+											</ModifierList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="674340__d-ryro__footsteps-water" ID="{5F5BDCF1-7C9C-4596-8E29-DA898973C562}" ShortID="605284806">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>5</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="674340__d-ryro__footsteps-water" ID="{0CDFA8FF-D3F6-4525-8D8E-6B5EBBA641B8}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.27653"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="2.91599"/>
+														<Property Name="TrimEnd" Type="Real64" Value="3.44338"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>674340__d-ryro__footsteps-water.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="162341463"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="674340__d-ryro__footsteps-water" ID="{0CDFA8FF-D3F6-4525-8D8E-6B5EBBA641B8}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="674340__d-ryro__footsteps-water_01" ID="{7F4E5C02-A1DD-4707-9CA5-B02C65B26D20}" ShortID="711331755">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>5</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="674340__d-ryro__footsteps-water" ID="{20F6C877-6F57-4657-A123-51ED9922F622}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.16701"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="4.04944"/>
+														<Property Name="TrimEnd" Type="Real64" Value="4.55561"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>674340__d-ryro__footsteps-water.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1033365878"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="674340__d-ryro__footsteps-water" ID="{20F6C877-6F57-4657-A123-51ED9922F622}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="674340__d-ryro__footsteps-water_02" ID="{A2FCFBA9-1C9D-41D1-820D-4D2ED62DE5BD}" ShortID="17684341">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>5</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="674340__d-ryro__footsteps-water" ID="{26DC9AD9-C1F1-4B1A-A7CE-9AA06FB99A92}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.29229"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="5.26144"/>
+														<Property Name="TrimEnd" Type="Real64" Value="5.72502"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>674340__d-ryro__footsteps-water.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="441381213"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="674340__d-ryro__footsteps-water" ID="{26DC9AD9-C1F1-4B1A-A7CE-9AA06FB99A92}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="674340__d-ryro__footsteps-water_03" ID="{A269BC30-266C-46CA-A8B3-479386B4E38A}" ShortID="204408352">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>5</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="674340__d-ryro__footsteps-water" ID="{73FDAE84-FA30-4496-8216-5D52F05A75E3}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.23459"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="9.47531"/>
+														<Property Name="TrimEnd" Type="Real64" Value="9.8574"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>674340__d-ryro__footsteps-water.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="128004630"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="674340__d-ryro__footsteps-water" ID="{73FDAE84-FA30-4496-8216-5D52F05A75E3}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="674340__d-ryro__footsteps-water_04" ID="{86B8F060-8D38-4472-91C2-950B3D91411B}" ShortID="864663671">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>5</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="674340__d-ryro__footsteps-water" ID="{0A21E5B4-A0F4-4C78-93C3-12062B7B6943}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.27653"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.59256"/>
+														<Property Name="TrimEnd" Type="Real64" Value="1.04007"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>674340__d-ryro__footsteps-water.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="824862489"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="674340__d-ryro__footsteps-water" ID="{0A21E5B4-A0F4-4C78-93C3-12062B7B6943}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</RandomSequenceContainer>
+								<RandomSequenceContainer Name="Dirt" ID="{C0677BC8-E21A-4F5A-9252-FDE5377479B5}" ShortID="572691601">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="freesound_community-footsteps-dirt-gravel-6823" ID="{1F69023A-BB8F-41AE-A9DF-AB9E543854DC}" ShortID="166696337">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="freesound_community-footsteps-dirt-gravel-6823" ID="{C79DBC6F-2CD3-49B9-99E2-273C409D3497}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.13869"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.33897"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.68991"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>freesound_community-footsteps-dirt-gravel-6823.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="929882670"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="freesound_community-footsteps-dirt-gravel-6823" ID="{C79DBC6F-2CD3-49B9-99E2-273C409D3497}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="freesound_community-footsteps-dirt-gravel-6823_01" ID="{08C460B0-DCAF-404F-8CB5-A7FF6B483BE2}" ShortID="571603973">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="freesound_community-footsteps-dirt-gravel-6823" ID="{D03B3FE8-3ED1-4912-8516-5EC5EBCF667C}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.15117"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="1.21737"/>
+														<Property Name="TrimEnd" Type="Real64" Value="1.60306"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>freesound_community-footsteps-dirt-gravel-6823.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="796895389"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="freesound_community-footsteps-dirt-gravel-6823" ID="{D03B3FE8-3ED1-4912-8516-5EC5EBCF667C}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="freesound_community-footsteps-dirt-gravel-6823_02" ID="{D96D6DA0-B605-45DB-A5BF-5236F041FE13}" ShortID="749550237">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="freesound_community-footsteps-dirt-gravel-6823" ID="{563B23E5-AC51-4590-A77C-817AE867DF8F}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.07622"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="2.03285"/>
+														<Property Name="TrimEnd" Type="Real64" Value="2.33643"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>freesound_community-footsteps-dirt-gravel-6823.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1042862144"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="freesound_community-footsteps-dirt-gravel-6823" ID="{563B23E5-AC51-4590-A77C-817AE867DF8F}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="freesound_community-footsteps-dirt-gravel-6823_03" ID="{5CD24E64-DFA3-4790-B2E7-66F77B06E1B8}" ShortID="1016626508">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="freesound_community-footsteps-dirt-gravel-6823" ID="{AD284FEC-12BB-40CD-B352-06254190AC54}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.19098"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="2.78813"/>
+														<Property Name="TrimEnd" Type="Real64" Value="3.16605"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>freesound_community-footsteps-dirt-gravel-6823.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="392079642"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="freesound_community-footsteps-dirt-gravel-6823" ID="{AD284FEC-12BB-40CD-B352-06254190AC54}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="freesound_community-footsteps-dirt-gravel-6823_04" ID="{44C25C60-6DCB-4050-A073-F033A58DA74A}" ShortID="25033433">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="freesound_community-footsteps-dirt-gravel-6823" ID="{C56FA98E-7153-4CAE-9F7E-673BC62E2FEC}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.19098"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="3.53303"/>
+														<Property Name="TrimEnd" Type="Real64" Value="3.88"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>freesound_community-footsteps-dirt-gravel-6823.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="938374676"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="freesound_community-footsteps-dirt-gravel-6823" ID="{C56FA98E-7153-4CAE-9F7E-673BC62E2FEC}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</RandomSequenceContainer>
+							</ChildrenList>
+							<GroupingInfo>
+								<GroupingBehaviorList>
+									<GroupingBehavior>
+										<ItemRef Name="Grass" ID="{C604DF18-906F-443D-9321-03BCFF8E0BED}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="Water" ID="{C4F37C26-9E0E-4E40-B7E2-0813B243E445}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="Metal" ID="{9F79EC4A-1AAB-43C8-8BE7-3506E9139844}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="Sand" ID="{71C6694D-4CB7-427B-A4AD-881B023D66D7}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="Leaves" ID="{4612157B-6BDF-40C7-8711-F5245825957E}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="Dirt" ID="{C0677BC8-E21A-4F5A-9252-FDE5377479B5}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="Stone" ID="{7500ABCC-E2C8-4D87-A81F-2C2DECC1A326}"/>
+									</GroupingBehavior>
+								</GroupingBehaviorList>
+								<GroupingList>
+									<Grouping>
+										<SwitchRef Name="Leaves" ID="{30EF2802-B63D-4B34-8249-CCD595B2402B}"/>
+										<ItemList>
+											<ItemRef Name="Leaves" ID="{4612157B-6BDF-40C7-8711-F5245825957E}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Stone" ID="{FAD9830B-2E8C-4448-8EBC-1CEB19E99504}"/>
+										<ItemList>
+											<ItemRef Name="Stone" ID="{7500ABCC-E2C8-4D87-A81F-2C2DECC1A326}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Grass" ID="{474EC50B-8BD6-464F-8601-2DA1E302632C}"/>
+										<ItemList>
+											<ItemRef Name="Grass" ID="{C604DF18-906F-443D-9321-03BCFF8E0BED}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Water" ID="{C011F24E-6B61-4E40-9C9F-1E13AC026E54}"/>
+										<ItemList>
+											<ItemRef Name="Water" ID="{C4F37C26-9E0E-4E40-B7E2-0813B243E445}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Dirt" ID="{4EBE515E-EF2D-4D0E-B012-B92DC4FF3D23}"/>
+										<ItemList>
+											<ItemRef Name="Dirt" ID="{C0677BC8-E21A-4F5A-9252-FDE5377479B5}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Sand" ID="{0068047E-F96A-4BC1-90B5-0487199124E8}"/>
+										<ItemList>
+											<ItemRef Name="Sand" ID="{71C6694D-4CB7-427B-A4AD-881B023D66D7}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Metal" ID="{EFD0A0F0-09FA-4B43-9477-07B043EE5578}"/>
+										<ItemList>
+											<ItemRef Name="Metal" ID="{9F79EC4A-1AAB-43C8-8BE7-3506E9139844}"/>
+										</ItemList>
+									</Grouping>
+								</GroupingList>
+							</GroupingInfo>
+						</SwitchContainer>
+					</ChildrenList>
+				</PropertyContainer>
+			</ChildrenList>
+		</WorkUnit>
+	</Containers>
+</WwiseDocument>
