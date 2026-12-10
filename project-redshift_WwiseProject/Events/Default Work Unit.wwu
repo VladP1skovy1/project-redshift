@@ -25,6 +25,17 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_PistolContainer" ID="{0080A32C-183E-49E4-93EF-F66A77913B5A}">
+					<ChildrenList>
+						<Action Name="" ID="{B6B8D638-D24E-471C-845A-8848618FA083}" ShortID="521759673">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="PistolContainer" ID="{32E7D9D6-D7B5-4E1F-A7A2-53226016251C}" WorkUnitID="{A6DE19A1-6A6F-41A9-A394-5A0C91408F22}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{0EF5244B-4869-423A-8023-96794E7E4B76}",
     "Language": "SFX",
-    "Hash": "{12548FE0-2F44-BDD7-94B9-BA9110434F5A}",
+    "Hash": "{C717C8D3-7E42-AB88-6CFA-80CFF4E90EA5}",
     "ObjectPath": "Play_Footsteps",
     "ShortName": "Play_Footsteps",
     "Path": "Event/Play_Footsteps.bnk",
@@ -22,7 +22,25 @@
       "Location": "Loose",
       "ShortName": "Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects.wav",
       "Path": "Media/117395306.wem",
-      "CachePath": "9E/{9E92D234-DDF3-DFBA-03F5-340358C79BE0}.wem"
+      "CachePath": "F2/{F205E6F3-8D51-6E2A-301A-3DCE7F5CAB05}.wem"
+     },
+     {
+      "Id": "128004630",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "674340__d-ryro__footsteps-water.wav",
+      "Path": "Media/128004630.wem",
+      "CachePath": "46/{4616D482-9DA9-3C1A-5C52-798AF2EA5771}.wem"
+     },
+     {
+      "Id": "162341463",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "674340__d-ryro__footsteps-water.wav",
+      "Path": "Media/162341463.wem",
+      "CachePath": "C0/{C0D6A8BA-FF86-FB0A-BF6F-A28A45F0F0A5}.wem"
      },
      {
       "Id": "202428915",
@@ -31,7 +49,16 @@
       "Location": "Loose",
       "ShortName": "Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects.wav",
       "Path": "Media/202428915.wem",
-      "CachePath": "15/{15C1B059-3DC5-357A-AF37-42FFBF030D90}.wem"
+      "CachePath": "E5/{E509EB1C-EF5D-D184-20FB-EAE3E1F6CC6B}.wem"
+     },
+     {
+      "Id": "248899925",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono.wav",
+      "Path": "Media/248899925.wem",
+      "CachePath": "02/{02F1EEEA-5BAC-F956-C6A6-29B201C6911F}.wem"
      },
      {
       "Id": "351578754",
@@ -40,7 +67,25 @@
       "Location": "Loose",
       "ShortName": "freesound_community-concrete-footsteps-6752.wav",
       "Path": "Media/351578754.wem",
-      "CachePath": "2C/{2CD0A68A-186F-4DE4-A4D5-C960F16D8938}.wem"
+      "CachePath": "38/{38801BB2-A760-0666-DDF7-5B0BDA30057C}.wem"
+     },
+     {
+      "Id": "392079642",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "freesound_community-footsteps-dirt-gravel-6823.wav",
+      "Path": "Media/392079642.wem",
+      "CachePath": "EB/{EB9627BD-A720-31E1-F42A-74987498579A}.wem"
+     },
+     {
+      "Id": "441381213",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "674340__d-ryro__footsteps-water.wav",
+      "Path": "Media/441381213.wem",
+      "CachePath": "A9/{A9143C3B-F63A-3113-66C4-0EBD140ECE57}.wem"
      },
      {
       "Id": "443667404",
@@ -49,7 +94,43 @@
       "Location": "Loose",
       "ShortName": "freesound_community-concrete-footsteps-6752.wav",
       "Path": "Media/443667404.wem",
-      "CachePath": "14/{14CEA9DE-AB2E-BC5A-C0B4-C075F592358A}.wem"
+      "CachePath": "21/{21ED2ACF-89ED-F925-F491-978B248BCD8A}.wem"
+     },
+     {
+      "Id": "462833613",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "398937__softdistortionfx__metal-footsteps.wav",
+      "Path": "Media/462833613.wem",
+      "CachePath": "C5/{C5B50245-EA6A-F03F-F58B-FACCC0A7E91B}.wem"
+     },
+     {
+      "Id": "473295430",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "398937__softdistortionfx__metal-footsteps.wav",
+      "Path": "Media/473295430.wem",
+      "CachePath": "53/{53539E77-2E0F-B549-AB60-2918E060788B}.wem"
+     },
+     {
+      "Id": "487809490",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono.wav",
+      "Path": "Media/487809490.wem",
+      "CachePath": "43/{43AD25D7-DFFC-00C4-C529-C22DDF383DF9}.wem"
+     },
+     {
+      "Id": "496515443",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono.wav",
+      "Path": "Media/496515443.wem",
+      "CachePath": "7B/{7B6521E7-B409-2314-1EED-75484E93499A}.wem"
      },
      {
       "Id": "538930333",
@@ -58,7 +139,16 @@
       "Location": "Loose",
       "ShortName": "Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects.wav",
       "Path": "Media/538930333.wem",
-      "CachePath": "6B/{6BD43C60-631C-5D6D-10C8-B484442B2620}.wem"
+      "CachePath": "AB/{AB020C96-CC1A-1AD7-C190-1475051D3F45}.wem"
+     },
+     {
+      "Id": "560993117",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "398937__softdistortionfx__metal-footsteps.wav",
+      "Path": "Media/560993117.wem",
+      "CachePath": "D9/{D96922F6-7B75-80D0-9294-96EEE1897E97}.wem"
      },
      {
       "Id": "648580235",
@@ -67,7 +157,25 @@
       "Location": "Loose",
       "ShortName": "Walking_on_Grass_Footsteps_on_Tall_Grass_Sound_Effects.wav",
       "Path": "Media/648580235.wem",
-      "CachePath": "27/{27695C43-EC34-10C5-5E62-DD64CCB259EC}.wem"
+      "CachePath": "86/{862203B6-3579-1576-E6D3-5A64A7521996}.wem"
+     },
+     {
+      "Id": "749311345",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono.wav",
+      "Path": "Media/749311345.wem",
+      "CachePath": "08/{081131A0-86A0-3F0D-9D04-9B46C9DB5C02}.wem"
+     },
+     {
+      "Id": "769503224",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "564893__nox_sound__footsteps_mountain_boots_wet_sand_sequence_mono.wav",
+      "Path": "Media/769503224.wem",
+      "CachePath": "BF/{BFA7E1D1-E720-6CFA-A40E-BAAF413F5C72}.wem"
      },
      {
       "Id": "792486933",
@@ -76,7 +184,52 @@
       "Location": "Loose",
       "ShortName": "freesound_community-concrete-footsteps-6752.wav",
       "Path": "Media/792486933.wem",
-      "CachePath": "E5/{E5168A2D-5869-7295-BE6B-317D472784AC}.wem"
+      "CachePath": "E9/{E9FD7822-EFBB-E8A7-6A75-0DA40C36D3DC}.wem"
+     },
+     {
+      "Id": "795500012",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "398937__softdistortionfx__metal-footsteps.wav",
+      "Path": "Media/795500012.wem",
+      "CachePath": "F1/{F1AAA563-4283-FCC7-EAFC-E1A4115EBF2F}.wem"
+     },
+     {
+      "Id": "796895389",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "freesound_community-footsteps-dirt-gravel-6823.wav",
+      "Path": "Media/796895389.wem",
+      "CachePath": "A7/{A73568BF-490F-45FD-F247-63878C952C6B}.wem"
+     },
+     {
+      "Id": "824862489",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "674340__d-ryro__footsteps-water.wav",
+      "Path": "Media/824862489.wem",
+      "CachePath": "C4/{C447F3B4-19CA-38E1-7D8C-218D2C931DE2}.wem"
+     },
+     {
+      "Id": "929882670",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "freesound_community-footsteps-dirt-gravel-6823.wav",
+      "Path": "Media/929882670.wem",
+      "CachePath": "35/{353C3A7D-7FDE-889A-3D81-1FDD7882F371}.wem"
+     },
+     {
+      "Id": "938374676",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "freesound_community-footsteps-dirt-gravel-6823.wav",
+      "Path": "Media/938374676.wem",
+      "CachePath": "89/{89F541A0-C86D-6EEC-4A7A-374F6D02651C}.wem"
      },
      {
       "Id": "963974167",
@@ -85,7 +238,34 @@
       "Location": "Loose",
       "ShortName": "freesound_community-concrete-footsteps-6752.wav",
       "Path": "Media/963974167.wem",
-      "CachePath": "A7/{A744EDD6-BB9A-A895-795F-E6277212B0F6}.wem"
+      "CachePath": "B1/{B142EAE2-654A-8640-FD3F-A3B1BD6C5F27}.wem"
+     },
+     {
+      "Id": "1033365878",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "674340__d-ryro__footsteps-water.wav",
+      "Path": "Media/1033365878.wem",
+      "CachePath": "7D/{7D1CC7D6-570F-E96A-C40A-8C04E46BFF0D}.wem"
+     },
+     {
+      "Id": "1036767805",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "398937__softdistortionfx__metal-footsteps.wav",
+      "Path": "Media/1036767805.wem",
+      "CachePath": "3A/{3A1C99DC-0B86-D774-401E-C5495FE89CFF}.wem"
+     },
+     {
+      "Id": "1042862144",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "freesound_community-footsteps-dirt-gravel-6823.wav",
+      "Path": "Media/1042862144.wem",
+      "CachePath": "6F/{6FCD6507-9044-03CA-5AE9-B7039F7F2921}.wem"
      }
     ],
     "Events": [
@@ -95,7 +275,7 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Footsteps",
       "GUID": "{0EF5244B-4869-423A-8023-96794E7E4B76}",
       "DurationType": "OneShot",
-      "DurationMin": "0.29575214",
+      "DurationMin": "0",
       "DurationMax": "0.79160744",
       "SwitchContainers": [
        {
@@ -142,6 +322,106 @@
           "Id": "648580235"
          }
         ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "Switch",
+         "GroupId": "2800435021",
+         "Id": "2654748154",
+         "GUID": "{C011F24E-6B61-4E40-9C9F-1E13AC026E54}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "128004630"
+         },
+         {
+          "Id": "162341463"
+         },
+         {
+          "Id": "441381213"
+         },
+         {
+          "Id": "824862489"
+         },
+         {
+          "Id": "1033365878"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "Switch",
+         "GroupId": "2800435021",
+         "Id": "2195636714",
+         "GUID": "{4EBE515E-EF2D-4D0E-B012-B92DC4FF3D23}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "392079642"
+         },
+         {
+          "Id": "796895389"
+         },
+         {
+          "Id": "929882670"
+         },
+         {
+          "Id": "938374676"
+         },
+         {
+          "Id": "1042862144"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "Switch",
+         "GroupId": "2800435021",
+         "Id": "803837735",
+         "GUID": "{0068047E-F96A-4BC1-90B5-0487199124E8}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "248899925"
+         },
+         {
+          "Id": "487809490"
+         },
+         {
+          "Id": "496515443"
+         },
+         {
+          "Id": "749311345"
+         },
+         {
+          "Id": "769503224"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "Switch",
+         "GroupId": "2800435021",
+         "Id": "2473969246",
+         "GUID": "{EFD0A0F0-09FA-4B43-9477-07B043EE5578}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "462833613"
+         },
+         {
+          "Id": "473295430"
+         },
+         {
+          "Id": "560993117"
+         },
+         {
+          "Id": "795500012"
+         },
+         {
+          "Id": "1036767805"
+         }
+        ]
        }
       ]
      }
@@ -172,6 +452,12 @@
         "GUID": "{FAD9830B-2E8C-4448-8EBC-1CEB19E99504}"
        },
        {
+        "Id": "2195636714",
+        "Name": "Dirt",
+        "ObjectPath": "\\Switches\\Default Work Unit\\Footsteps_SurfaceMaterial\\Dirt",
+        "GUID": "{4EBE515E-EF2D-4D0E-B012-B92DC4FF3D23}"
+       },
+       {
         "Id": "2473969246",
         "Name": "Metal",
         "ObjectPath": "\\Switches\\Default Work Unit\\Footsteps_SurfaceMaterial\\Metal",
@@ -194,6 +480,6 @@
     ]
    }
   ],
-  "FileHash": "{C62A25E9-5C47-8194-955B-1468225F4625}"
+  "FileHash": "{20ABAF0B-A593-0D85-0ADF-DE979874DB39}"
  }
 }

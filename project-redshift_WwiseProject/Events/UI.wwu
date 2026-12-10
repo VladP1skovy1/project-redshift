@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{115D6CC7-E53D-4CCB-9D54-92A7B53932C8}" SchemaVersion="133">
+	<Events>
+		<WorkUnit Name="UI" ID="{115D6CC7-E53D-4CCB-9D54-92A7B53932C8}" PersistMode="Standalone">
+			<ChildrenList>
+				<Event Name="Play_Hover" ID="{E18F667A-9DE5-4234-9C61-39171A2668D6}">
+					<ChildrenList>
+						<Action Name="" ID="{6E000812-73A1-4729-B464-18C99C39FB58}" ShortID="5865161">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Hover" ID="{509101B6-26DB-49B2-B75B-D6ECF9ED1FC3}" WorkUnitID="{B15F4F76-DB6E-419A-B9ED-6CEEA59C46E6}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Click" ID="{206F505A-2A6D-4278-8A78-5F00BBA276C7}">
+					<ChildrenList>
+						<Action Name="" ID="{C08E4A46-B65E-4BAC-890C-8D8D48C27D1F}" ShortID="114898229">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Click" ID="{057E24AA-2588-438E-938A-3B00C78635ED}" WorkUnitID="{B15F4F76-DB6E-419A-B9ED-6CEEA59C46E6}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+			</ChildrenList>
+		</WorkUnit>
+	</Events>
+</WwiseDocument>

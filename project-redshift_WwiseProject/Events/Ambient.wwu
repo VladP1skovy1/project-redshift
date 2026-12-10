@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{A8ACFB17-0E28-44C6-8B51-47595FDB2C36}" SchemaVersion="133">
+	<Events>
+		<WorkUnit Name="Ambient" ID="{A8ACFB17-0E28-44C6-8B51-47595FDB2C36}" PersistMode="Standalone">
+			<ChildrenList>
+				<Event Name="Play_sea_noize" ID="{06FB3692-E642-4FC1-AECE-7C90803118F7}">
+					<ChildrenList>
+						<Action Name="" ID="{ED32989A-2DB9-4E4B-8C42-375DC89671A6}" ShortID="669747553">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="sea_noize" ID="{251D986D-FD56-402E-88D4-7DEDA08113AF}" WorkUnitID="{B47C828C-CCF7-4A27-BD0E-EF7FEB488774}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+			</ChildrenList>
+		</WorkUnit>
+	</Events>
+</WwiseDocument>
