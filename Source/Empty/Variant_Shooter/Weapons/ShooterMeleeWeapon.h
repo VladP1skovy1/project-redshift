@@ -56,6 +56,10 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Melee")
 	FName ToolType = FName("Knife");
 
+	/** Resources this tool can harvest, e.g. "Wood" for an axe, later "Stone" for a pickaxe. Empty = harvests nothing */
+	UPROPERTY(EditAnywhere, Category="Melee|Harvesting")
+	TArray<FName> HarvestTags;
+
 	/** Damage type for ApplyPointDamage */
 	UPROPERTY(EditAnywhere, Category="Melee")
 	TSubclassOf<UDamageType> MeleeDamageType;
@@ -174,6 +178,10 @@ public:
 
 	UFUNCTION(BlueprintPure, Category="Melee")
 	FName GetToolType() const { return ToolType; }
+
+	/** Returns true if this tool can harvest resources with the given tag (e.g. "Wood") */
+	UFUNCTION(BlueprintPure, Category="Melee|Harvesting")
+	bool CanHarvest(FName HarvestTag) const { return !HarvestTag.IsNone() && HarvestTags.Contains(HarvestTag); }
 
 	/** Arms offset from the swing animation */
 	virtual FVector GetProceduralViewOffset() const override { return CurrentSwingOffset; }

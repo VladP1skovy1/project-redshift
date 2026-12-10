@@ -20,6 +20,9 @@
 #include "InputActionValue.h"
 #include "UObject/UObjectIterator.h"
 #include "HAL/IConsoleManager.h"
+#include "EmptyPlayerController.h"
+#include "Inventory/Components/InventoryComponent.h"
+#include "ShooterWeaponItemDefinition.h"
 
 // type "Shooter.ADSDebug 1" in the console to see aim down sights debug info
 static TAutoConsoleVariable<int32> CVarShooterADSDebug(TEXT("Shooter.ADSDebug"), 0, TEXT("Show aim down sights / reload offset debug info"));
@@ -79,7 +82,17 @@ void AShooterCharacter::BeginPlay()
 		}
 	}
 
-	if (OwnedWeapons.Num() > 0)
+	// weapons that are inventory items (InitialItems of the inventory component, pickups via E)
+	if (UInventoryComponent* Inventory = GetInventoryComponent())
+	{
+		Inventory->OnSlotUpdated.AddDynamic(this, &AShooterCharacter::OnInventorySlotUpdated);
+		Inventory->OnInventoryReset.AddDynamic(this, &AShooterCharacter::OnInventoryReset);
+
+		// the inventory already added its initial items during its own BeginPlay
+		SyncWeaponsWithInventory();
+	}
+
+	if (OwnedWeapons.Num() > 0 && !IsValid(CurrentWeapon))
 	{
 		EquipWeapon(OwnedWeapons[0]);
 	}
@@ -579,6 +592,12 @@ void AShooterCharacter::DoJumpEnd()
 
 void AShooterCharacter::DoStartFiring()
 {
+	// clicks in the inventory screen are not shots
+	if (IsInventoryScreenOpen())
+	{
+		return;
+	}
+
 	// fire the current weapon
 	if (CurrentWeapon && !IsDead())
 	{
@@ -826,6 +845,11 @@ void AShooterCharacter::PlayWeaponMontage(UAnimMontage* Montage, bool bFirstPers
 
 void AShooterCharacter::DoStartAimDownSights()
 {
+	if (IsInventoryScreenOpen())
+	{
+		return;
+	}
+
 	bWantsToAimDownSights = true;
 }
 
@@ -929,40 +953,170 @@ FVector AShooterCharacter::GetWeaponTargetLocation()
 
 void AShooterCharacter::AddWeaponClass(const TSubclassOf<AShooterWeapon>& WeaponClass)
 {
-	// do we already own this weapon?
-	AShooterWeapon* OwnedWeapon = FindWeaponOfType(WeaponClass);
-
-	if (!OwnedWeapon)
+	// direct weapon grant (old shooter pickups, Default Weapons). Inventory items go through SyncWeaponsWithInventory
+	if (!FindWeaponOfType(WeaponClass))
 	{
-		// spawn the new weapon
-		FActorSpawnParameters SpawnParams;
-		SpawnParams.Owner = this;
-		SpawnParams.Instigator = this;
-		SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-		SpawnParams.TransformScaleMethod = ESpawnActorScaleMethod::MultiplyWithRoot;
+		SpawnOwnedWeapon(WeaponClass, nullptr, true);
+	}
+}
 
-		AShooterWeapon* AddedWeapon = GetWorld()->SpawnActor<AShooterWeapon>(WeaponClass, GetActorTransform(), SpawnParams);
+AShooterWeapon* AShooterCharacter::SpawnOwnedWeapon(TSubclassOf<AShooterWeapon> WeaponClass, const UItemDefinition* FromItem, bool bEquip)
+{
+	if (!WeaponClass)
+	{
+		return nullptr;
+	}
 
-		if (AddedWeapon)
+	FActorSpawnParameters SpawnParams;
+	SpawnParams.Owner = this;
+	SpawnParams.Instigator = this;
+	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	SpawnParams.TransformScaleMethod = ESpawnActorScaleMethod::MultiplyWithRoot;
+
+	AShooterWeapon* AddedWeapon = GetWorld()->SpawnActor<AShooterWeapon>(WeaponClass, GetActorTransform(), SpawnParams);
+
+	if (!AddedWeapon)
+	{
+		return nullptr;
+	}
+
+	AddedWeapon->SetInventoryDefinition(FromItem);
+
+	// add the weapon to the owned list, keeping it sorted by number slot (1, 2...)
+	OwnedWeapons.Add(AddedWeapon);
+	OwnedWeapons.StableSort([](const AShooterWeapon& A, const AShooterWeapon& B)
+	{
+		return A.GetInventorySlot() < B.GetInventorySlot();
+	});
+
+	if (bEquip)
+	{
+		EquipWeapon(AddedWeapon);
+	}
+	else
+	{
+		// a freshly spawned weapon is visible in the hands: hide it until it gets selected
+		AddedWeapon->DeactivateWeapon();
+	}
+
+	return AddedWeapon;
+}
+
+AShooterWeapon* AShooterCharacter::FindWeaponForItem(const UItemDefinition* Item) const
+{
+	for (AShooterWeapon* Weapon : OwnedWeapons)
+	{
+		if (IsValid(Weapon) && Item && Weapon->GetInventoryDefinition() == Item)
 		{
-			// add the weapon to the owned list, keeping it sorted by number slot (1, 2, 3...)
-			OwnedWeapons.Add(AddedWeapon);
-			OwnedWeapons.StableSort([](const AShooterWeapon& A, const AShooterWeapon& B)
-			{
-				return A.GetInventorySlot() < B.GetInventorySlot();
-			});
-
-			// if we have an existing weapon, deactivate it
-			if (CurrentWeapon)
-			{
-				CurrentWeapon->DeactivateWeapon();
-			}
-
-			// switch to the new weapon
-			CurrentWeapon = AddedWeapon;
-			CurrentWeapon->ActivateWeapon(PlayerTag);
+			return Weapon;
 		}
 	}
+
+	return nullptr;
+}
+
+void AShooterCharacter::OnInventorySlotUpdated(int32 SlotIndex)
+{
+	SyncWeaponsWithInventory();
+}
+
+void AShooterCharacter::OnInventoryReset()
+{
+	SyncWeaponsWithInventory();
+}
+
+void AShooterCharacter::SyncWeaponsWithInventory()
+{
+	const UInventoryComponent* Inventory = GetInventoryComponent();
+
+	if (!Inventory || IsDead())
+	{
+		return;
+	}
+
+	// which weapon items are in the inventory right now
+	TArray<const UShooterWeaponItemDefinition*> WeaponItems;
+
+	for (const FInventorySlot& Slot : Inventory->GetAllSlots())
+	{
+		if (const UShooterWeaponItemDefinition* WeaponItem = Cast<const UShooterWeaponItemDefinition>(Slot.Item.Definition.Get()))
+		{
+			if (WeaponItem->WeaponClass)
+			{
+				WeaponItems.AddUnique(WeaponItem);
+			}
+		}
+	}
+
+	// remove weapons whose item left the inventory (dropped with Q, moved to a chest...)
+	for (int32 Index = OwnedWeapons.Num() - 1; Index >= 0; --Index)
+	{
+		AShooterWeapon* Weapon = OwnedWeapons[Index];
+
+		if (!IsValid(Weapon))
+		{
+			OwnedWeapons.RemoveAt(Index);
+			continue;
+		}
+
+		const UItemDefinition* Item = Weapon->GetInventoryDefinition();
+
+		// weapons not coming from the inventory are left alone
+		if (!Item || WeaponItems.Contains(Item))
+		{
+			continue;
+		}
+
+		if (Weapon == CurrentWeapon)
+		{
+			HolsterWeapon();
+		}
+
+		OwnedWeapons.RemoveAt(Index);
+		Weapon->Destroy();
+	}
+
+	// spawn weapons for new weapon items. If the hands are empty, take the new one
+	for (const UShooterWeaponItemDefinition* WeaponItem : WeaponItems)
+	{
+		if (!FindWeaponForItem(WeaponItem))
+		{
+			SpawnOwnedWeapon(WeaponItem->WeaponClass, WeaponItem, !IsValid(CurrentWeapon));
+		}
+	}
+}
+
+bool AShooterCharacter::UseInventorySlot(UInventoryComponent* Inventory, int32 SlotIndex)
+{
+	if (!Inventory || IsDead())
+	{
+		return false;
+	}
+
+	const UItemDefinition* Item = Inventory->GetSlot(SlotIndex).Item.Definition;
+
+	if (AShooterWeapon* Weapon = FindWeaponForItem(Item))
+	{
+		// double-click on the weapon in hands puts it away
+		if (Weapon == CurrentWeapon)
+		{
+			HolsterWeapon();
+		}
+		else
+		{
+			EquipWeapon(Weapon);
+		}
+
+		return true;
+	}
+
+	return false;
+}
+
+bool AShooterCharacter::IsInventoryScreenOpen() const
+{
+	const AEmptyPlayerController* PC = Cast<AEmptyPlayerController>(GetController());
+	return PC && PC->IsInventoryOpen();
 }
 
 void AShooterCharacter::OnWeaponActivated(AShooterWeapon* Weapon)

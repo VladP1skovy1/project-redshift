@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameFramework/PlayerController.h"
+#include "EmptyPlayerController.h"
 #include "ShooterPlayerController.generated.h"
 
 class UInputMappingContext;
@@ -16,31 +16,14 @@ class UShooterBulletCounterUI;
  *  Respawns the player pawn when it's destroyed
  */
 UCLASS(abstract, config="Game")
-class EMPTY_API AShooterPlayerController : public APlayerController
+class EMPTY_API AShooterPlayerController : public AEmptyPlayerController
 {
 	GENERATED_BODY()
 	
 protected:
 
-	/** Input mapping contexts for this player */
-	UPROPERTY(EditAnywhere, Category="Input|Input Mappings")
-	TArray<UInputMappingContext*> DefaultMappingContexts;
-
-	/** Input Mapping Contexts */
-	UPROPERTY(EditAnywhere, Category="Input|Input Mappings")
-	TArray<UInputMappingContext*> MobileExcludedMappingContexts;
-
-	/** Mobile controls widget to spawn */
-	UPROPERTY(EditAnywhere, Category="Input|Touch Controls")
-	TSubclassOf<UUserWidget> MobileControlsWidgetClass;
-
-	/** Pointer to the mobile controls widget */
-	UPROPERTY()
-	TObjectPtr<UUserWidget> MobileControlsWidget;
-
-	/** If true, the player will use UMG touch controls even if not playing on mobile platforms */
-	UPROPERTY(EditAnywhere, Config, Category = "Input|Touch Controls")
-	bool bForceTouchControls = false;
+	// Input mapping contexts, touch controls, the inventory screen and the interaction prompt
+	// are handled by AEmptyPlayerController (the inventory branch)
 
 	/** Character class to respawn when the possessed pawn is destroyed */
 	UPROPERTY(EditAnywhere, Category="Shooter|Respawn")
@@ -91,9 +74,6 @@ protected:
 	/** Called when the possessed pawn starts / stops aiming down sights */
 	UFUNCTION()
 	void OnPawnAimDownSightsChanged(bool bAiming);
-
-	/** Returns true if the player should use UMG touch controls */
-	bool ShouldUseTouchControls() const;
 
 public:
 

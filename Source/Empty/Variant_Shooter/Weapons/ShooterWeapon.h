@@ -14,6 +14,7 @@ class USkeletalMeshComponent;
 class UAnimMontage;
 class UAnimInstance;
 class UPointLightComponent;
+class UItemDefinition;
 
 /**
  *  Base class for a simple first person shooter weapon
@@ -100,6 +101,10 @@ protected:
 	float AimDownSightsVarianceMultiplier = 0.25f;
 
 	// ---------------- Inventory ----------------
+
+	/** Inventory item this weapon belongs to (set by the character when syncing with the inventory) */
+	UPROPERTY(Transient)
+	TObjectPtr<const UItemDefinition> InventoryDefinition;
 
 	/** Number key that selects this weapon: 1 = melee, 2 = firearms. Weapons sharing a slot are cycled by pressing the key again */
 	UPROPERTY(EditAnywhere, Category="Inventory", meta = (ClampMin = 1, ClampMax = 9))
@@ -412,6 +417,10 @@ public:
 
 	/** World location of the weapon tip (melee). Returns false if there is none */
 	virtual bool GetStrikeTipLocation(FVector& OutLocation) const { return false; }
+
+	/** Inventory item this weapon was created from (null for weapons given directly, e.g. old pickups) */
+	const UItemDefinition* GetInventoryDefinition() const { return InventoryDefinition; }
+	void SetInventoryDefinition(const UItemDefinition* Definition) { InventoryDefinition = Definition; }
 
 	/** Number key slot of this weapon */
 	int32 GetInventorySlot() const { return InventorySlot; }

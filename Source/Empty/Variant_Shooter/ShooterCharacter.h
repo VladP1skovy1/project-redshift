@@ -12,6 +12,8 @@ class UInputAction;
 class UInputComponent;
 class UPawnNoiseEmitterComponent;
 class UAnimInstance;
+class UItemDefinition;
+class UInventoryComponent;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FBulletCountUpdatedDelegate, int32, MagazineSize, int32, Bullets);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FDamagedDelegate, float, LifePercent);
@@ -329,6 +331,36 @@ public:
 
 	/** Puts the current weapon away, leaving empty hands */
 	void HolsterWeapon();
+
+	// ---------------- Inventory integration ----------------
+
+	/** Makes the owned weapons match the weapon items in the inventory (spawns new ones, removes dropped ones) */
+	void SyncWeaponsWithInventory();
+
+	/** Inventory changed */
+	UFUNCTION()
+	void OnInventorySlotUpdated(int32 SlotIndex);
+
+	UFUNCTION()
+	void OnInventoryReset();
+
+	/** Spawns a weapon of the given class and adds it to the owned list. Optionally takes it into the hands */
+	AShooterWeapon* SpawnOwnedWeapon(TSubclassOf<AShooterWeapon> WeaponClass, const UItemDefinition* FromItem, bool bEquip);
+
+	/** Returns the owned weapon created from the given inventory item, if any */
+	AShooterWeapon* FindWeaponForItem(const UItemDefinition* Item) const;
+
+	/** True while the inventory / storage screen is open (clicks go to the UI, not to the weapon) */
+	bool IsInventoryScreenOpen() const;
+
+public:
+
+	/** Takes the weapon in Inventory[SlotIndex] into the hands (or puts it away if it's already there).
+	 *  Not bound to anything yet: can be called from an inventory widget / Blueprint later */
+	UFUNCTION(BlueprintCallable, Category="Weapons")
+	bool UseInventorySlot(UInventoryComponent* Inventory, int32 SlotIndex);
+
+protected:
 
 	/** Returns true if there are weapons but none is in the hands */
 	UFUNCTION(BlueprintPure, Category="Weapons")
