@@ -1,0 +1,84 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "230504296",
+    "Type": "Event",
+    "GUID": "{0080A32C-183E-49E4-93EF-F66A77913B5A}",
+    "Language": "SFX",
+    "Hash": "{5125B143-6CF1-B3E7-4213-4849631399F1}",
+    "ObjectPath": "Play_PistolContainer",
+    "ShortName": "Play_PistolContainer",
+    "Path": "Event/Play_PistolContainer.bnk",
+    "Media": [
+     {
+      "Id": "190246332",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "gunshots_3.wav",
+      "Path": "Media/190246332.wem",
+      "CachePath": "C4/{C45CB4C5-9FE9-6B28-FFCA-FACE0F09ABFD}.wem"
+     },
+     {
+      "Id": "907350919",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "gunshots_2.wav",
+      "Path": "Media/907350919.wem",
+      "CachePath": "97/{9707F35D-93C0-0CE5-1DC5-8BE98BF606A8}.wem"
+     },
+     {
+      "Id": "947060492",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "gunshots_1.wav",
+      "Path": "Media/947060492.wem",
+      "CachePath": "25/{2578B0B8-5A9C-0790-5117-9B9CF68A744A}.wem"
+     },
+     {
+      "Id": "1058221278",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "gunshots_4.wav",
+      "Path": "Media/1058221278.wem",
+      "CachePath": "B0/{B043E8D4-260E-61C9-D3AB-A684CD602E0C}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "230504296",
+      "Name": "Play_PistolContainer",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_PistolContainer",
+      "GUID": "{0080A32C-183E-49E4-93EF-F66A77913B5A}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.7756605",
+      "DurationMax": "1.7818806",
+      "MediaRefs": [
+       {
+        "Id": "190246332"
+       },
+       {
+        "Id": "907350919"
+       },
+       {
+        "Id": "947060492"
+       },
+       {
+        "Id": "1058221278"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{C3694CD1-82CB-808A-DA15-BE8E5BFD7B4C}"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "1962302600",
+    "Type": "Event",
+    "GUID": "{E18F667A-9DE5-4234-9C61-39171A2668D6}",
+    "Language": "SFX",
+    "Hash": "{141E7BC9-CA75-93D4-D389-57E63B60C25B}",
+    "ObjectPath": "Play_Hover",
+    "ShortName": "Play_Hover",
+    "Path": "Event/Play_Hover.bnk",
+    "Media": [
+     {
+      "Id": "863231039",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "click_hower_mastered.wav",
+      "Path": "Media/863231039.wem",
+      "CachePath": "CA/{CAFD0C3D-68C2-EAFD-3937-BF73BCAAC58B}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1962302600",
+      "Name": "Play_Hover",
+      "ObjectPath": "\\Events\\UI\\Play_Hover",
+      "GUID": "{E18F667A-9DE5-4234-9C61-39171A2668D6}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.03232514",
+      "DurationMax": "0.04314889",
+      "MediaRefs": [
+       {
+        "Id": "863231039"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{D9C3FBD6-69BD-0C6A-79AD-844C90E93053}"
+ }
+}
