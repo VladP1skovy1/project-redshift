@@ -16,6 +16,7 @@
 #include "Engine/StaticMesh.h"
 #include "UObject/ConstructorHelpers.h"
 #include "TimerManager.h"
+#include "EngineUtils.h"
 
 namespace BeastPrivate
 {
@@ -146,6 +147,51 @@ void ABeastCharacter::SetRunning(bool bRun)
 {
 	bRunning = bRun;
 	GetCharacterMovement()->MaxWalkSpeed = bRun ? RunSpeed : WalkSpeed;
+}
+
+ABeastCharacter* ABeastCharacter::GetValidHerdLeader() const
+{
+	ABeastCharacter* Leader = HerdLeader.Get();
+	return IsValid(Leader) && Leader != this && !Leader->IsDead() ? Leader : nullptr;
+}
+
+ABeastCharacter* ABeastCharacter::ElectNewHerdLeader(ABeastCharacter* OldLeader)
+{
+	if (!OldLeader || !OldLeader->GetWorld())
+	{
+		return nullptr;
+	}
+
+	// everyone who followed the old leader
+	TArray<ABeastCharacter*> Followers;
+	for (TActorIterator<ABeastCharacter> It(OldLeader->GetWorld()); It; ++It)
+	{
+		if (*It != OldLeader && It->HerdLeader == OldLeader && !It->IsDead())
+		{
+			Followers.Add(*It);
+		}
+	}
+
+	if (Followers.IsEmpty())
+	{
+		return nullptr;
+	}
+
+	// the first follower takes over and starts its own idle movement (patrol route etc.)
+	ABeastCharacter* NewLeader = Followers[0];
+	NewLeader->HerdLeader = nullptr;
+
+	for (int32 Index = 1; Index < Followers.Num(); ++Index)
+	{
+		Followers[Index]->HerdLeader = NewLeader;
+	}
+
+	if (ABeastAIController* LeaderAI = Cast<ABeastAIController>(NewLeader->GetController()))
+	{
+		LeaderAI->ReturnToIdle();
+	}
+
+	return NewLeader;
 }
 
 void ABeastCharacter::NotifyTargetSpotted(AActor* Target)
@@ -445,6 +491,10 @@ void ABeastCharacter::OnDeath(AController* Killer, AActor* DamageCauser)
 
 	GetWorldTimerManager().ClearTimer(SimpleOneShotTimer);
 	bSimpleOneShotPlaying = false;
+
+	// a dead leader hands the herd over to one of its followers
+	ElectNewHerdLeader(this);
+	HerdLeader = nullptr;
 
 	OnBeastDied.Broadcast(this, Killer);
 	BP_OnDeath(Killer);

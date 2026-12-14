@@ -189,6 +189,37 @@ public:
 	UFUNCTION(BlueprintPure, Category="Beast|Idle Movement")
 	FRotator GetHomeRotation() const { return HomeRotation; }
 
+	// ---------- Herd ----------
+
+	/** Follow this beast (the herd leader) instead of doing own idle movement. Pick it on the level. Leave empty on the leader itself */
+	UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Beast|Herd")
+	TObjectPtr<ABeastCharacter> HerdLeader;
+
+	/** Closest a follower stands to the leader */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Herd", meta=(ClampMin=50, Units="cm"))
+	float HerdMinDistance = 250.0f;
+
+	/** Furthest a follower stands from the leader (how wide the herd is) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Herd", meta=(ClampMin=100, Units="cm"))
+	float HerdSpread = 700.0f;
+
+	/** A follower further than this from its spot runs to catch up */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Herd", meta=(ClampMin=100, Units="cm"))
+	float HerdCatchUpDistance = 1000.0f;
+
+	/** Followers pick a new spot around the leader every few seconds (random between min and max) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Herd", meta=(ClampMin=0, Units="s"))
+	float HerdShuffleTimeMin = 5.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Herd", meta=(ClampMin=0, Units="s"))
+	float HerdShuffleTimeMax = 12.0f;
+
+	/** Valid living leader this beast follows, or null */
+	ABeastCharacter* GetValidHerdLeader() const;
+
+	/** When a leader dies, one of its followers becomes the new leader and the others follow it */
+	static ABeastCharacter* ElectNewHerdLeader(ABeastCharacter* OldLeader);
+
 	// ---------- Perception ----------
 
 	/** Distance at which the beast notices the player */

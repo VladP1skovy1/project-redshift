@@ -84,6 +84,11 @@ protected:
 	// returning
 	bool GetReturnPoint(FVector& OutLocation);
 
+	// herd (following a leader)
+	bool IsHerdFollower() const;
+	void UpdateHerdFollow();
+	void PickHerdSpot();
+
 	// fleeing
 	void UpdateFlee();
 	void FleeFurther();
@@ -134,6 +139,11 @@ protected:
 	FVector LastThreatLocation = FVector::ZeroVector;
 	float LastScareTime = -1000.0f;
 	float NextFleeRepickTime = 0.0f;
+
+	// herd state
+	FVector HerdSpotOffset = FVector::ZeroVector;
+	float NextHerdShuffleTime = 0.0f;
+	float NextHerdUpdateTime = 0.0f;
 
 	// chase state
 	float LastProvokeTime = -1000.0f;

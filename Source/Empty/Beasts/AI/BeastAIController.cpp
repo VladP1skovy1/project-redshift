@@ -111,7 +111,11 @@ void ABeastAIController::Tick(float DeltaSeconds)
 		return;
 	}
 
-	if (State == EBeastAIState::Idle && GetEffectiveIdleMovement() == EBeastIdleMovement::Stationary)
+	if (State == EBeastAIState::Idle && IsHerdFollower())
+	{
+		UpdateHerdFollow();
+	}
+	else if (State == EBeastAIState::Idle && GetEffectiveIdleMovement() == EBeastIdleMovement::Stationary)
 	{
 		UpdateStationaryFacing(DeltaSeconds);
 	}
@@ -163,6 +167,12 @@ void ABeastAIController::OnMoveCompleted(FAIRequestID RequestID, const FPathFoll
 	switch (State)
 	{
 	case EBeastAIState::Idle:
+		// herd followers are driven by UpdateHerdFollow
+		if (IsHerdFollower())
+		{
+			break;
+		}
+
 		// reached the point (or could not): rest a bit and pick the next one
 		if (GetEffectiveIdleMovement() == EBeastIdleMovement::PatrolRoute)
 		{
@@ -242,6 +252,14 @@ void ABeastAIController::StartIdleBehavior()
 
 	SetState(EBeastAIState::Idle);
 	Beast->SetRunning(false);
+
+	// herd followers just stay around their leader
+	if (IsHerdFollower())
+	{
+		PickHerdSpot();
+		NextHerdUpdateTime = 0.0f;
+		return;
+	}
 
 	// start the patrol from the closest point
 	if (GetEffectiveIdleMovement() == EBeastIdleMovement::PatrolRoute)
@@ -365,6 +383,13 @@ void ABeastAIController::ReturnToIdle()
 	StopMovement();
 	bHasMoveGoal = false;
 
+	// herd followers find their leader instead of walking home
+	if (IsHerdFollower())
+	{
+		StartIdleBehavior();
+		return;
+	}
+
 	FVector Point;
 	if (GetReturnPoint(Point))
 	{
@@ -406,6 +431,93 @@ bool ABeastAIController::GetReturnPoint(FVector& OutLocation)
 	}
 
 	return false;
+}
+
+// ---------------------------------------------------------------------------
+// Herd
+// ---------------------------------------------------------------------------
+
+bool ABeastAIController::IsHerdFollower() const
+{
+	return Beast && Beast->GetValidHerdLeader() != nullptr;
+}
+
+void ABeastAIController::PickHerdSpot()
+{
+	// a random spot around the leader, but not right in front of it
+	const float Angle = FMath::FRandRange(70.0f, 290.0f);
+	const float Distance = FMath::FRandRange(Beast->HerdMinDistance, FMath::Max(Beast->HerdMinDistance, Beast->HerdSpread));
+	HerdSpotOffset = FVector(1.0f, 0.0f, 0.0f).RotateAngleAxis(Angle, FVector::UpVector) * Distance;
+
+	NextHerdShuffleTime = GetWorld()->GetTimeSeconds()
+		+ FMath::FRandRange(Beast->HerdShuffleTimeMin, FMath::Max(Beast->HerdShuffleTimeMin, Beast->HerdShuffleTimeMax));
+}
+
+void ABeastAIController::UpdateHerdFollow()
+{
+	const float Now = GetWorld()->GetTimeSeconds();
+	if (Now < NextHerdUpdateTime)
+	{
+		return;
+	}
+	NextHerdUpdateTime = Now + 0.4f;
+
+	ABeastCharacter* Leader = Beast->GetValidHerdLeader();
+	if (!Leader)
+	{
+		return;
+	}
+
+	// the leader is fighting or fleeing: wait where we are
+	const ABeastAIController* LeaderAI = Cast<ABeastAIController>(Leader->GetController());
+	if (LeaderAI && LeaderAI->GetState() != EBeastAIState::Idle && LeaderAI->GetState() != EBeastAIState::Return)
+	{
+		if (bHasMoveGoal)
+		{
+			StopMovement();
+			bHasMoveGoal = false;
+		}
+		return;
+	}
+
+	// shuffle around from time to time, like a grazing herd
+	if (Now >= NextHerdShuffleTime)
+	{
+		PickHerdSpot();
+	}
+
+	// our spot moves and turns together with the leader
+	const FRotator LeaderYaw(0.0f, Leader->GetActorRotation().Yaw, 0.0f);
+	FVector Spot = Leader->GetActorLocation() + LeaderYaw.RotateVector(HerdSpotOffset);
+
+	if (const UNavigationSystemV1* NavSys = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld()))
+	{
+		FNavLocation NavLocation;
+		if (NavSys->ProjectPointToNavigation(Spot, NavLocation, FVector(200.0f, 200.0f, 500.0f)))
+		{
+			Spot = NavLocation.Location;
+		}
+		else
+		{
+			// spot is off the nav mesh (wall, water): stay close to the leader instead
+			Spot = Leader->GetActorLocation();
+		}
+	}
+
+	const float DistanceToSpot = FVector::Dist2D(Beast->GetActorLocation(), Spot);
+
+	if (DistanceToSpot < 120.0f)
+	{
+		return;
+	}
+
+	// fallen far behind: run, otherwise walk with the herd
+	Beast->SetRunning(DistanceToSpot > Beast->HerdCatchUpDistance);
+
+	if (!bHasMoveGoal || FVector::Dist2D(MoveGoal, Spot) > 100.0f)
+	{
+		MoveToPoint(Spot, 60.0f);
+	}
 }
 
 // ---------------------------------------------------------------------------
@@ -977,6 +1089,12 @@ void ABeastAIController::DrawDebug() const
 	{
 		DrawDebugLine(World, Location, MoveGoal, FColor::Cyan, false, -1.0f, 0, 2.0f);
 		DrawDebugSphere(World, MoveGoal, 20.0f, 8, FColor::Cyan, false, -1.0f, 0, 2.0f);
+	}
+
+	// herd: who we follow
+	if (const ABeastCharacter* Leader = Beast->GetValidHerdLeader())
+	{
+		DrawDebugLine(World, Location, Leader->GetActorLocation(), FColor::Emerald, false, -1.0f, 0, 1.0f);
 	}
 
 	// chasing: attack reach and give-up info
