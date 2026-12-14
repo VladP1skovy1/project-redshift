@@ -9,7 +9,7 @@
 						<Property Name="SpeakerPanning3DSpatializationMix" Type="int32" Value="59"/>
 						<Property Name="Volume" Type="Real64">
 							<ValueList>
-								<Value>3</Value>
+								<Value>6</Value>
 							</ValueList>
 						</Property>
 					</PropertyList>
@@ -18,7 +18,7 @@
 							<Custom CreatedFrom="{60A25A80-8CFB-40D2-8B42-F222C0BE9421}">
 								<Attenuation Name="Attenuation (Custom)" ID="{BADF9293-EB89-430E-AAEE-3314F9186FB4}" ShortID="14928546">
 									<PropertyList>
-										<Property Name="RadiusMax" Type="Real64" Value="15625000"/>
+										<Property Name="RadiusMax" Type="Real64" Value="50000"/>
 									</PropertyList>
 									<CurveUsageInfoList>
 										<VolumeDryUsage>
@@ -34,12 +34,12 @@
 															<Flags>5</Flags>
 														</Point>
 														<Point>
-															<XPos>7556430.2312</XPos>
-															<YPos>-2.40587</YPos>
+															<XPos>22343.30452</XPos>
+															<YPos>-0</YPos>
 															<Flags>0</Flags>
 														</Point>
 														<Point>
-															<XPos>15625000</XPos>
+															<XPos>50000</XPos>
 															<YPos>-200</YPos>
 															<Flags>37</Flags>
 														</Point>
