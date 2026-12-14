@@ -3,6 +3,8 @@
 #include "ShooterMeleeWeapon.h"
 #include "ShooterMeleeTarget.h"
 #include "ShooterWeaponHolder.h"
+#include "Harvesting/FoliageHarvestManager.h"
+#include "Harvesting/HarvestableResource.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -317,9 +319,19 @@ void AShooterMeleeWeapon::PerformMeleeHit()
 	bool bHitSomething = false;
 
 	// hits come sorted by distance
-	for (const FHitResult& Hit : Hits)
+	for (const FHitResult& SweepHit : Hits)
 	{
+		FHitResult Hit = SweepHit;
 		AActor* HitActor = Hit.GetActor();
+
+		// a tree painted with the Foliage tool: turn this one tree into a real harvestable first
+		if (AHarvestableResource* Converted = AFoliageHarvestManager::TryConvertFoliageHit(Hit))
+		{
+			HitActor = Converted;
+			Hit.HitObjectHandle = FActorInstanceHandle(Converted);
+			Hit.Component = Converted->GetMeshComponent();
+			Hit.Item = INDEX_NONE;
+		}
 
 		if (!HitActor || AlreadyHit.Contains(HitActor))
 		{

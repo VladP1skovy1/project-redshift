@@ -8,6 +8,8 @@
 #include "HarvestableResource.generated.h"
 
 class UStaticMeshComponent;
+class UStaticMesh;
+class UPrimitiveComponent;
 class UCapsuleComponent;
 class UItemDefinition;
 class UMaterialInterface;
@@ -72,6 +74,11 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Harvesting")
 	TSubclassOf<AWorldItemActor> OverflowWorldItemClass;
 
+	/** Use the mesh's own collision instead of the trunk capsule (no capsule fitting needed).
+	 *  Turned on automatically for trees painted with the Foliage tool */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Harvesting|Collision")
+	bool bUseMeshCollision = false;
+
 	/** Hits left before this disappears */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="Harvesting")
 	int32 HitsRemaining = 0;
@@ -80,9 +87,21 @@ public:
 
 	AHarvestableResource();
 
+	/** Set up from a tree painted with the Foliage tool: same mesh, same collision. Call before FinishSpawning */
+	void InitFromFoliage(UStaticMesh* FoliageMesh, const UPrimitiveComponent* FoliageComponent);
+
+	UStaticMeshComponent* GetMeshComponent() const { return Mesh; }
+
 protected:
 
+	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void BeginPlay() override;
+
+	/** Switches between mesh collision and the trunk capsule */
+	void ApplyCollisionMode();
+
+	/** Created from a painted foliage tree: collision was copied from it, keep it */
+	bool bFromFoliage = false;
 
 	//~Begin IShooterMeleeTarget interface
 	virtual void ReceiveMeleeHit_Implementation(AShooterWeapon* Weapon, const FHitResult& Hit, float Damage, FName ToolType) override;

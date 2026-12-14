@@ -36,6 +36,51 @@ AHarvestableResource::AHarvestableResource()
 	OverflowWorldItemClass = AWorldItemActor::StaticClass();
 }
 
+void AHarvestableResource::OnConstruction(const FTransform& Transform)
+{
+	Super::OnConstruction(Transform);
+
+	if (!bFromFoliage)
+	{
+		ApplyCollisionMode();
+	}
+}
+
+void AHarvestableResource::ApplyCollisionMode()
+{
+	if (bUseMeshCollision)
+	{
+		// the mesh blocks and gets hit, the capsule is not needed
+		Mesh->SetCollisionProfileName(UCollisionProfile::BlockAll_ProfileName);
+		TrunkCollision->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	}
+	else
+	{
+		Mesh->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
+		TrunkCollision->SetCollisionProfileName(UCollisionProfile::BlockAll_ProfileName);
+	}
+}
+
+void AHarvestableResource::InitFromFoliage(UStaticMesh* FoliageMesh, const UPrimitiveComponent* FoliageComponent)
+{
+	if (FoliageMesh)
+	{
+		Mesh->SetStaticMesh(FoliageMesh);
+	}
+
+	bUseMeshCollision = true;
+	bFromFoliage = true;
+	ApplyCollisionMode();
+
+	// exactly the same collision settings the painted tree had
+	if (FoliageComponent)
+	{
+		Mesh->SetCollisionEnabled(FoliageComponent->GetCollisionEnabled());
+		Mesh->SetCollisionObjectType(FoliageComponent->GetCollisionObjectType());
+		Mesh->SetCollisionResponseToChannels(FoliageComponent->GetCollisionResponseToChannels());
+	}
+}
+
 void AHarvestableResource::BeginPlay()
 {
 	Super::BeginPlay();
