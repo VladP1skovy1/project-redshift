@@ -14,6 +14,17 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Wind_Whoosh" ID="{BD76D6B1-154E-478F-97FD-86AB0FF55E04}">
+					<ChildrenList>
+						<Action Name="" ID="{D5D336BD-8956-425C-AD8B-C5124E226563}" ShortID="325887078">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="wind" ID="{F3DC5660-4BBC-4742-96A0-FB75D6925C89}" WorkUnitID="{B47C828C-CCF7-4A27-BD0E-EF7FEB488774}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

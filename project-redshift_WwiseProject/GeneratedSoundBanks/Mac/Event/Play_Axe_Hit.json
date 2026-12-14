@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "1776375684",
+    "Type": "Event",
+    "GUID": "{7FA2A5B5-215F-42A4-8680-66382E2F4B76}",
+    "Language": "SFX",
+    "Hash": "{D693B2AE-D62D-0120-2ABC-7D5C6EF05D6E}",
+    "ObjectPath": "Play_Axe_Hit",
+    "ShortName": "Play_Axe_Hit",
+    "Path": "Event/Play_Axe_Hit.bnk",
+    "Media": [
+     {
+      "Id": "24164659",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "205518__everheat__axe_barrel4.wav",
+      "Path": "Media/24164659.wem",
+      "CachePath": "65/{65157AED-0A6A-21BB-F3FD-83B8D2FC6FE1}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1776375684",
+      "Name": "Play_Axe_Hit",
+      "ObjectPath": "\\Events\\Default Work Unit\\Axe\\Play_Axe_Hit",
+      "GUID": "{7FA2A5B5-215F-42A4-8680-66382E2F4B76}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.52495885",
+      "DurationMax": "0.6242848",
+      "MediaRefs": [
+       {
+        "Id": "24164659"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{049EC653-0950-1E98-1A21-4965F7291ACF}"
+ }
+}

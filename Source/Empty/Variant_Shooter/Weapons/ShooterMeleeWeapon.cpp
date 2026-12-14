@@ -205,6 +205,9 @@ void AShooterMeleeWeapon::Fire()
 	SwingTime = 0.0f;
 	HitStopRemaining = 0.0f;
 
+	// sound hook
+	BP_OnMeleeSwing();
+
 	// check for a hit near the end of the strike
 	const float HitTime = SwingWindupTime + SwingStrikeTime * 0.8f;
 	GetWorld()->GetTimerManager().SetTimer(MeleeHitTimer, this, &AShooterMeleeWeapon::PerformMeleeHit, HitTime, false);

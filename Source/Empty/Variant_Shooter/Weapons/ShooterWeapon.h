@@ -336,6 +336,14 @@ protected:
 
 protected:
 
+	/** Called after every shot, for sounds / VFX. MuzzleLocation is the muzzle socket in world space */
+	UFUNCTION(BlueprintImplementableEvent, Category="Weapon|Events")
+	void OnWeaponFired(const FVector& MuzzleLocation);
+
+	/** Called when the trigger is pulled with an empty magazine and no reload can start */
+	UFUNCTION(BlueprintImplementableEvent, Category="Weapon|Events")
+	void OnDryFire();
+
 	/** Fire the weapon */
 	virtual void Fire();
 

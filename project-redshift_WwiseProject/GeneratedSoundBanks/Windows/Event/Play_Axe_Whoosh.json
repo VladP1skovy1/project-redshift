@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "1835877555",
+    "Type": "Event",
+    "GUID": "{1BB1A42E-71DF-4C5F-A195-C31BBC4BFEDC}",
+    "Language": "SFX",
+    "Hash": "{215701FB-6A61-BE98-8268-4F48BE0442CF}",
+    "ObjectPath": "Play_Axe_Whoosh",
+    "ShortName": "Play_Axe_Whoosh",
+    "Path": "Event/Play_Axe_Whoosh.bnk",
+    "Media": [
+     {
+      "Id": "198718379",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "367182__gaussthewizard__swing.wav",
+      "Path": "Media/198718379.wem",
+      "CachePath": "A2/{A2CB8064-70C3-50A7-2F69-ECC7472E7A1F}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1835877555",
+      "Name": "Play_Axe_Whoosh",
+      "ObjectPath": "\\Events\\Default Work Unit\\Axe\\Play_Axe_Whoosh",
+      "GUID": "{1BB1A42E-71DF-4C5F-A195-C31BBC4BFEDC}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.5253596",
+      "DurationMax": "0.6247613",
+      "MediaRefs": [
+       {
+        "Id": "198718379"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{F7F5A179-A282-0D44-A114-8467AF7881BA}"
+ }
+}
