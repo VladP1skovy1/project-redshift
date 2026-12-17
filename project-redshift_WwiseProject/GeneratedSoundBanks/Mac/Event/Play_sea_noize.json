@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{06FB3692-E642-4FC1-AECE-7C90803118F7}",
     "Language": "SFX",
-    "Hash": "{654F3525-C200-A1B3-FBA1-881A6FBD2358}",
+    "Hash": "{7A41F0DC-6F59-B01C-3375-B07937C2A6F1}",
     "ObjectPath": "Play_sea_noize",
     "ShortName": "Play_sea_noize",
     "Path": "Event/Play_sea_noize.bnk",
@@ -31,7 +31,7 @@
       "Name": "Play_sea_noize",
       "ObjectPath": "\\Events\\Ambient\\Play_sea_noize",
       "GUID": "{06FB3692-E642-4FC1-AECE-7C90803118F7}",
-      "MaxAttenuation": "15625000",
+      "MaxAttenuation": "50000",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
@@ -42,6 +42,6 @@
     ]
    }
   ],
-  "FileHash": "{C1532BBB-8831-190C-B194-E5731E1D49BF}"
+  "FileHash": "{BFAD51B4-F015-F289-CBAC-E6C630CD2957}"
  }
 }

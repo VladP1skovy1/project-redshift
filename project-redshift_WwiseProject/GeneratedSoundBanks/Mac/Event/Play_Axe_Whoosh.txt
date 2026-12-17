@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	1835877555	Play_Axe_Whoosh			\Default Work Unit\Axe\Play_Axe_Whoosh	
+

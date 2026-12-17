@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "537927477",
+    "Type": "Event",
+    "GUID": "{BD76D6B1-154E-478F-97FD-86AB0FF55E04}",
+    "Language": "SFX",
+    "Hash": "{BE59B8EB-D5BE-DEB1-C45B-2904463C4B45}",
+    "ObjectPath": "Play_Wind_Whoosh",
+    "ShortName": "Play_Wind_Whoosh",
+    "Path": "Event/Play_Wind_Whoosh.bnk",
+    "Media": [
+     {
+      "Id": "561554103",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "wind.wav",
+      "Path": "Media/561554103.wem",
+      "CachePath": "D6/{D64338F8-9298-A7EB-84B7-6F2B7E753F92}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "537927477",
+      "Name": "Play_Wind_Whoosh",
+      "ObjectPath": "\\Events\\Ambient\\Play_Wind_Whoosh",
+      "GUID": "{BD76D6B1-154E-478F-97FD-86AB0FF55E04}",
+      "DurationType": "OneShot",
+      "DurationMin": "5.9605265",
+      "DurationMax": "7.0883",
+      "MediaRefs": [
+       {
+        "Id": "561554103"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{F921AD62-84D9-4B97-7619-15576F440E01}"
+ }
+}

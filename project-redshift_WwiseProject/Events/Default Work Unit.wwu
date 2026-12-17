@@ -36,6 +36,32 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Folder Name="Axe" ID="{D8AE802A-58D4-4CA8-98D3-C13338B6E40E}" ShortID="758086219">
+					<ChildrenList>
+						<Event Name="Play_Axe_Hit" ID="{7FA2A5B5-215F-42A4-8680-66382E2F4B76}">
+							<ChildrenList>
+								<Action Name="" ID="{5250D617-8083-4D46-914F-37F9EA56AFCD}" ShortID="46032432">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="205518__everheat__axe_barrel4" ID="{AFE7624D-6D4B-4EF1-B9B6-080962B21EF6}" WorkUnitID="{A6DE19A1-6A6F-41A9-A394-5A0C91408F22}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_Axe_Whoosh" ID="{1BB1A42E-71DF-4C5F-A195-C31BBC4BFEDC}">
+							<ChildrenList>
+								<Action Name="" ID="{6ABB6594-DE1B-4F7D-B1C2-18FC9CDAE4C7}" ShortID="493093118">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="367182__gaussthewizard__swing" ID="{4CFA2776-F55B-4590-BF4A-0769020C3C5F}" WorkUnitID="{A6DE19A1-6A6F-41A9-A394-5A0C91408F22}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+					</ChildrenList>
+				</Folder>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>
