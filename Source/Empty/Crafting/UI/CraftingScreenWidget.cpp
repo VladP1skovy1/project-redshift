@@ -1,5 +1,6 @@
 #include "Crafting/UI/CraftingScreenWidget.h"
 #include "Crafting/UI/CraftingRecipeRowWidget.h"
+#include "Crafting/UI/CraftingRecipeScreenWidget.h"
 #include "Crafting/CraftingStation.h"
 #include "Crafting/CraftingRecipe.h"
 #include "Components/ScrollBox.h"
@@ -9,6 +10,7 @@
 #include "Inventory/UI/ItemDragDropOperation.h"
 #include "EmptyCharacter.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
+#include "Empty.h"
 
 UCraftingScreenWidget::UCraftingScreenWidget(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
@@ -24,6 +26,13 @@ void UCraftingScreenWidget::NativeConstruct()
 	{
 		PlayerInventoryGrid->OnSlotHoverChanged.BindUObject(this, &UCraftingScreenWidget::HandleSlotHoverChanged);
 	}
+
+	if (RecipeScreen)
+	{
+		RecipeScreen->OnFinished.BindUObject(this, &UCraftingScreenWidget::HandleRecipeFinished);
+	}
+
+	SetRecipeVisible(bRecipeOpen);
 }
 
 void UCraftingScreenWidget::NativeDestruct()
@@ -66,6 +75,7 @@ void UCraftingScreenWidget::OpenForStation(ACraftingStation* InStation, UInvento
 		InInventory->OnInventoryReset.AddUniqueDynamic(this, &UCraftingScreenWidget::HandleInventoryReset);
 	}
 
+	SetRecipeVisible(false);
 	BuildRows();
 	RefreshRows();
 
@@ -90,6 +100,12 @@ void UCraftingScreenWidget::CloseScreen()
 		PlayerInventoryGrid->UnbindInventory();
 	}
 
+	if (RecipeScreen)
+	{
+		RecipeScreen->CloseRecipe();
+	}
+	SetRecipeVisible(false);
+
 	ClearRows();
 
 	Station.Reset();
@@ -102,8 +118,14 @@ void UCraftingScreenWidget::BuildRows()
 {
 	ClearRows();
 
-	if (!RecipeList || !RecipeRowClass || !Station.IsValid())
+	if (!RecipeList || !Station.IsValid())
 	{
+		return;
+	}
+
+	if (!RecipeRowClass)
+	{
+		UE_LOG(LogEmpty, Warning, TEXT("%s: Recipe Row Class is not set, the recipe list will be empty."), *GetName());
 		return;
 	}
 
@@ -192,11 +214,92 @@ void UCraftingScreenWidget::ChooseRow(int32 RowIndex)
 	UCraftingRecipe* Recipe = Rows[RowIndex]->GetRecipe();
 	OnRecipeChosen.Broadcast(Recipe);
 	BP_OnRecipeChosen(Recipe);
+	OpenRecipe(Recipe);
+}
+
+void UCraftingScreenWidget::OpenRecipe(UCraftingRecipe* Recipe)
+{
+	if (!Recipe || !RecipeScreen)
+	{
+		return;
+	}
+
+	RecipeScreen->OpenRecipe(Recipe, Inventory.Get(), Station.IsValid() ? Station->GetDropActorClass() : nullptr);
+	SetRecipeVisible(true);
+	SetKeyboardFocus();
+}
+
+void UCraftingScreenWidget::ReturnToList()
+{
+	if (!bRecipeOpen)
+	{
+		return;
+	}
+
+	if (RecipeScreen)
+	{
+		RecipeScreen->CloseRecipe();
+	}
+
+	SetRecipeVisible(false);
+	RefreshRows();
+	SetHighlightedIndex(HighlightedIndex, true);
+	SetKeyboardFocus();
+}
+
+void UCraftingScreenWidget::SetRecipeVisible(bool bVisible)
+{
+	bRecipeOpen = bVisible && RecipeScreen != nullptr;
+
+	if (RecipeScreen)
+	{
+		RecipeScreen->SetVisibility(bRecipeOpen ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
+	}
+
+	if (RecipeList)
+	{
+		RecipeList->SetVisibility(bRecipeOpen ? ESlateVisibility::Collapsed : ESlateVisibility::Visible);
+	}
+}
+
+void UCraftingScreenWidget::HandleRecipeFinished()
+{
+	ReturnToList();
 }
 
 FReply UCraftingScreenWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)
 {
 	const FKey Key = InKeyEvent.GetKey();
+
+	if (bRecipeOpen)
+	{
+		if (Key == EKeys::Escape)
+		{
+			ReturnToList();
+			return FReply::Handled();
+		}
+
+		if (Key == EKeys::Tab)
+		{
+			OnCloseRequested.Broadcast();
+			return FReply::Handled();
+		}
+
+		if (RecipeScreen && (Key == EKeys::Up || Key == EKeys::Down || Key == EKeys::Left || Key == EKeys::Right))
+		{
+			if (!InKeyEvent.IsRepeat())
+			{
+				const ECraftArrow Arrow = Key == EKeys::Up ? ECraftArrow::Up : (Key == EKeys::Down ? ECraftArrow::Down : (Key == EKeys::Left ? ECraftArrow::Left : ECraftArrow::Right));
+				RecipeScreen->HandleArrowInput(Arrow);
+			}
+			return FReply::Handled();
+		}
+
+		if (Key == EKeys::Enter || Key == EKeys::SpaceBar)
+		{
+			return FReply::Handled();
+		}
+	}
 
 	if (Key == EKeys::Escape || Key == EKeys::Tab)
 	{
@@ -282,9 +385,19 @@ void UCraftingScreenWidget::HandleSlotHoverChanged(UInventoryComponent* InInvent
 void UCraftingScreenWidget::HandleInventorySlotUpdated(int32 SlotIndex)
 {
 	RefreshRows();
+
+	if (bRecipeOpen && RecipeScreen)
+	{
+		RecipeScreen->RefreshRecipe();
+	}
 }
 
 void UCraftingScreenWidget::HandleInventoryReset()
 {
 	RefreshRows();
+
+	if (bRecipeOpen && RecipeScreen)
+	{
+		RecipeScreen->RefreshRecipe();
+	}
 }

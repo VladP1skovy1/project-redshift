@@ -157,8 +157,14 @@ void AShooterPlayerController::SetTeam(uint8 Team)
 
 void AShooterPlayerController::OpenCraftingStation(ACraftingStation* Station)
 {
-	if (!Station || !IsLocalPlayerController() || !CraftingScreenClass || IsCraftingOpen())
+	if (!Station || !IsLocalPlayerController() || IsCraftingOpen())
 	{
+		return;
+	}
+
+	if (!CraftingScreenClass)
+	{
+		UE_LOG(LogEmpty, Warning, TEXT("%s: Crafting Screen Class is not set, the crafting station cannot be opened."), *GetName());
 		return;
 	}
 

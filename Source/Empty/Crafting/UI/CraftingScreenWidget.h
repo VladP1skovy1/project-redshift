@@ -10,6 +10,8 @@ class UInventoryGridWidget;
 class UInventoryComponent;
 class UCraftingRecipe;
 class UCraftingRecipeRowWidget;
+class UCraftingRecipeScreenWidget;
+class UWidget;
 class ACraftingStation;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnCraftingScreenCloseRequested);
@@ -37,6 +39,9 @@ protected:
 
 	UPROPERTY(BlueprintReadOnly, Category = "Crafting|UI", meta = (BindWidget))
 	TObjectPtr<UInventoryGridWidget> PlayerInventoryGrid;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Crafting|UI", meta = (BindWidget))
+	TObjectPtr<UCraftingRecipeScreenWidget> RecipeScreen;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Crafting|UI", meta = (BindWidgetOptional))
 	TObjectPtr<UTextBlock> TitleText;
@@ -70,6 +75,15 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Crafting|UI")
 	int32 GetHighlightedIndex() const { return HighlightedIndex; }
 
+	UFUNCTION(BlueprintCallable, Category = "Crafting|UI")
+	void OpenRecipe(UCraftingRecipe* Recipe);
+
+	UFUNCTION(BlueprintCallable, Category = "Crafting|UI")
+	void ReturnToList();
+
+	UFUNCTION(BlueprintPure, Category = "Crafting|UI")
+	bool IsRecipeOpen() const { return bRecipeOpen; }
+
 	UFUNCTION(BlueprintPure, Category = "Crafting|UI")
 	ACraftingStation* GetStation() const { return Station.Get(); }
 
@@ -82,6 +96,8 @@ private:
 	void ClearRows();
 	void ChooseRow(int32 RowIndex);
 	void DropFromSlot(UInventoryComponent* SourceInventory, int32 SlotIndex, int32 Quantity);
+	void SetRecipeVisible(bool bVisible);
+	void HandleRecipeFinished();
 
 	void HandleRowHovered(int32 RowIndex);
 	void HandleRowClicked(int32 RowIndex);
@@ -100,6 +116,7 @@ private:
 	TArray<TObjectPtr<UCraftingRecipeRowWidget>> Rows;
 
 	int32 HighlightedIndex = INDEX_NONE;
+	bool bRecipeOpen = false;
 
 	TWeakObjectPtr<UInventoryComponent> HoveredInventory;
 	int32 HoveredSlotIndex = INDEX_NONE;
