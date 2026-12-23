@@ -12,6 +12,10 @@
 #include "ShooterWeapon.h"
 #include "Empty.h"
 #include "Widgets/Input/SVirtualJoystick.h"
+#include "Crafting/CraftingStation.h"
+#include "Crafting/UI/CraftingScreenWidget.h"
+#include "Inventory/Components/InventoryComponent.h"
+#include "Inventory/UI/InteractionPromptWidget.h"
 
 void AShooterPlayerController::BeginPlay()
 {
@@ -68,6 +72,8 @@ void AShooterPlayerController::OnPossess(APawn* InPawn)
 
 void AShooterPlayerController::OnPawnDestroyed(AActor* DestroyedActor)
 {
+	CloseCraftingStation();
+
 	// reset the bullet counter HUD
 	if (IsValid(BulletCounterUI))
 	{
@@ -146,5 +152,96 @@ void AShooterPlayerController::SetTeam(uint8 Team)
 	if (AShooterCharacter* ShooterCharacter = Cast<AShooterCharacter>(GetPawn()))
 	{
 		ShooterCharacter->SetTeam(Team);
+	}
+}
+
+void AShooterPlayerController::OpenCraftingStation(ACraftingStation* Station)
+{
+	if (!Station || !IsLocalPlayerController() || !CraftingScreenClass || IsCraftingOpen())
+	{
+		return;
+	}
+
+	UInventoryComponent* PlayerInventory = GetPawn() ? GetPawn()->FindComponentByClass<UInventoryComponent>() : nullptr;
+	if (!PlayerInventory)
+	{
+		return;
+	}
+
+	if (IsInventoryOpen())
+	{
+		CloseInventory();
+	}
+
+	if (!CraftingScreen)
+	{
+		CraftingScreen = CreateWidget<UCraftingScreenWidget>(this, CraftingScreenClass);
+		if (!CraftingScreen)
+		{
+			return;
+		}
+
+		CraftingScreen->AddToViewport(10);
+		CraftingScreen->OnCloseRequested.AddDynamic(this, &AShooterPlayerController::HandleCraftingCloseRequested);
+	}
+
+	ActiveCraftingStation = Station;
+	CraftingScreen->SetVisibility(ESlateVisibility::Visible);
+	CraftingScreen->OpenForStation(Station, PlayerInventory);
+	SetCraftingInputMode(true);
+}
+
+void AShooterPlayerController::CloseCraftingStation()
+{
+	if (!ActiveCraftingStation.IsValid() && !(CraftingScreen && CraftingScreen->IsVisible()))
+	{
+		return;
+	}
+
+	ActiveCraftingStation.Reset();
+
+	if (CraftingScreen)
+	{
+		CraftingScreen->CloseScreen();
+		CraftingScreen->SetVisibility(ESlateVisibility::Collapsed);
+	}
+
+	SetCraftingInputMode(false);
+}
+
+void AShooterPlayerController::HandleCraftingCloseRequested()
+{
+	CloseCraftingStation();
+}
+
+void AShooterPlayerController::SetCraftingInputMode(bool bOpen)
+{
+	if (InteractionPromptWidget)
+	{
+		InteractionPromptWidget->SetPromptSuppressed(bOpen);
+	}
+
+	if (bOpen)
+	{
+		FInputModeGameAndUI InputMode;
+		if (CraftingScreen)
+		{
+			InputMode.SetWidgetToFocus(CraftingScreen->TakeWidget());
+		}
+		InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+		InputMode.SetHideCursorDuringCapture(false);
+
+		SetInputMode(InputMode);
+		SetShowMouseCursor(true);
+		SetIgnoreLookInput(true);
+		SetIgnoreMoveInput(true);
+	}
+	else
+	{
+		FInputModeGameOnly InputMode;
+		SetInputMode(InputMode);
+		SetShowMouseCursor(false);
+		ResetIgnoreLookInput();
+		ResetIgnoreMoveInput();
 	}
 }

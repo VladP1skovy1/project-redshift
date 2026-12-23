@@ -7,6 +7,8 @@
 #include "Inventory/Data/ItemDefinition.h"
 #include "Inventory/World/WorldItemActor.h"
 #include "UObject/ConstructorHelpers.h"
+#include "GameFramework/Pawn.h"
+#include "Variant_Shooter/ShooterPlayerController.h"
 
 #define LOCTEXT_NAMESPACE "CraftingStation"
 
@@ -118,6 +120,14 @@ void ACraftingStation::Interact_Implementation(AActor* Interactor)
 
 	OnStationUsed.Broadcast(Interactor);
 	BP_OnStationUsed(Interactor);
+
+	if (const APawn* Pawn = Cast<APawn>(Interactor))
+	{
+		if (AShooterPlayerController* PlayerController = Cast<AShooterPlayerController>(Pawn->GetController()))
+		{
+			PlayerController->OpenCraftingStation(this);
+		}
+	}
 }
 
 UInventoryComponent* ACraftingStation::GetInventoryOf(const AActor* Actor)
