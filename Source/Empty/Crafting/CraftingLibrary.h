@@ -29,10 +29,12 @@ public:
 	static bool CanCraft(const UInventoryComponent* Inventory, const UCraftingRecipe* Recipe);
 
 	UFUNCTION(BlueprintCallable, Category = "Crafting")
+	static int32 RemoveItem(UInventoryComponent* Inventory, const UItemDefinition* Item, int32 Quantity);
+
+	UFUNCTION(BlueprintCallable, Category = "Crafting")
 	static bool TryCraft(UInventoryComponent* Inventory, const UCraftingRecipe* Recipe, TSubclassOf<AWorldItemActor> DropActorClass);
 
 private:
 
-	static void ConsumeItem(UInventoryComponent* Inventory, const UItemDefinition* Item, int32 Quantity);
 	static void DropAtOwner(UInventoryComponent* Inventory, const UItemDefinition* Item, int32 Quantity, TSubclassOf<AWorldItemActor> DropActorClass);
 };

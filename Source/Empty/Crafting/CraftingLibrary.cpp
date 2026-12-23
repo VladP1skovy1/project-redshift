@@ -66,7 +66,7 @@ bool UCraftingLibrary::TryCraft(UInventoryComponent* Inventory, const UCraftingR
 
 	for (const FCraftIngredient& Ingredient : Recipe->Ingredients)
 	{
-		ConsumeItem(Inventory, Ingredient.Item, Ingredient.Quantity);
+		RemoveItem(Inventory, Ingredient.Item, Ingredient.Quantity);
 	}
 
 	const FInventoryItem Output = FInventoryItem::MakeFromDefinition(Recipe->OutputItem, Recipe->OutputQuantity);
@@ -80,8 +80,13 @@ bool UCraftingLibrary::TryCraft(UInventoryComponent* Inventory, const UCraftingR
 	return true;
 }
 
-void UCraftingLibrary::ConsumeItem(UInventoryComponent* Inventory, const UItemDefinition* Item, int32 Quantity)
+int32 UCraftingLibrary::RemoveItem(UInventoryComponent* Inventory, const UItemDefinition* Item, int32 Quantity)
 {
+	if (!Inventory || !Item || Quantity <= 0)
+	{
+		return 0;
+	}
+
 	int32 Remaining = Quantity;
 	const TArray<FInventorySlot>& Slots = Inventory->GetAllSlots();
 
@@ -97,6 +102,8 @@ void UCraftingLibrary::ConsumeItem(UInventoryComponent* Inventory, const UItemDe
 		const FInventoryItem Removed = Inventory->RemoveFromSlot(SlotIndex, ToRemove);
 		Remaining -= Removed.Quantity;
 	}
+
+	return Quantity - Remaining;
 }
 
 void UCraftingLibrary::DropAtOwner(UInventoryComponent* Inventory, const UItemDefinition* Item, int32 Quantity, TSubclassOf<AWorldItemActor> DropActorClass)
