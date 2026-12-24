@@ -12,11 +12,23 @@ class UUserWidget;
 class UInventoryComponent;
 class UInventoryHUDWidget;
 class UInteractionPromptWidget;
+class UCollectibleDefinition;
+class UCollectiblesComponent;
+class UCollectiblesMenuWidget;
 class AStorageContainerActor;
+
+/** Tracks which mutually exclusive full-screen/overlay menu is currently open. */
+UENUM(BlueprintType)
+enum class EActivePlayerMenu : uint8
+{
+	None,
+	Inventory,
+	Collectibles
+};
 
 /**
  *  Simple first person Player Controller
- *  Manages the input mapping context.
+ *  Manages the input mapping context and coordinates gameplay UI menus (Inventory, Storage, Collectibles).
  *  Overrides the Player Camera Manager class.
  */
 UCLASS(abstract, config="Game")
@@ -45,9 +57,33 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Inventory")
 	void CloseInventory();
 
+	/** Toggles the full-screen collectibles menu open/closed. */
+	UFUNCTION(BlueprintCallable, Category = "Collectibles")
+	void ToggleCollectiblesMenu();
+
+	/** Opens the full-screen collectibles menu, optionally selecting InitialSelection. */
+	UFUNCTION(BlueprintCallable, Category = "Collectibles")
+	void OpenCollectiblesMenu(const UCollectibleDefinition* InitialSelection = nullptr);
+
+	/** Closes the collectibles menu and restores gameplay input mode. */
+	UFUNCTION(BlueprintCallable, Category = "Collectibles")
+	void CloseCollectiblesMenu();
+
+	/** Closes whichever menu is currently open and restores gameplay input mode. */
+	UFUNCTION(BlueprintCallable, Category = "UI")
+	void CloseActiveMenu();
+
 	/** Returns true while the inventory or storage UI is open. */
 	UFUNCTION(BlueprintPure, Category = "Inventory")
-	bool IsInventoryOpen() const { return bIsInventoryOpen; }
+	bool IsInventoryOpen() const { return ActiveMenu == EActivePlayerMenu::Inventory; }
+
+	/** Returns true while the collectibles menu is open. */
+	UFUNCTION(BlueprintPure, Category = "Collectibles")
+	bool IsCollectiblesMenuOpen() const { return ActiveMenu == EActivePlayerMenu::Collectibles; }
+
+	/** Returns true while any modal player menu (Inventory, Storage, Collectibles) is open. */
+	UFUNCTION(BlueprintPure, Category = "UI")
+	bool IsAnyMenuOpen() const { return ActiveMenu != EActivePlayerMenu::None; }
 
 protected:
 
@@ -75,6 +111,10 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Input|Inventory")
 	TObjectPtr<UInputAction> ToggleInventoryAction;
 
+	/** Input action to toggle the collectibles menu (e.g. J) */
+	UPROPERTY(EditAnywhere, Category = "Input|Collectibles")
+	TObjectPtr<UInputAction> ToggleCollectiblesAction;
+
 	/** Widget Blueprint class for the root inventory & storage screen overlay */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Inventory|UI")
 	TSubclassOf<UInventoryHUDWidget> InventoryHUDWidgetClass;
@@ -82,6 +122,10 @@ protected:
 	/** Widget Blueprint class for the crosshair interaction prompt */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Inventory|UI")
 	TSubclassOf<UInteractionPromptWidget> InteractionPromptWidgetClass;
+
+	/** Widget Blueprint class for the full-screen 3-panel collectibles menu */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Collectibles|UI")
+	TSubclassOf<UCollectiblesMenuWidget> CollectiblesMenuWidgetClass;
 
 	/** Spawned inventory overlay widget instance */
 	UPROPERTY(Transient)
@@ -91,11 +135,15 @@ protected:
 	UPROPERTY(Transient)
 	TObjectPtr<UInteractionPromptWidget> InteractionPromptWidget;
 
+	/** Spawned collectibles menu widget instance */
+	UPROPERTY(Transient)
+	TObjectPtr<UCollectiblesMenuWidget> CollectiblesMenuWidget;
+
 	/** Storage container currently open in the UI, if any */
 	TWeakObjectPtr<AStorageContainerActor> ActiveStorageActor;
 
-	/** Tracks whether the inventory overlay is currently open */
-	bool bIsInventoryOpen = false;
+	/** Tracks which player menu is currently active */
+	EActivePlayerMenu ActiveMenu = EActivePlayerMenu::None;
 
 	/** Gameplay initialization */
 	virtual void BeginPlay() override;
@@ -114,20 +162,26 @@ protected:
 
 private:
 
-	/** Creates InventoryHUDWidget and InteractionPromptWidget once for local players */
-	void InitializeInventoryUI();
+	/** Creates HUD and menu widgets once for local players */
+	void InitializePlayerUI();
 
 	/** Binds InteractionPromptWidget to the possessed pawn's UInteractionComponent */
 	void BindPromptToPawn(APawn* InPawn);
 
-	/** Switches between gameplay input mode and inventory UI input mode */
-	void SetInventoryInputMode(bool bOpen);
+	/** Switches between gameplay input mode and menu UI input mode */
+	void SetMenuInputMode(bool bOpen, UUserWidget* FocusedWidget = nullptr);
+
+	/** Hides all active menu widgets without changing input mode (used when switching menus) */
+	void HideAllMenuWidgets();
 
 	/** Returns the possessed character's inventory component, or nullptr */
 	UInventoryComponent* GetPlayerInventoryComponent() const;
 
+	/** Returns the possessed character's collectibles component, or nullptr */
+	UCollectiblesComponent* GetPlayerCollectiblesComponent() const;
+
 	UFUNCTION()
-	void HandleInventoryCloseRequested();
+	void HandleMenuCloseRequested();
 
 	UFUNCTION()
 	void HandleItemDropRequested(UInventoryComponent* SourceInventory, int32 SlotIndex, int32 Quantity);

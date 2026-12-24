@@ -174,9 +174,9 @@ void AShooterPlayerController::OpenCraftingStation(ACraftingStation* Station)
 		return;
 	}
 
-	if (IsInventoryOpen())
+	if (IsAnyMenuOpen())
 	{
-		CloseInventory();
+		CloseActiveMenu();
 	}
 
 	if (!CraftingScreen)

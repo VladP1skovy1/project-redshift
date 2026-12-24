@@ -8,6 +8,7 @@
 #include "EnhancedInputComponent.h"
 #include "InputActionValue.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Collectibles/Components/CollectiblesComponent.h"
 #include "Interaction/InteractionComponent.h"
 #include "Inventory/Components/InventoryComponent.h"
 #include "Inventory/World/WorldItemActor.h"
@@ -51,6 +52,8 @@ AEmptyCharacter::AEmptyCharacter()
 	InventoryComponent->SetInventoryName(NSLOCTEXT("Inventory", "PlayerInventoryName", "Inventory"));
 
 	InteractionComponent = CreateDefaultSubobject<UInteractionComponent>(TEXT("InteractionComponent"));
+
+	CollectiblesComponent = CreateDefaultSubobject<UCollectiblesComponent>(TEXT("CollectiblesComponent"));
 
 	WorldItemActorClass = AWorldItemActor::StaticClass();
 }

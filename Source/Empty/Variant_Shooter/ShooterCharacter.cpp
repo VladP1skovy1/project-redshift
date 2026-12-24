@@ -1124,7 +1124,7 @@ bool AShooterCharacter::IsInventoryScreenOpen() const
 			return true;
 		}
 	}
-	return PC && PC->IsInventoryOpen();
+	return PC && PC->IsAnyMenuOpen();
 }
 
 void AShooterCharacter::OnWeaponActivated(AShooterWeapon* Weapon)
