@@ -8,6 +8,8 @@
 #include "EmptyCameraManager.h"
 #include "EmptyCharacter.h"
 #include "Blueprint/UserWidget.h"
+#include "Collectibles/Components/CollectiblesComponent.h"
+#include "Collectibles/UI/CollectiblesMenuWidget.h"
 #include "Empty.h"
 #include "Interaction/InteractionComponent.h"
 #include "Inventory/Components/InventoryComponent.h"
@@ -41,7 +43,7 @@ void AEmptyPlayerController::BeginPlay()
 			}
 		}
 
-		InitializeInventoryUI();
+		InitializePlayerUI();
 		BindPromptToPawn(GetPawn());
 	}
 }
@@ -60,7 +62,7 @@ void AEmptyPlayerController::PlayerTick(float DeltaTime)
 {
 	Super::PlayerTick(DeltaTime);
 
-	if (bIsInventoryOpen && ActiveStorageActor.IsValid())
+	if (IsInventoryOpen() && ActiveStorageActor.IsValid())
 	{
 		const APawn* ControlledPawn = GetPawn();
 		const float MaxDistSq = FMath::Square(ActiveStorageActor->GetMaxOpenDistance());
@@ -69,7 +71,7 @@ void AEmptyPlayerController::PlayerTick(float DeltaTime)
 			CloseInventory();
 		}
 	}
-	else if (bIsInventoryOpen && ActiveStorageActor.IsStale())
+	else if (IsInventoryOpen() && ActiveStorageActor.IsStale())
 	{
 		// Storage actor was destroyed while open.
 		CloseInventory();
@@ -111,6 +113,15 @@ void AEmptyPlayerController::SetupInputComponent()
 					this,
 					&AEmptyPlayerController::ToggleInventory);
 			}
+
+			if (ToggleCollectiblesAction)
+			{
+				EnhancedInputComponent->BindAction(
+					ToggleCollectiblesAction,
+					ETriggerEvent::Started,
+					this,
+					&AEmptyPlayerController::ToggleCollectiblesMenu);
+			}
 		}
 	}
 }
@@ -121,7 +132,7 @@ bool AEmptyPlayerController::ShouldUseTouchControls() const
 	return SVirtualJoystick::ShouldDisplayTouchInterface() || bForceTouchControls;
 }
 
-void AEmptyPlayerController::InitializeInventoryUI()
+void AEmptyPlayerController::InitializePlayerUI()
 {
 	if (InteractionPromptWidgetClass && !InteractionPromptWidget)
 	{
@@ -139,8 +150,19 @@ void AEmptyPlayerController::InitializeInventoryUI()
 		{
 			InventoryHUDWidget->AddToViewport(10);
 			InventoryHUDWidget->HideInventory();
-			InventoryHUDWidget->OnCloseRequested.AddDynamic(this, &AEmptyPlayerController::HandleInventoryCloseRequested);
+			InventoryHUDWidget->OnCloseRequested.AddDynamic(this, &AEmptyPlayerController::HandleMenuCloseRequested);
 			InventoryHUDWidget->OnItemDropRequested.AddDynamic(this, &AEmptyPlayerController::HandleItemDropRequested);
+		}
+	}
+
+	if (CollectiblesMenuWidgetClass && !CollectiblesMenuWidget)
+	{
+		CollectiblesMenuWidget = CreateWidget<UCollectiblesMenuWidget>(this, CollectiblesMenuWidgetClass);
+		if (CollectiblesMenuWidget)
+		{
+			CollectiblesMenuWidget->AddToViewport(10);
+			CollectiblesMenuWidget->HideMenu();
+			CollectiblesMenuWidget->OnCloseRequested.AddDynamic(this, &AEmptyPlayerController::HandleMenuCloseRequested);
 		}
 	}
 }
@@ -165,7 +187,7 @@ void AEmptyPlayerController::BindPromptToPawn(APawn* InPawn)
 
 void AEmptyPlayerController::ToggleInventory()
 {
-	if (bIsInventoryOpen)
+	if (IsInventoryOpen())
 	{
 		CloseInventory();
 	}
@@ -185,7 +207,7 @@ void AEmptyPlayerController::OpenPlayerInventory()
 
 	if (!InventoryHUDWidget)
 	{
-		InitializeInventoryUI();
+		InitializePlayerUI();
 	}
 
 	if (!InventoryHUDWidget)
@@ -194,10 +216,11 @@ void AEmptyPlayerController::OpenPlayerInventory()
 		return;
 	}
 
+	HideAllMenuWidgets();
 	ActiveStorageActor.Reset();
 	InventoryHUDWidget->ShowPlayerInventory(PlayerInventory);
-	bIsInventoryOpen = true;
-	SetInventoryInputMode(true);
+	ActiveMenu = EActivePlayerMenu::Inventory;
+	SetMenuInputMode(true, InventoryHUDWidget);
 }
 
 void AEmptyPlayerController::OpenStorage(AStorageContainerActor* StorageActor)
@@ -215,7 +238,7 @@ void AEmptyPlayerController::OpenStorage(AStorageContainerActor* StorageActor)
 
 	if (!InventoryHUDWidget)
 	{
-		InitializeInventoryUI();
+		InitializePlayerUI();
 	}
 
 	if (!InventoryHUDWidget)
@@ -224,31 +247,94 @@ void AEmptyPlayerController::OpenStorage(AStorageContainerActor* StorageActor)
 		return;
 	}
 
+	HideAllMenuWidgets();
 	ActiveStorageActor = StorageActor;
 	InventoryHUDWidget->ShowStorageInventory(PlayerInventory, StorageActor->GetInventoryComponent());
-	bIsInventoryOpen = true;
-	SetInventoryInputMode(true);
+	ActiveMenu = EActivePlayerMenu::Inventory;
+	SetMenuInputMode(true, InventoryHUDWidget);
 }
 
 void AEmptyPlayerController::CloseInventory()
 {
-	if (!bIsInventoryOpen)
+	if (IsInventoryOpen())
+	{
+		CloseActiveMenu();
+	}
+}
+
+void AEmptyPlayerController::ToggleCollectiblesMenu()
+{
+	if (IsCollectiblesMenuOpen())
+	{
+		CloseCollectiblesMenu();
+	}
+	else
+	{
+		OpenCollectiblesMenu(nullptr);
+	}
+}
+
+void AEmptyPlayerController::OpenCollectiblesMenu(const UCollectibleDefinition* InitialSelection)
+{
+	UCollectiblesComponent* PlayerCollectibles = GetPlayerCollectiblesComponent();
+	if (!PlayerCollectibles)
 	{
 		return;
 	}
 
+	if (!CollectiblesMenuWidget)
+	{
+		InitializePlayerUI();
+	}
+
+	if (!CollectiblesMenuWidget)
+	{
+		UE_LOG(LogEmpty, Warning, TEXT("AEmptyPlayerController::OpenCollectiblesMenu - CollectiblesMenuWidgetClass is not assigned."));
+		return;
+	}
+
+	HideAllMenuWidgets();
+	CollectiblesMenuWidget->ShowMenu(PlayerCollectibles, InitialSelection);
+	ActiveMenu = EActivePlayerMenu::Collectibles;
+	SetMenuInputMode(true, CollectiblesMenuWidget);
+}
+
+void AEmptyPlayerController::CloseCollectiblesMenu()
+{
+	if (IsCollectiblesMenuOpen())
+	{
+		CloseActiveMenu();
+	}
+}
+
+void AEmptyPlayerController::CloseActiveMenu()
+{
+	if (ActiveMenu == EActivePlayerMenu::None)
+	{
+		return;
+	}
+
+	HideAllMenuWidgets();
+	ActiveMenu = EActivePlayerMenu::None;
+	SetMenuInputMode(false, nullptr);
+}
+
+void AEmptyPlayerController::HideAllMenuWidgets()
+{
 	ActiveStorageActor.Reset();
-	bIsInventoryOpen = false;
 
 	if (InventoryHUDWidget)
 	{
 		InventoryHUDWidget->HideInventory();
 	}
 
-	SetInventoryInputMode(false);
+	if (CollectiblesMenuWidget)
+	{
+		CollectiblesMenuWidget->HideMenu();
+	}
 }
 
-void AEmptyPlayerController::SetInventoryInputMode(bool bOpen)
+void AEmptyPlayerController::SetMenuInputMode(bool bOpen, UUserWidget* FocusedWidget)
 {
 	if (InteractionPromptWidget)
 	{
@@ -258,15 +344,17 @@ void AEmptyPlayerController::SetInventoryInputMode(bool bOpen)
 	if (bOpen)
 	{
 		FInputModeGameAndUI InputMode;
-		if (InventoryHUDWidget)
+		if (FocusedWidget)
 		{
-			InputMode.SetWidgetToFocus(InventoryHUDWidget->TakeWidget());
+			InputMode.SetWidgetToFocus(FocusedWidget->TakeWidget());
 		}
 		InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
 		InputMode.SetHideCursorDuringCapture(false);
 
 		SetInputMode(InputMode);
 		SetShowMouseCursor(true);
+		ResetIgnoreLookInput();
+		ResetIgnoreMoveInput();
 		SetIgnoreLookInput(true);
 		SetIgnoreMoveInput(true);
 	}
@@ -286,9 +374,15 @@ UInventoryComponent* AEmptyPlayerController::GetPlayerInventoryComponent() const
 	return ControlledPawn ? ControlledPawn->FindComponentByClass<UInventoryComponent>() : nullptr;
 }
 
-void AEmptyPlayerController::HandleInventoryCloseRequested()
+UCollectiblesComponent* AEmptyPlayerController::GetPlayerCollectiblesComponent() const
 {
-	CloseInventory();
+	const APawn* ControlledPawn = GetPawn();
+	return ControlledPawn ? ControlledPawn->FindComponentByClass<UCollectiblesComponent>() : nullptr;
+}
+
+void AEmptyPlayerController::HandleMenuCloseRequested()
+{
+	CloseActiveMenu();
 }
 
 void AEmptyPlayerController::HandleItemDropRequested(UInventoryComponent* SourceInventory, int32 SlotIndex, int32 Quantity)

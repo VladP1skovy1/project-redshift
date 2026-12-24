@@ -13,6 +13,7 @@ class UCameraComponent;
 class UInputAction;
 class UInventoryComponent;
 class UInteractionComponent;
+class UCollectiblesComponent;
 class AWorldItemActor;
 struct FInputActionValue;
 
@@ -41,6 +42,10 @@ class AEmptyCharacter : public ACharacter
 	/** Look-trace interaction component */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UInteractionComponent> InteractionComponent;
+
+	/** Player collectibles component */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UCollectiblesComponent> CollectiblesComponent;
 
 protected:
 
@@ -136,6 +141,10 @@ public:
 	/** Returns the player's interaction component */
 	UFUNCTION(BlueprintPure, Category = "Interaction")
 	UInteractionComponent* GetInteractionComponent() const { return InteractionComponent; }
+
+	/** Returns the player's collectibles component */
+	UFUNCTION(BlueprintPure, Category = "Collectibles")
+	UCollectiblesComponent* GetCollectiblesComponent() const { return CollectiblesComponent; }
 
 };
 

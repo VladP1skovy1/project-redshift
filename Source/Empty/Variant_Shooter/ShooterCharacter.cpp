@@ -1116,7 +1116,7 @@ bool AShooterCharacter::UseInventorySlot(UInventoryComponent* Inventory, int32 S
 bool AShooterCharacter::IsInventoryScreenOpen() const
 {
 	const AEmptyPlayerController* PC = Cast<AEmptyPlayerController>(GetController());
-	return PC && PC->IsInventoryOpen();
+	return PC && PC->IsAnyMenuOpen();
 }
 
 void AShooterCharacter::OnWeaponActivated(AShooterWeapon* Weapon)
