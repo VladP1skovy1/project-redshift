@@ -29,7 +29,7 @@
      {
       "Id": "537927477",
       "Name": "Play_Wind_Whoosh",
-      "ObjectPath": "\\Events\\Ambient\\Play_Wind_Whoosh",
+      "ObjectPath": "\\Events\\Ambient\\Sea\\Play_Wind_Whoosh",
       "GUID": "{BD76D6B1-154E-478F-97FD-86AB0FF55E04}",
       "DurationType": "OneShot",
       "DurationMin": "5.9605265",
@@ -43,6 +43,6 @@
     ]
    }
   ],
-  "FileHash": "{EA3E27BB-7E12-8FF3-B219-2C553A17F3F5}"
+  "FileHash": "{3FB6DF04-3A84-DF10-7AE6-8AE9F6DA9849}"
  }
 }

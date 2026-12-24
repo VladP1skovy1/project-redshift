@@ -9,6 +9,18 @@
 							<ObjectRef Name="Footsteps" ID="{5A3B1698-33A2-4BD1-A9E4-74D6CAE347BA}" WorkUnitID="{13654D08-5A7C-4668-8A7B-7D383B66D58F}"/>
 							<Position X="0" Y="0"/>
 						</Module>
+						<Module>
+							<ObjectRef Name="Play_sea_noize" ID="{06FB3692-E642-4FC1-AECE-7C90803118F7}" WorkUnitID="{A8ACFB17-0E28-44C6-8B51-47595FDB2C36}"/>
+							<Position X="1" Y="0"/>
+						</Module>
+						<Module>
+							<ObjectRef Name="Play_sea_waves" ID="{BAB1D38E-A987-4EC9-ACF8-808464255BE9}" WorkUnitID="{A8ACFB17-0E28-44C6-8B51-47595FDB2C36}"/>
+							<Position X="2" Y="0"/>
+						</Module>
+						<Module>
+							<ObjectRef Name="Play_Wind_Whoosh" ID="{BD76D6B1-154E-478F-97FD-86AB0FF55E04}" WorkUnitID="{A8ACFB17-0E28-44C6-8B51-47595FDB2C36}"/>
+							<Position X="3" Y="0"/>
+						</Module>
 					</ModuleList>
 				</SoundcasterSession>
 			</ChildrenList>

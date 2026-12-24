@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "897389308",
+    "Type": "Event",
+    "GUID": "{BAB1D38E-A987-4EC9-ACF8-808464255BE9}",
+    "Language": "SFX",
+    "Hash": "{3AB1D7CC-3481-E1AE-4489-389B8BFAC623}",
+    "ObjectPath": "Play_sea_waves",
+    "ShortName": "Play_sea_waves",
+    "Path": "Event/Play_sea_waves.bnk",
+    "Media": [
+     {
+      "Id": "58211221",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "sea_waves.wav",
+      "Path": "Media/58211221.wem",
+      "CachePath": "07/{07B7797B-C41C-D07C-9358-C4C5353B5069}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "897389308",
+      "Name": "Play_sea_waves",
+      "ObjectPath": "\\Events\\Ambient\\Sea\\Play_sea_waves",
+      "GUID": "{BAB1D38E-A987-4EC9-ACF8-808464255BE9}",
+      "DurationType": "OneShot",
+      "DurationMin": "4.247434",
+      "DurationMax": "4.7675843",
+      "MediaRefs": [
+       {
+        "Id": "58211221"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{69DF1B6E-62C8-7B58-6144-1E576C6B4572}"
+ }
+}
