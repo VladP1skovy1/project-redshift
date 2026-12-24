@@ -9,6 +9,8 @@
 class UInputMappingContext;
 class AShooterCharacter;
 class UShooterBulletCounterUI;
+class UCraftingScreenWidget;
+class ACraftingStation;
 
 /**
  *  Simple PlayerController for a first person shooter game
@@ -48,6 +50,14 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Shooter|Team")
 	TArray<FName> TeamTags;
 
+	UPROPERTY(EditAnywhere, Category="Crafting|UI")
+	TSubclassOf<UCraftingScreenWidget> CraftingScreenClass;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UCraftingScreenWidget> CraftingScreen;
+
+	TWeakObjectPtr<ACraftingStation> ActiveCraftingStation;
+
 protected:
 
 	/** Gameplay Initialization */
@@ -79,4 +89,23 @@ public:
 
 	/** Assigns a team ID to this player */
 	void SetTeam(uint8 Team);
+
+	UFUNCTION(BlueprintCallable, Category="Crafting")
+	void OpenCraftingStation(ACraftingStation* Station);
+
+	UFUNCTION(BlueprintCallable, Category="Crafting")
+	void CloseCraftingStation();
+
+	UFUNCTION(BlueprintPure, Category="Crafting")
+	bool IsCraftingOpen() const { return ActiveCraftingStation.IsValid(); }
+
+	UFUNCTION(BlueprintPure, Category="Crafting")
+	UCraftingScreenWidget* GetCraftingScreen() const { return CraftingScreen; }
+
+protected:
+
+	UFUNCTION()
+	void HandleCraftingCloseRequested();
+
+	void SetCraftingInputMode(bool bOpen);
 };
