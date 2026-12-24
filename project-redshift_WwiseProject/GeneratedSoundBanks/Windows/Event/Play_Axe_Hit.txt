@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	1776375684	Play_Axe_Hit			\Default Work Unit\Axe\Play_Axe_Hit	
+

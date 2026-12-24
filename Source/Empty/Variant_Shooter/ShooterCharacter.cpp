@@ -21,6 +21,7 @@
 #include "UObject/UObjectIterator.h"
 #include "HAL/IConsoleManager.h"
 #include "EmptyPlayerController.h"
+#include "ShooterPlayerController.h"
 #include "Inventory/Components/InventoryComponent.h"
 #include "ShooterWeaponItemDefinition.h"
 
@@ -1116,6 +1117,13 @@ bool AShooterCharacter::UseInventorySlot(UInventoryComponent* Inventory, int32 S
 bool AShooterCharacter::IsInventoryScreenOpen() const
 {
 	const AEmptyPlayerController* PC = Cast<AEmptyPlayerController>(GetController());
+	if (const AShooterPlayerController* ShooterPC = Cast<AShooterPlayerController>(PC))
+	{
+		if (ShooterPC->IsCraftingOpen())
+		{
+			return true;
+		}
+	}
 	return PC && PC->IsAnyMenuOpen();
 }
 

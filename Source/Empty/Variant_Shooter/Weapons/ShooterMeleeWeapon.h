@@ -166,6 +166,10 @@ protected:
 	/** Sweeps in front of the camera and applies damage */
 	void PerformMeleeHit();
 
+	/** Blueprint hook called when a swing starts (whoosh sounds) */
+	UFUNCTION(BlueprintImplementableEvent, Category="Melee", meta = (DisplayName = "On Melee Swing"))
+	void BP_OnMeleeSwing();
+
 	/** Blueprint hook for hit sounds / particles. HitActor may be a wall */
 	UFUNCTION(BlueprintImplementableEvent, Category="Melee", meta = (DisplayName = "On Melee Hit"))
 	void BP_OnMeleeHit(const FHitResult& Hit, AActor* HitActor);

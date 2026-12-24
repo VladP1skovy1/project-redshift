@@ -173,7 +173,11 @@ void AShooterWeapon::Fire()
 	// empty magazine: try to reload instead of shooting
 	if (CurrentBullets <= 0)
 	{
-		StartReload();
+		if (!StartReload())
+		{
+			// nothing to reload with: empty click
+			OnDryFire();
+		}
 		return;
 	}
 	
@@ -183,6 +187,9 @@ void AShooterWeapon::Fire()
 
 	// flash
 	PlayMuzzleFlash(TargetLocation);
+
+	// sound / VFX hook for Blueprints
+	OnWeaponFired(FirstPersonMesh->GetSocketLocation(MuzzleSocketName));
 
 	// update the time of our last shot
 	TimeOfLastShot = GetWorld()->GetTimeSeconds();

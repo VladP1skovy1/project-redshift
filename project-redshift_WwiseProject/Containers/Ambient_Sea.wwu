@@ -9,7 +9,7 @@
 						<Property Name="SpeakerPanning3DSpatializationMix" Type="int32" Value="59"/>
 						<Property Name="Volume" Type="Real64">
 							<ValueList>
-								<Value>4</Value>
+								<Value>6</Value>
 							</ValueList>
 						</Property>
 					</PropertyList>
@@ -18,7 +18,7 @@
 							<Custom CreatedFrom="{60A25A80-8CFB-40D2-8B42-F222C0BE9421}">
 								<Attenuation Name="Attenuation (Custom)" ID="{BADF9293-EB89-430E-AAEE-3314F9186FB4}" ShortID="14928546">
 									<PropertyList>
-										<Property Name="RadiusMax" Type="Real64" Value="1500"/>
+										<Property Name="RadiusMax" Type="Real64" Value="50000"/>
 									</PropertyList>
 									<CurveUsageInfoList>
 										<VolumeDryUsage>
@@ -34,12 +34,12 @@
 															<Flags>5</Flags>
 														</Point>
 														<Point>
-															<XPos>268.420217647059</XPos>
-															<YPos>0</YPos>
+															<XPos>22343.30452</XPos>
+															<YPos>-0</YPos>
 															<Flags>0</Flags>
 														</Point>
 														<Point>
-															<XPos>1500</XPos>
+															<XPos>50000</XPos>
 															<YPos>-200</YPos>
 															<Flags>37</Flags>
 														</Point>
@@ -151,6 +151,55 @@
 							</ChildrenList>
 							<ActiveSourceList>
 								<ActiveSource Name="sea_noize" ID="{5EFBC4E1-4E1E-4947-9502-D93E2FDCAEE6}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+					</ChildrenList>
+				</PropertyContainer>
+				<PropertyContainer Name="Wind_Whoosh" ID="{C8CC941E-E973-43F2-A678-A9BB10E97113}" ShortID="585086769">
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<Sound Name="wind" ID="{F3DC5660-4BBC-4742-96A0-FB75D6925C89}" ShortID="640873886">
+							<PropertyList>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{EBACA932-981D-4D61-9E96-F7E8013249CF}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="150"/>
+													<Property Name="Min" Type="Real64" Value="-150"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="wind" ID="{9B1FD51B-9EA5-43F6-A454-EE78FDA33857}">
+									<Language>SFX</Language>
+									<AudioFile>wind.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="561554103"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="wind" ID="{9B1FD51B-9EA5-43F6-A454-EE78FDA33857}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>

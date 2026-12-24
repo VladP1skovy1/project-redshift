@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{0080A32C-183E-49E4-93EF-F66A77913B5A}",
     "Language": "SFX",
-    "Hash": "{5125B143-6CF1-B3E7-4213-4849631399F1}",
+    "Hash": "{3F1D59C0-58A6-595C-B29E-BD5DBF66C0E3}",
     "ObjectPath": "Play_PistolContainer",
     "ShortName": "Play_PistolContainer",
     "Path": "Event/Play_PistolContainer.bnk",
@@ -79,6 +79,6 @@
     ]
    }
   ],
-  "FileHash": "{C3694CD1-82CB-808A-DA15-BE8E5BFD7B4C}"
+  "FileHash": "{75637645-19C7-4D05-A33C-F243C8A689B3}"
  }
 }
