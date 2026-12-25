@@ -4,6 +4,7 @@
 #include "ShiftingWorldTypes.generated.h"
 
 class UStaticMesh;
+class UShiftingTrailDefinition;
 
 /** High-level role assigned to a chunk by UShiftingWorldDirector (wilderness now; trails & PoIs later). */
 UENUM(BlueprintType)
@@ -113,6 +114,87 @@ struct EMPTY_API FShiftingPropLayer
 };
 
 /**
+ * Circular chunk-local exclusion zone keeping procedural props from overlapping waypoints or a cleared goal area.
+ */
+USTRUCT(BlueprintType)
+struct EMPTY_API FChunkExclusionZone
+{
+	GENERATED_BODY()
+
+	/** Chunk-local XY position (in cm) of the exclusion center. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	FVector2D LocalPosition = FVector2D::ZeroVector;
+
+	/** Radius (in cm) around LocalPosition to keep clear. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	float Radius = 100.0f;
+
+	/** When true, clears ALL prop layers (including non-colliding grass). When false, only clears colliding layers (trees/rocks). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	bool bClearNonCollidingProps = false;
+};
+
+/**
+ * Pre-computed placement data for a single trail waypoint marker inside a chunk.
+ */
+USTRUCT(BlueprintType)
+struct EMPTY_API FChunkTrailWaypoint
+{
+	GENERATED_BODY()
+
+	/** Index into UShiftingTrailDefinition::WaypointMeshes (0..4). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	int32 MeshIndex = 0;
+
+	/** Exact world-space XY location of this waypoint (Z and normal are sampled from terrain at chunk build time). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	FVector2D WorldPosition2D = FVector2D::ZeroVector;
+
+	/** Unit horizontal tangent direction along the trail curve (used when bRandomYaw is false). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	FVector2D ForwardDirection2D = FVector2D(1.0, 0.0);
+
+	/** Uniform scale chosen deterministically for this marker. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	float Scale = 1.0f;
+
+	/** Yaw rotation (in degrees) chosen deterministically for this marker. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	float YawDegrees = 0.0f;
+};
+
+/**
+ * Trail data attached to a single chunk descriptor (waypoints + optional Final Object goal).
+ */
+USTRUCT(BlueprintType)
+struct EMPTY_API FChunkTrailPayload
+{
+	GENERATED_BODY()
+
+	/** Trail definition owning this chunk's waypoints/goal (null for normal wilderness chunks). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	TObjectPtr<const UShiftingTrailDefinition> TrailDefinition = nullptr;
+
+	/** Waypoint markers falling within this chunk's bounds. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	TArray<FChunkTrailWaypoint> Waypoints;
+
+	/** True if this chunk hosts the trail's Final Object. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	bool bHasFinalObject = false;
+
+	/** World-space XY position of the Final Object (valid when bHasFinalObject is true). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	FVector2D FinalObjectWorldPos2D = FVector2D::ZeroVector;
+
+	/** Horizontal facing direction of the Final Object along the incoming trail tangent. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	FVector2D FinalObjectForward2D = FVector2D(1.0, 0.0);
+
+	bool HasTrailContent() const { return TrailDefinition != nullptr && (!Waypoints.IsEmpty() || bHasFinalObject); }
+};
+
+/**
  * Pure data blueprint describing what a single chunk should generate.
  * Produced by UShiftingWorldDirector and consumed by AShiftingChunkActor.
  */
@@ -152,4 +234,12 @@ struct EMPTY_API FChunkDescriptor
 	/** Optional identifier linking this chunk to a future exclusive weighted trail theme. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
 	FName TrailThemeId = NAME_None;
+
+	/** Optional trail waypoints and final goal assigned to this chunk by UShiftingWorldDirector. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	FChunkTrailPayload TrailPayload;
+
+	/** Chunk-local exclusion discs preventing procedural trees/rocks from colliding with waypoints or a cleared final area. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Shifting World")
+	TArray<FChunkExclusionZone> ExclusionZones;
 };
