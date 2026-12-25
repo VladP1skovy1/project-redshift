@@ -32,6 +32,12 @@ void AWorldCollectibleActor::BeginPlay()
 	RefreshVisuals();
 }
 
+void AWorldCollectibleActor::InitializeCollectible(const UCollectibleDefinition* InDefinition)
+{
+	CollectibleDefinition = InDefinition;
+	RefreshVisuals();
+}
+
 void AWorldCollectibleActor::RefreshVisuals()
 {
 	if (!bOverrideWorldMesh && CollectibleDefinition && CollectibleDefinition->WorldMesh)
