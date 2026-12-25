@@ -1,9 +1,14 @@
 #include "ShiftingWorld/Actors/ShiftingChunkActor.h"
+#include "Collectibles/World/WorldCollectibleActor.h"
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "Inventory/World/WorldItemActor.h"
 #include "Materials/MaterialInterface.h"
 #include "ProceduralMeshComponent.h"
 #include "ShiftingWorld/Data/ShiftingBiomeConfig.h"
+#include "ShiftingWorld/Data/ShiftingTrailDefinition.h"
 #include "ShiftingWorld/Generation/ShiftingTerrainSampler.h"
 
 AShiftingChunkActor::AShiftingChunkActor()
@@ -35,7 +40,6 @@ void AShiftingChunkActor::ConfigureForBiome(const UShiftingBiomeConfig* InBiome)
 
 	const int32 DesiredLayers = InBiome->PropLayers.Num();
 
-	// Create additional HISM components if needed.
 	while (PropHISMComponents.Num() < DesiredLayers)
 	{
 		const int32 LayerIdx = PropHISMComponents.Num();
@@ -47,7 +51,6 @@ void AShiftingChunkActor::ConfigureForBiome(const UShiftingBiomeConfig* InBiome)
 		PropHISMComponents.Add(HISM);
 	}
 
-	// Configure active layers and hide any surplus HISM components.
 	for (int32 LayerIdx = 0; LayerIdx < PropHISMComponents.Num(); ++LayerIdx)
 	{
 		UHierarchicalInstancedStaticMeshComponent* HISM = PropHISMComponents[LayerIdx];
@@ -97,6 +100,8 @@ void AShiftingChunkActor::RebuildChunk(
 		return;
 	}
 
+	ClearTrailContent(true);
+
 	CurrentDescriptor = InDescriptor;
 	LastRebuildTime = CurrentWorldTime;
 	++RebuildCount;
@@ -108,10 +113,35 @@ void AShiftingChunkActor::RebuildChunk(
 	ConfigureForBiome(InBiome);
 	BuildTerrainMesh(InDescriptor, InBiome, ChunkSize, GridResolution);
 	PopulatePropLayers(InDescriptor, InBiome, ChunkSize);
+	PopulateTrailContent(InDescriptor, InBiome, ChunkSize);
+}
+
+void AShiftingChunkActor::ClearTrailContent(bool bDestroyFinalActor)
+{
+	for (UInstancedStaticMeshComponent* ISM : WaypointISMComponents)
+	{
+		if (ISM)
+		{
+			ISM->ClearInstances();
+			ISM->SetVisibility(false);
+		}
+	}
+
+	if (bDestroyFinalActor && SpawnedFinalActor.IsValid())
+	{
+		SpawnedFinalActor->Destroy();
+	}
+	SpawnedFinalActor.Reset();
+
+	CurrentDescriptor.TrailPayload = FChunkTrailPayload();
+	CurrentDescriptor.Role = EChunkRole::Wilderness;
+	CurrentDescriptor.TrailThemeId = NAME_None;
 }
 
 void AShiftingChunkActor::DeactivateToPool()
 {
+	ClearTrailContent(true);
+
 	for (UHierarchicalInstancedStaticMeshComponent* HISM : PropHISMComponents)
 	{
 		if (HISM)
@@ -135,7 +165,6 @@ void AShiftingChunkActor::EnsureTriangleCache(int32 GridResolution)
 	const int32 VertsPerSide = SafeRes + 1;
 	CachedTriangles.Reset(SafeRes * SafeRes * 6);
 
-	// Matches UE UKismetProceduralMeshLibrary::CreateGridMeshWelded upward-facing (+Z) winding.
 	for (int32 Row = 0; Row < SafeRes; ++Row)
 	{
 		for (int32 Col = 0; Col < SafeRes; ++Col)
@@ -150,6 +179,22 @@ void AShiftingChunkActor::EnsureTriangleCache(int32 GridResolution)
 			CachedTriangles.Add(Idx + VertsPerSide);
 			CachedTriangles.Add(Idx + VertsPerSide + 1);
 		}
+	}
+}
+
+void AShiftingChunkActor::EnsureWaypointISMCount(int32 DesiredCount)
+{
+	const int32 ClampedDesired = FMath::Clamp(DesiredCount, 0, UShiftingTrailDefinition::MaxWaypointMeshes);
+	while (WaypointISMComponents.Num() < ClampedDesired)
+	{
+		const int32 Idx = WaypointISMComponents.Num();
+		const FName CompName(*FString::Printf(TEXT("TrailWaypointISM_%d"), Idx));
+		UInstancedStaticMeshComponent* ISM = NewObject<UInstancedStaticMeshComponent>(this, CompName);
+		ISM->SetMobility(EComponentMobility::Movable);
+		ISM->SetupAttachment(GroundMesh);
+		ISM->SetGenerateOverlapEvents(false);
+		ISM->RegisterComponent();
+		WaypointISMComponents.Add(ISM);
 	}
 }
 
@@ -201,7 +246,6 @@ void AShiftingChunkActor::BuildTerrainMesh(
 			UVs[VertIdx] = FVector2D(WorldX / SafeUVTile, WorldY / SafeUVTile);
 			VertexColors[VertIdx] = FLinearColor::White;
 
-			// Project +X tangent onto the surface tangent plane for clean normal-mapped lighting.
 			const FVector TangentDir = (FVector::ForwardVector - (FVector::DotProduct(FVector::ForwardVector, Normal) * Normal)).GetSafeNormal();
 			Tangents[VertIdx] = FProcMeshTangent(TangentDir, false);
 
@@ -269,10 +313,29 @@ void AShiftingChunkActor::PopulatePropLayers(
 		{
 			const double LocalX = Stream.FRandRange(MinLocal, MaxLocal);
 			const double LocalY = Stream.FRandRange(MinLocal, MaxLocal);
+			const FVector2D CandidatePos(LocalX, LocalY);
+
+			// Prevent colliding props (trees/rocks) from overlapping trail waypoints, or clear everything inside an optional Final Object clearing.
+			bool bInExclusionZone = false;
+			for (const FChunkExclusionZone& Zone : InDescriptor.ExclusionZones)
+			{
+				if (Zone.bClearNonCollidingProps || Layer.bEnableCollision)
+				{
+					const double RadiusSq = FMath::Square(static_cast<double>(Zone.Radius));
+					if (FVector2D::DistSquared(CandidatePos, Zone.LocalPosition) < RadiusSq)
+					{
+						bInExclusionZone = true;
+						break;
+					}
+				}
+			}
+			if (bInExclusionZone)
+			{
+				continue;
+			}
 
 			if (bCheckSpacing)
 			{
-				const FVector2D CandidatePos(LocalX, LocalY);
 				bool bTooClose = false;
 				for (const FVector2D& ExistingPos : PlacedPositions)
 				{
@@ -328,4 +391,227 @@ void AShiftingChunkActor::PopulatePropLayers(
 			HISM->AddInstances(InstanceTransforms, false, false);
 		}
 	}
+}
+
+void AShiftingChunkActor::PopulateTrailContent(
+	const FChunkDescriptor& InDescriptor,
+	const UShiftingBiomeConfig* InBiome,
+	double ChunkSize)
+{
+	if (!InDescriptor.TrailPayload.HasTrailContent())
+	{
+		return;
+	}
+
+	const UShiftingTrailDefinition* TrailDef = InDescriptor.TrailPayload.TrailDefinition;
+	const int32 UsableMeshCount = TrailDef->GetUsableWaypointMeshCount();
+	const FVector ChunkOrigin = FShiftingTerrainSampler::ChunkCoordToWorldOrigin(InDescriptor.GridCoord, ChunkSize);
+
+	if (!InDescriptor.TrailPayload.Waypoints.IsEmpty() && UsableMeshCount > 0)
+	{
+		EnsureWaypointISMCount(UsableMeshCount);
+
+		TArray<TArray<FTransform>> TransformsByMesh;
+		TransformsByMesh.SetNum(UsableMeshCount);
+
+		for (const FChunkTrailWaypoint& Waypoint : InDescriptor.TrailPayload.Waypoints)
+		{
+			if (!TrailDef->WaypointMeshes.IsValidIndex(Waypoint.MeshIndex) || Waypoint.MeshIndex >= UsableMeshCount)
+			{
+				continue;
+			}
+
+			const FShiftingTrailWaypointMesh& MeshCfg = TrailDef->WaypointMeshes[Waypoint.MeshIndex];
+			if (!MeshCfg.Mesh)
+			{
+				continue;
+			}
+
+			const double WorldX = Waypoint.WorldPosition2D.X;
+			const double WorldY = Waypoint.WorldPosition2D.Y;
+			const float Z = FShiftingTerrainSampler::SampleChunkHeight(
+				WorldX, WorldY, InDescriptor, ChunkSize, InBiome->TerrainNoise);
+
+			FQuat MarkerRot = FQuat::Identity;
+			if (MeshCfg.bAlignToTerrainNormal)
+			{
+				const FVector Normal = FShiftingTerrainSampler::SampleChunkNormal(
+					WorldX, WorldY, InDescriptor, ChunkSize, InBiome->TerrainNoise);
+				MarkerRot = FQuat::FindBetweenNormals(FVector::UpVector, Normal);
+			}
+
+			MarkerRot = MarkerRot * FQuat(FVector::UpVector, FMath::DegreesToRadians(Waypoint.YawDegrees));
+
+			const FVector LocalPos(WorldX - ChunkOrigin.X, WorldY - ChunkOrigin.Y, static_cast<double>(Z + MeshCfg.ZOffset));
+			TransformsByMesh[Waypoint.MeshIndex].Emplace(MarkerRot, LocalPos, FVector(static_cast<double>(Waypoint.Scale)));
+		}
+
+		for (int32 MeshIdx = 0; MeshIdx < UsableMeshCount; ++MeshIdx)
+		{
+			UInstancedStaticMeshComponent* ISM = WaypointISMComponents[MeshIdx];
+			if (!ISM)
+			{
+				continue;
+			}
+
+			const FShiftingTrailWaypointMesh& MeshCfg = TrailDef->WaypointMeshes[MeshIdx];
+			if (TransformsByMesh[MeshIdx].IsEmpty() || !MeshCfg.Mesh)
+			{
+				ISM->ClearInstances();
+				ISM->SetVisibility(false);
+				continue;
+			}
+
+			ISM->SetStaticMesh(MeshCfg.Mesh);
+			ISM->SetCastShadow(MeshCfg.bCastShadows);
+			ISM->SetCullDistances(0, 0);
+
+			if (MeshCfg.bEnableCollision)
+			{
+				ISM->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+				ISM->SetCollisionObjectType(ECC_WorldStatic);
+				ISM->SetCollisionResponseToAllChannels(ECR_Block);
+			}
+			else
+			{
+				ISM->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			}
+
+			ISM->SetVisibility(true);
+			ISM->AddInstances(TransformsByMesh[MeshIdx], false, false);
+		}
+	}
+
+	if (InDescriptor.TrailPayload.bHasFinalObject)
+	{
+		SpawnedFinalActor = SpawnFinalObjectActor(InDescriptor, InBiome, ChunkSize);
+	}
+}
+
+AActor* AShiftingChunkActor::SpawnFinalObjectActor(
+	const FChunkDescriptor& InDescriptor,
+	const UShiftingBiomeConfig* InBiome,
+	double ChunkSize)
+{
+	UWorld* World = GetWorld();
+	const UShiftingTrailDefinition* TrailDef = InDescriptor.TrailPayload.TrailDefinition;
+	if (!World || !TrailDef)
+	{
+		return nullptr;
+	}
+
+	const double WorldX = InDescriptor.TrailPayload.FinalObjectWorldPos2D.X;
+	const double WorldY = InDescriptor.TrailPayload.FinalObjectWorldPos2D.Y;
+	const float GroundZ = FShiftingTerrainSampler::SampleChunkHeight(
+		WorldX, WorldY, InDescriptor, ChunkSize, InBiome->TerrainNoise);
+
+	const FVector2D Fwd2D = InDescriptor.TrailPayload.FinalObjectForward2D.GetSafeNormal();
+	const double YawRad = FMath::Atan2(Fwd2D.Y, Fwd2D.X);
+
+	FQuat GoalRot = FQuat::Identity;
+	if (TrailDef->bAlignFinalObjectToTerrain)
+	{
+		const FVector Normal = FShiftingTerrainSampler::SampleChunkNormal(
+			WorldX, WorldY, InDescriptor, ChunkSize, InBiome->TerrainNoise);
+		GoalRot = FQuat::FindBetweenNormals(FVector::UpVector, Normal);
+	}
+	GoalRot = GoalRot * FQuat(FVector::UpVector, YawRad);
+
+	const FVector GoalLocation(WorldX, WorldY, static_cast<double>(GroundZ + TrailDef->FinalObjectZOffset));
+	const FTransform SpawnTransform(GoalRot, GoalLocation);
+
+	AActor* SpawnedGoal = nullptr;
+
+	switch (TrailDef->FinalObjectType)
+	{
+	case ETrailFinalObjectType::Collectible:
+	{
+		if (!TrailDef->FinalCollectibleDefinition)
+		{
+			return nullptr;
+		}
+
+		UClass* SpawnClass = (TrailDef->FinalActorClass && TrailDef->FinalActorClass->IsChildOf(AWorldCollectibleActor::StaticClass()))
+			? TrailDef->FinalActorClass.Get()
+			: AWorldCollectibleActor::StaticClass();
+
+		AWorldCollectibleActor* CollectibleActor = World->SpawnActorDeferred<AWorldCollectibleActor>(
+			SpawnClass,
+			SpawnTransform,
+			this,
+			nullptr,
+			ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+
+		if (CollectibleActor)
+		{
+			CollectibleActor->InitializeCollectible(TrailDef->FinalCollectibleDefinition);
+			CollectibleActor->FinishSpawning(SpawnTransform);
+		}
+		SpawnedGoal = CollectibleActor;
+		break;
+	}
+
+	case ETrailFinalObjectType::InventoryItem:
+	{
+		if (!TrailDef->FinalInventoryItem.IsValid())
+		{
+			return nullptr;
+		}
+
+		UClass* SpawnClass = (TrailDef->FinalActorClass && TrailDef->FinalActorClass->IsChildOf(AWorldItemActor::StaticClass()))
+			? TrailDef->FinalActorClass.Get()
+			: AWorldItemActor::StaticClass();
+
+		AWorldItemActor* ItemActor = World->SpawnActorDeferred<AWorldItemActor>(
+			SpawnClass,
+			SpawnTransform,
+			this,
+			nullptr,
+			ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+
+		if (ItemActor)
+		{
+			// Disable physics toss so the placed goal item rests cleanly right at the end of the trail.
+			ItemActor->InitializeItem(TrailDef->FinalInventoryItem, false);
+			ItemActor->FinishSpawning(SpawnTransform);
+		}
+		SpawnedGoal = ItemActor;
+		break;
+	}
+
+	case ETrailFinalObjectType::CustomActor:
+	{
+		if (!TrailDef->FinalActorClass)
+		{
+			return nullptr;
+		}
+
+		FActorSpawnParameters SpawnParams;
+		SpawnParams.Owner = this;
+		SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		SpawnedGoal = World->SpawnActor<AActor>(TrailDef->FinalActorClass, SpawnTransform, SpawnParams);
+		break;
+	}
+
+	default:
+		return nullptr;
+	}
+
+	// Lift the spawned actor so its bottom rests cleanly on top of GroundZ (never half-buried in sloped terrain).
+	if (SpawnedGoal)
+	{
+		FVector BoundsOrigin;
+		FVector BoundsExtent;
+		SpawnedGoal->GetActorBounds(false, BoundsOrigin, BoundsExtent);
+		const double BottomZ = BoundsOrigin.Z - BoundsExtent.Z;
+		const double DesiredBottomZ = static_cast<double>(GroundZ + TrailDef->FinalObjectZOffset) + 2.0;
+		if (BoundsExtent.Z > KINDA_SMALL_NUMBER && BottomZ < DesiredBottomZ)
+		{
+			FVector AdjustedLoc = SpawnedGoal->GetActorLocation();
+			AdjustedLoc.Z += (DesiredBottomZ - BottomZ);
+			SpawnedGoal->SetActorLocation(AdjustedLoc, false, nullptr, ETeleportType::TeleportPhysics);
+		}
+	}
+
+	return SpawnedGoal;
 }

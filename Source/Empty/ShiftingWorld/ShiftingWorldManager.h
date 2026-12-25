@@ -5,13 +5,14 @@
 #include "ShiftingWorldManager.generated.h"
 
 class AShiftingChunkActor;
+class UInteractionComponent;
 class UShiftingBiomeConfig;
 class UShiftingWorldDirector;
 
 /**
- * Level manager orchestrating the pooled 5x5 shifting landscape around the player.
- * Streams new chunks ahead, recycles chunks behind, and silently shifts unobserved chunks
- * behind the player's back in the fog using a time-sliced rebuild queue.
+ * Level manager orchestrating the pooled shifting landscape around the player.
+ * Streams new chunks ahead, recycles chunks behind, silently shifts unobserved chunks
+ * behind the player's back in the fog, and coordinates exclusive procedural trails with UShiftingWorldDirector.
  */
 UCLASS(Blueprintable)
 class EMPTY_API AShiftingWorldManager : public AActor
@@ -24,7 +25,7 @@ public:
 
 protected:
 
-	/** Director deciding chunk descriptors, seeds, and future gaze-locked trails / PoIs. */
+	/** Director deciding chunk descriptors, seeds, and exclusive weighted trails / PoIs. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<UShiftingWorldDirector> WorldDirector;
 
@@ -40,7 +41,7 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Shifting World|Grid", meta = (ClampMin = "500.0", ClampMax = "20000.0"))
 	float ChunkSize = 3000.0f;
 
-	/** Half-extent of the active chunk square around the player (2 => 5x5 = 25 active chunks). */
+	/** Half-extent of the active chunk square around the player (3 => 7x7 = 49 active chunks). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Shifting World|Grid", meta = (ClampMin = "1", ClampMax = "5"))
 	int32 ActiveGridRadius = 2;
 
@@ -66,7 +67,7 @@ protected:
 
 	/**
 	 * Minimum 2D distance (in cm) from the player to the NEAREST edge/corner of a chunk before it may shift.
-	 * Match or slightly exceed the distance where your fog reaches 100% opacity (~3400 cm = 34m).
+	 * Applies ONLY to behind-the-back shifting.
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Shifting World|Shifting", meta = (ClampMin = "500.0"))
 	float MinShiftDistance = 3400.0f;
@@ -82,18 +83,19 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Shifting World|Shifting", meta = (ClampMin = "0.5"))
 	float ChunkShiftCooldown = 6.0f;
 
-	/** Draws color-coded debug outlines of active chunks and their rebuild counts in PIE. */
+	/** Draws color-coded debug outlines of active chunks and the active trail curve in PIE. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Shifting World|Debug")
 	bool bDrawDebugGrid = false;
 
 	//~ Begin AActor Interface
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void Tick(float DeltaTime) override;
 	//~ End AActor Interface
 
 public:
 
-	/** Returns the director component controlling chunk roles and future trails/PoIs. */
+	/** Returns the director component controlling chunk roles and exclusive trails. */
 	UFUNCTION(BlueprintPure, Category = "Shifting World")
 	UShiftingWorldDirector* GetWorldDirector() const { return WorldDirector; }
 
@@ -112,23 +114,27 @@ public:
 
 private:
 
-	/** Resolves the local player's position and view forward vector. */
+	struct FPendingChunkBuild
+	{
+		FIntPoint Coord = FIntPoint::ZeroValue;
+		bool bIsBehindPlayerShift = false;
+	};
+
 	bool GetPlayerViewState(FVector& OutLocation, FVector& OutCameraForward2D, APawn*& OutPawn) const;
+	void EnsureInteractionBinding(APawn* PlayerPawn);
+	void UnbindInteractionComponent();
 
-	/** Allocates the fixed chunk actor pool and synchronously builds the initial grid around the player. */
 	void InitializeChunkPoolAndInitialGrid();
-
-	/** Recycles chunks outside the active square and enqueues newly entered coordinates. */
-	void ReconcileActiveGrid(const FIntPoint& PlayerChunk, const FVector& CameraForward2D);
-
-	/** Finds one eligible unobserved chunk behind the player and enqueues it for a fresh-seed shift. */
+	void ReconcileActiveGrid(const FIntPoint& PlayerChunk, const FVector& PlayerLocation, const FVector& CameraForward2D);
 	void TryQueueBehindPlayerShift(const FIntPoint& PlayerChunk, const FVector& PlayerLocation, const FVector& CameraForward2D);
-
-	/** Processes up to MaxChunksRebuiltPerFrame queued chunk builds/shifts. */
+	void TryRollBehindPlayerTrail(const FIntPoint& PlayerChunk, const FVector& PlayerLocation, const FVector& CameraForward2D);
 	void ProcessPendingRebuilds(const FIntPoint& PlayerChunk, const FVector& CameraForward2D);
-
-	/** Draws optional PIE debug visualization of the 5x5 shifting grid. */
+	void ClearTrailVisualsOnCoords(const TArray<FIntPoint>& Coords);
+	void EnqueueChunkBuild(const FIntPoint& Coord, bool bIsBehindShift);
 	void DrawDebugChunks(const FIntPoint& PlayerChunk) const;
+
+	UFUNCTION()
+	void HandlePlayerInteractedWithActor(AActor* Interactor, AActor* TargetActor);
 
 	UPROPERTY(Transient)
 	TMap<FIntPoint, TObjectPtr<AShiftingChunkActor>> ActiveChunks;
@@ -136,8 +142,10 @@ private:
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<AShiftingChunkActor>> FreeChunkPool;
 
-	TArray<FIntPoint> PendingBuildQueue;
+	TArray<FPendingChunkBuild> PendingBuildQueue;
 	TSet<FIntPoint> PendingBuildSet;
+
+	TWeakObjectPtr<UInteractionComponent> BoundInteractionComponent;
 
 	FIntPoint CurrentPlayerChunk = FIntPoint(INT32_MAX, INT32_MAX);
 	float TimeSinceLastShiftScan = 0.0f;

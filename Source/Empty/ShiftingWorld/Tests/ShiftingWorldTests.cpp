@@ -103,10 +103,11 @@ bool FShiftingBehindPlayerSafetyTest::RunTest(const FString& Parameters)
 		AShiftingWorldManager::IsChunkSafelyBehindPlayer(FIntPoint(-2, 0), ChunkSize, PlayerPos, FVector(-1.0, 0.0, 0.0), MinShiftDist, MaxBehindDot));
 
 	// Director allocates distinct seeds on repeated requests for the same coordinate.
+	FShiftingNoiseConfig Noise;
 	UShiftingWorldDirector* Director = NewObject<UShiftingWorldDirector>(GetTransientPackage());
 	Director->InitializeSeed(42);
-	const FChunkDescriptor First = Director->RequestChunkDescriptor(FIntPoint(-2, 0), FIntPoint(0, 0), FacingPosX);
-	const FChunkDescriptor Second = Director->RequestChunkDescriptor(FIntPoint(-2, 0), FIntPoint(0, 0), FacingPosX);
+	const FChunkDescriptor First = Director->RequestChunkDescriptor(FIntPoint(-2, 0), FIntPoint(0, 0), FacingPosX, ChunkSize, Noise);
+	const FChunkDescriptor Second = Director->RequestChunkDescriptor(FIntPoint(-2, 0), FIntPoint(0, 0), FacingPosX, ChunkSize, Noise);
 	TestTrue(TEXT("Repeated chunk requests produce distinct seeds for shifting"), First.Seed != Second.Seed);
 
 	return true;
