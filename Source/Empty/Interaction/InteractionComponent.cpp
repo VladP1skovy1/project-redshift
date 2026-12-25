@@ -42,6 +42,7 @@ bool UInteractionComponent::TryInteract()
 	}
 
 	IInteractableInterface::Execute_Interact(Target, OwnerActor);
+	OnInteractedWithActor.Broadcast(OwnerActor, Target);
 
 	// Re-evaluate immediately so HUD prompts reflect destroyed pickups or updated stack counts.
 	RefreshFocus();
@@ -84,33 +85,47 @@ AActor* UInteractionComponent::TraceForInteractable() const
 
 	FCollisionQueryParams QueryParams(SCENE_QUERY_STAT(InteractionTrace), false, OwnerActor);
 
-	FHitResult HitResult;
-	bool bHit = false;
+	// 1. Exact crosshair line trace first so small/flat pickups resting on hills are never blocked early by a wide sweep hitting the ground.
+	FHitResult LineHit;
+	const bool bLineHit = World->LineTraceSingleByChannel(
+		LineHit,
+		ViewLocation,
+		TraceEnd,
+		TraceChannel,
+		QueryParams);
+
+	if (bLineHit)
+	{
+		if (AActor* LineActor = LineHit.GetActor(); LineActor && LineActor->Implements<UInteractableInterface>())
+		{
+			return LineActor;
+		}
+	}
+
+	// 2. Fallback forgiving sphere sweep (multi) so near-misses on small pickups still highlight without being occluded by adjacent terrain.
 	if (TraceRadius > KINDA_SMALL_NUMBER)
 	{
-		bHit = World->SweepSingleByChannel(
-			HitResult,
+		const float MaxSweepDist = bLineHit ? FMath::Min(InteractionDistance, LineHit.Distance + TraceRadius) : InteractionDistance;
+		const FVector SweepEnd = ViewLocation + (ViewRotation.Vector() * MaxSweepDist);
+
+		TArray<FHitResult> SweepHits;
+		if (World->SweepMultiByChannel(
+			SweepHits,
 			ViewLocation,
-			TraceEnd,
+			SweepEnd,
 			FQuat::Identity,
 			TraceChannel,
 			FCollisionShape::MakeSphere(TraceRadius),
-			QueryParams);
-	}
-	else
-	{
-		bHit = World->LineTraceSingleByChannel(
-			HitResult,
-			ViewLocation,
-			TraceEnd,
-			TraceChannel,
-			QueryParams);
-	}
-
-	AActor* HitActor = bHit ? HitResult.GetActor() : nullptr;
-	if (HitActor && HitActor->Implements<UInteractableInterface>())
-	{
-		return HitActor;
+			QueryParams))
+		{
+			for (const FHitResult& Hit : SweepHits)
+			{
+				if (AActor* HitActor = Hit.GetActor(); HitActor && HitActor->Implements<UInteractableInterface>())
+				{
+					return HitActor;
+				}
+			}
+		}
 	}
 
 	return nullptr;

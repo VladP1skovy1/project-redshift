@@ -59,6 +59,10 @@ protected:
 
 public:
 
+	/** Assigns InDefinition dynamically (e.g., when spawned as a trail goal) and refreshes visuals. */
+	UFUNCTION(BlueprintCallable, Category = "Collectible")
+	void InitializeCollectible(const UCollectibleDefinition* InDefinition);
+
 	/** Syncs MeshComponent's static mesh from CollectibleDefinition->WorldMesh unless bOverrideWorldMesh is enabled. */
 	UFUNCTION(BlueprintCallable, Category = "Collectible")
 	void RefreshVisuals();
