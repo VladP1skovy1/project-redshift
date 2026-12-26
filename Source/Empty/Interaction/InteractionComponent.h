@@ -9,6 +9,11 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(
 	AActor*, NewInteractable,
 	const FText&, PromptText);
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(
+	FOnInteractedWithActor,
+	AActor*, Interactor,
+	AActor*, TargetActor);
+
 /**
  * Component attached to a player character that detects look-targeted IInteractableInterface actors
  * and routes interaction input cleanly without coupling the character to specific actor types.
@@ -25,6 +30,10 @@ public:
 	/** Broadcast whenever the focused interactable or its contextual prompt text changes. */
 	UPROPERTY(BlueprintAssignable, Category = "Interaction|Events")
 	FOnFocusedInteractableChanged OnFocusedInteractableChanged;
+
+	/** Broadcast right after TryInteract() executes an interaction on TargetActor. */
+	UPROPERTY(BlueprintAssignable, Category = "Interaction|Events")
+	FOnInteractedWithActor OnInteractedWithActor;
 
 protected:
 
