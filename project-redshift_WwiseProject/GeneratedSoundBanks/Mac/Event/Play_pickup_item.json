@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "3128913152",
+    "Type": "Event",
+    "GUID": "{FA05D6C1-AC38-42F3-8D2F-9DFBD6FC94F2}",
+    "Language": "SFX",
+    "Hash": "{2E74235D-AAC4-3CB3-8F7A-172C50F8D1C3}",
+    "ObjectPath": "Play_pickup_item",
+    "ShortName": "Play_pickup_item",
+    "Path": "Event/Play_pickup_item.bnk",
+    "Media": [
+     {
+      "Id": "39213565",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "pickup_item.wav",
+      "Path": "Media/39213565.wem",
+      "CachePath": "E9/{E92CC951-C1CF-569D-93C5-C7DFB20E0FD1}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "3128913152",
+      "Name": "Play_pickup_item",
+      "ObjectPath": "\\Events\\UI\\Play_pickup_item",
+      "GUID": "{FA05D6C1-AC38-42F3-8D2F-9DFBD6FC94F2}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.100411944",
+      "DurationMax": "0.1194106",
+      "MediaRefs": [
+       {
+        "Id": "39213565"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{A30FD42E-75DF-43C0-F2F9-B62896FA699F}"
+ }
+}

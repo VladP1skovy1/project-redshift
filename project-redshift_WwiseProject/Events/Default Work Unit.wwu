@@ -62,6 +62,17 @@
 						</Event>
 					</ChildrenList>
 				</Folder>
+				<Event Name="Play_blood_splash" ID="{598CED95-D05A-4682-80AD-B439D64F3710}">
+					<ChildrenList>
+						<Action Name="" ID="{C00EACCC-FA7D-40C0-89DC-0D1F24F3EF22}" ShortID="611802087">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="blood_splash" ID="{D8D3B8A6-76A0-4E27-9D97-209B58B7CA32}" WorkUnitID="{07C6CE4A-8AC7-4B1E-AC5D-2BEC4C7545A3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

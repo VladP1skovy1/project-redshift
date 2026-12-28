@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{90D05A42-8555-4A46-A9FA-B26857BCF728}" SchemaVersion="133">
 	<Effects>
-		<WorkUnit Name="Default Work Unit" ID="{90D05A42-8555-4A46-A9FA-B26857BCF728}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{90D05A42-8555-4A46-A9FA-B26857BCF728}" PersistMode="Standalone">
+			<ChildrenList>
+				<Effect Name="New_Time_Stretch" ID="{06D018BC-3B8D-4917-8307-CCE73D288D37}" PluginName="Wwise Time Stretch" CompanyID="0" PluginID="130" PluginType="3">
+					<PropertyList>
+						<Property Name="TimeStretch" Type="Real32" Value="89"/>
+					</PropertyList>
+				</Effect>
+			</ChildrenList>
+		</WorkUnit>
 	</Effects>
 </WwiseDocument>

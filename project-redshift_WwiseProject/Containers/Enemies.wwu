@@ -52,6 +52,229 @@
 						</Sound>
 					</ChildrenList>
 				</PropertyContainer>
+				<RandomSequenceContainer Name="Demon_Roar" ID="{EB47CA0C-8A62-4961-B76D-C2CE1AB13380}" ShortID="799192756">
+					<PropertyList>
+						<Property Name="BypassEffect" Type="bool">
+							<ValueList>
+								<Value>True</Value>
+							</ValueList>
+						</Property>
+						<Property Name="Pitch" Type="int32">
+							<ModifierList>
+								<ModifierInfo>
+									<Modifier Name="" ID="{4F82B917-BEC6-4B82-9E51-2371247566AE}">
+										<PropertyList>
+											<Property Name="Enabled" Type="bool" Value="True"/>
+											<Property Name="Max" Type="Real64" Value="150"/>
+											<Property Name="Min" Type="Real64" Value="-150"/>
+										</PropertyList>
+									</Modifier>
+								</ModifierInfo>
+							</ModifierList>
+						</Property>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<Sound Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell" ID="{C8005966-E557-4796-8947-641AF867F272}" ShortID="530464809">
+							<PropertyList>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{90C36FA6-B915-4667-B3B7-9854FC3CECC3}">
+												<PropertyList>
+													<Property Name="Max" Type="Real64" Value="100"/>
+													<Property Name="Min" Type="Real64" Value="-100"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell" ID="{3AD76B5A-6AAD-417C-ADCC-F8729073C934}">
+									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="1.43676"/>
+										<Property Name="TrimEnd" Type="Real64" Value="4.64787"/>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="685097107"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell" ID="{3AD76B5A-6AAD-417C-ADCC-F8729073C934}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell_01" ID="{1FCBC63E-64D9-4181-A184-BE3B685B3024}" ShortID="953519455">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell" ID="{8B85ED52-7B0A-4B13-BF60-C79DF746DCCA}">
+									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="7.73287"/>
+										<Property Name="TrimEnd" Type="Real64" Value="10.98634"/>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="540064912"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell" ID="{8B85ED52-7B0A-4B13-BF60-C79DF746DCCA}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell_02" ID="{9BE96E79-ABA1-42EA-A757-3990F75F43C2}" ShortID="84350106">
+							<PropertyList>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{D497ED3B-EFE4-4835-BE6F-C064A010A78B}">
+												<PropertyList>
+													<Property Name="Max" Type="Real64" Value="100"/>
+													<Property Name="Min" Type="Real64" Value="-100"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell" ID="{165E34F3-51CE-428D-80B5-6FE1A8C3FCC4}">
+									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="12.80383"/>
+										<Property Name="TrimEnd" Type="Real64" Value="15.21194"/>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="666078525"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell" ID="{165E34F3-51CE-428D-80B5-6FE1A8C3FCC4}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell_03" ID="{DADCA4C5-1271-46E6-95E5-A93D61077C58}" ShortID="9576507">
+							<PropertyList>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{BB98C1C3-D7FD-498C-8B4A-8085923E27C3}">
+												<PropertyList>
+													<Property Name="Max" Type="Real64" Value="100"/>
+													<Property Name="Min" Type="Real64" Value="-100"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell" ID="{D41D39C8-5A9B-4283-8BE8-102E09BAEF3B}">
+									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="15.21228"/>
+										<Property Name="TrimEnd" Type="Real64" Value="16.77534"/>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="783627884"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell" ID="{D41D39C8-5A9B-4283-8BE8-102E09BAEF3B}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell_04" ID="{0F60ABF7-979B-444F-9D0A-37CAD2BDB9AD}" ShortID="850943847">
+							<PropertyList>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{563548CF-FEF5-4BAE-94CA-1FAB90460446}">
+												<PropertyList>
+													<Property Name="Max" Type="Real64" Value="100"/>
+													<Property Name="Min" Type="Real64" Value="-100"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell" ID="{84ED9C06-119A-485F-963C-0607F1F26161}">
+									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="17.2828"/>
+										<Property Name="TrimEnd" Type="Real64" Value="20.62091"/>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="409405972"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell" ID="{84ED9C06-119A-485F-963C-0607F1F26161}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+					</ChildrenList>
+				</RandomSequenceContainer>
 			</ChildrenList>
 		</WorkUnit>
 	</Containers>

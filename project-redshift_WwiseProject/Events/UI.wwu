@@ -25,6 +25,28 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_drop_item" ID="{92E8D722-4AA3-4A03-BA60-623E7F549A0A}">
+					<ChildrenList>
+						<Action Name="" ID="{FB510B17-AF07-4DAB-A767-B2A149F95635}" ShortID="382911246">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="drop_item" ID="{C5AEE37D-1AEC-4CD7-8D8A-3B1241109B70}" WorkUnitID="{B15F4F76-DB6E-419A-B9ED-6CEEA59C46E6}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_pickup_item" ID="{FA05D6C1-AC38-42F3-8D2F-9DFBD6FC94F2}">
+					<ChildrenList>
+						<Action Name="" ID="{C3347ECC-06B8-42DE-9992-EBF1B4DE8B51}" ShortID="486535229">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="pickup_item" ID="{57129ECC-2E34-4176-8449-1D03383C12AB}" WorkUnitID="{B15F4F76-DB6E-419A-B9ED-6CEEA59C46E6}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

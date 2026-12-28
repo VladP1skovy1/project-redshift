@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "1363530945",
+    "Type": "Event",
+    "GUID": "{92E8D722-4AA3-4A03-BA60-623E7F549A0A}",
+    "Language": "SFX",
+    "Hash": "{3CFFFBCB-F9A8-D307-63C8-3211483DBC06}",
+    "ObjectPath": "Play_drop_item",
+    "ShortName": "Play_drop_item",
+    "Path": "Event/Play_drop_item.bnk",
+    "Media": [
+     {
+      "Id": "652937451",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "drop_item.wav",
+      "Path": "Media/652937451.wem",
+      "CachePath": "E4/{E40604D1-B8F1-3479-8FBF-C25CB492A3F0}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1363530945",
+      "Name": "Play_drop_item",
+      "ObjectPath": "\\Events\\UI\\Play_drop_item",
+      "GUID": "{92E8D722-4AA3-4A03-BA60-623E7F549A0A}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.10041298",
+      "DurationMax": "0.11941183",
+      "MediaRefs": [
+       {
+        "Id": "652937451"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{31A2F512-63FF-3C2C-3207-82468B56AC40}"
+ }
+}

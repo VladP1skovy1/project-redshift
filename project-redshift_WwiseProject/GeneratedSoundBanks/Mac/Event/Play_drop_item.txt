@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	1363530945	Play_drop_item			\UI\Play_drop_item	
+
