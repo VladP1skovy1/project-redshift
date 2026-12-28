@@ -95,6 +95,28 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_forest_noise" ID="{A66842B7-C763-4DD7-8915-098E9F753EF5}">
+					<ChildrenList>
+						<Action Name="" ID="{54C20EAB-0451-4A5B-96F0-47BAF1DFD7E6}" ShortID="815622241">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="forest_noise" ID="{4ECAAEE8-0A61-40C6-A54A-B2070C0F8623}" WorkUnitID="{607D36B4-865E-4496-9A5B-96DD6F3F8F8B}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Branch_Noise" ID="{356FF93B-5A46-43F3-AE4A-BE667B45F6A9}">
+					<ChildrenList>
+						<Action Name="" ID="{0AE26B85-DBC9-4038-88FB-A918AC9FD733}" ShortID="20873925">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Branch_Noise" ID="{0BCB4234-1684-4FEA-9078-125F4E6BED9A}" WorkUnitID="{607D36B4-865E-4496-9A5B-96DD6F3F8F8B}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

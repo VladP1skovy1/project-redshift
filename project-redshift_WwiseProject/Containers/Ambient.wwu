@@ -166,6 +166,7 @@
 						</Sound>
 					</ChildrenList>
 				</RandomSequenceContainer>
+				<WorkUnit Name="Ambient_Forest" ID="{607D36B4-865E-4496-9A5B-96DD6F3F8F8B}" PersistMode="Reference"/>
 			</ChildrenList>
 		</WorkUnit>
 	</Containers>
