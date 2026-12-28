@@ -12,6 +12,31 @@
 #include "Blueprint/WidgetBlueprintLibrary.h"
 #include "Empty.h"
 
+static bool KeyToCraftArrow(const FKey& Key, ECraftArrow& OutArrow)
+{
+	if (Key == EKeys::Up || Key == EKeys::W)
+	{
+		OutArrow = ECraftArrow::Up;
+		return true;
+	}
+	if (Key == EKeys::Down || Key == EKeys::S)
+	{
+		OutArrow = ECraftArrow::Down;
+		return true;
+	}
+	if (Key == EKeys::Left || Key == EKeys::A)
+	{
+		OutArrow = ECraftArrow::Left;
+		return true;
+	}
+	if (Key == EKeys::Right || Key == EKeys::D)
+	{
+		OutArrow = ECraftArrow::Right;
+		return true;
+	}
+	return false;
+}
+
 UCraftingScreenWidget::UCraftingScreenWidget(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
 {
@@ -285,11 +310,11 @@ FReply UCraftingScreenWidget::NativeOnKeyDown(const FGeometry& InGeometry, const
 			return FReply::Handled();
 		}
 
-		if (RecipeScreen && (Key == EKeys::Up || Key == EKeys::Down || Key == EKeys::Left || Key == EKeys::Right))
+		ECraftArrow Arrow;
+		if (RecipeScreen && KeyToCraftArrow(Key, Arrow))
 		{
 			if (!InKeyEvent.IsRepeat())
 			{
-				const ECraftArrow Arrow = Key == EKeys::Up ? ECraftArrow::Up : (Key == EKeys::Down ? ECraftArrow::Down : (Key == EKeys::Left ? ECraftArrow::Left : ECraftArrow::Right));
 				RecipeScreen->HandleArrowInput(Arrow);
 			}
 			return FReply::Handled();
@@ -307,11 +332,11 @@ FReply UCraftingScreenWidget::NativeOnKeyDown(const FGeometry& InGeometry, const
 		return FReply::Handled();
 	}
 
-	if (Key == EKeys::Up || Key == EKeys::Down)
+	if (Key == EKeys::Up || Key == EKeys::Down || Key == EKeys::W || Key == EKeys::S)
 	{
 		if (Rows.Num() > 0)
 		{
-			const int32 Step = (Key == EKeys::Up) ? -1 : 1;
+			const int32 Step = (Key == EKeys::Up || Key == EKeys::W) ? -1 : 1;
 			const int32 Start = Rows.IsValidIndex(HighlightedIndex) ? HighlightedIndex : (Step > 0 ? -1 : Rows.Num());
 			SetHighlightedIndex(FMath::Clamp(Start + Step, 0, Rows.Num() - 1), true);
 		}
