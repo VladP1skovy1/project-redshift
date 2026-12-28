@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	2768656796	Play_Skelepede_Walk			\Default Work Unit\Play_Skelepede_Walk	
+

@@ -139,6 +139,17 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Skelepede_Walk" ID="{8566C05B-62F0-4B43-AAEE-6E556A294381}">
+					<ChildrenList>
+						<Action Name="" ID="{8A4B06D8-8990-48AB-AD46-6318BD9E1C80}" ShortID="535348603">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Skelepede_Walk" ID="{FD186393-DDDF-49B4-856C-4A36334F2F68}" WorkUnitID="{07C6CE4A-8AC7-4B1E-AC5D-2BEC4C7545A3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>
