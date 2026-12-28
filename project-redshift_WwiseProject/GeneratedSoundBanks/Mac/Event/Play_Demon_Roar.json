@@ -1,0 +1,96 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "156552706",
+    "Type": "Event",
+    "GUID": "{51777D02-FE52-4F18-8ABF-D90008F288F5}",
+    "Language": "SFX",
+    "Hash": "{7E304D69-0E93-2BFD-2A89-485C44504B0D}",
+    "ObjectPath": "Play_Demon_Roar",
+    "ShortName": "Play_Demon_Roar",
+    "Path": "Event/Play_Demon_Roar.bnk",
+    "Media": [
+     {
+      "Id": "409405972",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell.wav",
+      "Path": "Media/409405972.wem",
+      "CachePath": "92/{92E5B923-25BC-00C5-D694-BDD0D7BF08C0}.wem"
+     },
+     {
+      "Id": "540064912",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell.wav",
+      "Path": "Media/540064912.wem",
+      "CachePath": "43/{4379267C-EB47-03B4-63ED-29874959B349}.wem"
+     },
+     {
+      "Id": "666078525",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell.wav",
+      "Path": "Media/666078525.wem",
+      "CachePath": "6B/{6B5DC80D-4097-B842-39D8-71088129053A}.wem"
+     },
+     {
+      "Id": "685097107",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell.wav",
+      "Path": "Media/685097107.wem",
+      "CachePath": "C6/{C68A25C5-CE0D-FB3C-B350-2B9E084E5699}.wem"
+     },
+     {
+      "Id": "783627884",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "168947__audiorichter__monster-beast-dinosaur-dragon-demon-large-animal-growl-roar-yell.wav",
+      "Path": "Media/783627884.wem",
+      "CachePath": "FA/{FA306525-19F1-E967-A9BC-82FA314C19B8}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "156552706",
+      "Name": "Play_Demon_Roar",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Demon_Roar",
+      "GUID": "{51777D02-FE52-4F18-8ABF-D90008F288F5}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.4333324",
+      "DurationMax": "3.6402347",
+      "MediaRefs": [
+       {
+        "Id": "409405972"
+       },
+       {
+        "Id": "540064912"
+       },
+       {
+        "Id": "666078525"
+       },
+       {
+        "Id": "685097107"
+       },
+       {
+        "Id": "783627884"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{E5DF314F-EA76-0DEE-2348-D427B9573FCC}"
+ }
+}

@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	3713120732	Play_Birds_Noises			\Default Work Unit\Play_Birds_Noises	
+

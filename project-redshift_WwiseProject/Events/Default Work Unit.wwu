@@ -73,6 +73,28 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Demon_Roar" ID="{51777D02-FE52-4F18-8ABF-D90008F288F5}">
+					<ChildrenList>
+						<Action Name="" ID="{3E92FD6F-CBC3-4BB6-AFC7-B82A66814D0E}" ShortID="880535580">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Demon_Roar" ID="{EB47CA0C-8A62-4961-B76D-C2CE1AB13380}" WorkUnitID="{07C6CE4A-8AC7-4B1E-AC5D-2BEC4C7545A3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Birds_Noises" ID="{4087B493-5F4A-4E59-8E9A-0B33E4110CB9}">
+					<ChildrenList>
+						<Action Name="" ID="{4061657B-6F6B-43F9-BFD2-DF4B3FCD545A}" ShortID="352718244">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Birds_Noises" ID="{E358C9B1-B100-4B46-9D5F-6E2357E64266}" WorkUnitID="{65DA5AB4-B68F-4F1B-B2B5-60C98A42BB4D}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>
