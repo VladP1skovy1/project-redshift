@@ -19,6 +19,7 @@ void UCraftingRecipeScreenWidget::OpenRecipe(UCraftingRecipe* InRecipe, UInvento
 	Inventory = InInventory;
 	DropActorClass = InDropActorClass;
 	bReturnAfterFlash = false;
+	bResetAfterFlash = false;
 	FlashTimeLeft = 0.0f;
 	SetFlashAmount(0.0f);
 
@@ -60,6 +61,7 @@ void UCraftingRecipeScreenWidget::CloseRecipe()
 	Progress = 0;
 	FlashTimeLeft = 0.0f;
 	bReturnAfterFlash = false;
+	bResetAfterFlash = false;
 	SetFlashAmount(0.0f);
 
 	if (ArrowsBox)
@@ -131,7 +133,7 @@ void UCraftingRecipeScreenWidget::ResetProgress()
 
 void UCraftingRecipeScreenWidget::HandleArrowInput(ECraftArrow Arrow)
 {
-	if (!Recipe || bReturnAfterFlash || !Recipe->ArrowSequence.IsValidIndex(Progress))
+	if (!Recipe || IsBusy() || !Recipe->ArrowSequence.IsValidIndex(Progress))
 	{
 		return;
 	}
@@ -165,27 +167,24 @@ void UCraftingRecipeScreenWidget::CompleteCraft()
 	UInventoryComponent* InventoryPtr = Inventory.Get();
 	const bool bCrafted = UCraftingLibrary::TryCraft(InventoryPtr, Recipe, DropActorClass);
 
-	ResetProgress();
-
-	if (bCrafted)
-	{
-		FlashTimeLeft = CraftFlashTime;
-		BP_OnCrafted(Recipe);
-	}
-
 	RefreshRecipe();
 
-	if (!UCraftingLibrary::CanCraft(InventoryPtr, Recipe))
+	const bool bCanCraftAgain = UCraftingLibrary::CanCraft(InventoryPtr, Recipe);
+
+	if (!bCrafted)
 	{
-		if (bCrafted)
-		{
-			bReturnAfterFlash = true;
-		}
-		else
+		ResetProgress();
+		if (!bCanCraftAgain)
 		{
 			OnFinished.ExecuteIfBound();
 		}
+		return;
 	}
+
+	FlashTimeLeft = CraftFlashTime;
+	bReturnAfterFlash = !bCanCraftAgain;
+	bResetAfterFlash = bCanCraftAgain;
+	BP_OnCrafted(Recipe);
 }
 
 void UCraftingRecipeScreenWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
@@ -204,6 +203,13 @@ void UCraftingRecipeScreenWidget::NativeTick(const FGeometry& MyGeometry, float 
 	if (FlashTimeLeft <= 0.0f)
 	{
 		SetFlashAmount(0.0f);
+
+		if (bResetAfterFlash)
+		{
+			bResetAfterFlash = false;
+			ResetProgress();
+		}
+
 		if (bReturnAfterFlash)
 		{
 			bReturnAfterFlash = false;
