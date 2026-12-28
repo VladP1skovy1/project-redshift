@@ -80,7 +80,7 @@ public:
 	void HandleArrowInput(ECraftArrow Arrow);
 
 	UFUNCTION(BlueprintPure, Category = "Crafting|UI")
-	bool IsBusy() const { return bReturnAfterFlash; }
+	bool IsBusy() const { return FlashTimeLeft > 0.0f; }
 
 	UFUNCTION(BlueprintPure, Category = "Crafting|UI")
 	UCraftingRecipe* GetRecipe() const { return Recipe; }
@@ -104,4 +104,5 @@ private:
 	int32 Progress = 0;
 	float FlashTimeLeft = 0.0f;
 	bool bReturnAfterFlash = false;
+	bool bResetAfterFlash = false;
 };
