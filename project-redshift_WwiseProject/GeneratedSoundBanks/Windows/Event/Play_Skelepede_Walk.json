@@ -1,0 +1,46 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "2768656796",
+    "Type": "Event",
+    "GUID": "{8566C05B-62F0-4B43-AAEE-6E556A294381}",
+    "Language": "SFX",
+    "Hash": "{88371C80-040C-E9FC-915B-CB213FEFBE2F}",
+    "ObjectPath": "Play_Skelepede_Walk",
+    "ShortName": "Play_Skelepede_Walk",
+    "Path": "Event/Play_Skelepede_Walk.bnk",
+    "Media": [
+     {
+      "Id": "386220735",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "cartoon-mr-krab-walking.wav",
+      "Path": "Media/386220735.wem",
+      "CachePath": "01/{01D12691-1AEE-C936-2EE9-CBB0401962FE}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "2768656796",
+      "Name": "Play_Skelepede_Walk",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Skelepede_Walk",
+      "GUID": "{8566C05B-62F0-4B43-AAEE-6E556A294381}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "386220735"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{413615B3-02EA-8092-2247-374EBE0EB424}"
+ }
+}

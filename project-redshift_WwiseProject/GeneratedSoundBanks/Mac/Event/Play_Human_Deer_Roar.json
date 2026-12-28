@@ -1,0 +1,60 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "1271683767",
+    "Type": "Event",
+    "GUID": "{656D9654-2552-41BA-B3B9-7CDF7C8A9AD2}",
+    "Language": "SFX",
+    "Hash": "{ADFAFD29-DCEA-B54D-89E1-358E43CB39E5}",
+    "ObjectPath": "Play_Human_Deer_Roar",
+    "ShortName": "Play_Human_Deer_Roar",
+    "Path": "Event/Play_Human_Deer_Roar.bnk",
+    "Media": [
+     {
+      "Id": "21778411",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "871496__csstudios__escorpion_melee.wav",
+      "Path": "Media/21778411.wem",
+      "CachePath": "EC/{ECEB9097-EE01-5E31-FA2A-80D6D070B7CD}.wem"
+     },
+     {
+      "Id": "864138054",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "871497__csstudios__escorpion_distancia_disparo_1.wav",
+      "Path": "Media/864138054.wem",
+      "CachePath": "FE/{FE6C9022-88FA-34AE-1BAA-D063AE1CAE6B}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1271683767",
+      "Name": "Play_Human_Deer_Roar",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Human_Deer_Roar",
+      "GUID": "{656D9654-2552-41BA-B3B9-7CDF7C8A9AD2}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.52475476",
+      "DurationMax": "1.2283592",
+      "MediaRefs": [
+       {
+        "Id": "21778411"
+       },
+       {
+        "Id": "864138054"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{53D6CECC-E0BF-E123-9600-D0869791475E}"
+ }
+}

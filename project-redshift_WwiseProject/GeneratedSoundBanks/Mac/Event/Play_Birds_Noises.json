@@ -1,0 +1,96 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "3713120732",
+    "Type": "Event",
+    "GUID": "{4087B493-5F4A-4E59-8E9A-0B33E4110CB9}",
+    "Language": "SFX",
+    "Hash": "{2F213677-2F24-B90B-4616-5D6338B00480}",
+    "ObjectPath": "Play_Birds_Noises",
+    "ShortName": "Play_Birds_Noises",
+    "Path": "Event/Play_Birds_Noises.bnk",
+    "Media": [
+     {
+      "Id": "171543030",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "674574__genghisattenborough__deer-reeves-muntjac-gaywood-park-first-4522-0030-sf.wav",
+      "Path": "Media/171543030.wem",
+      "CachePath": "A2/{A2DCCE4C-B19C-8042-5336-33A28001F484}.wem"
+     },
+     {
+      "Id": "194890305",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "674574__genghisattenborough__deer-reeves-muntjac-gaywood-park-first-4522-0030-sf.wav",
+      "Path": "Media/194890305.wem",
+      "CachePath": "59/{599D82E6-1430-231F-6207-2E192F6025B0}.wem"
+     },
+     {
+      "Id": "604510434",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "674574__genghisattenborough__deer-reeves-muntjac-gaywood-park-first-4522-0030-sf.wav",
+      "Path": "Media/604510434.wem",
+      "CachePath": "D9/{D9AA5689-9412-C579-647D-EDD7E13C8C25}.wem"
+     },
+     {
+      "Id": "849906857",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "674574__genghisattenborough__deer-reeves-muntjac-gaywood-park-first-4522-0030-sf.wav",
+      "Path": "Media/849906857.wem",
+      "CachePath": "04/{04968901-160A-EB81-6324-C807DD31737A}.wem"
+     },
+     {
+      "Id": "973897960",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "674574__genghisattenborough__deer-reeves-muntjac-gaywood-park-first-4522-0030-sf.wav",
+      "Path": "Media/973897960.wem",
+      "CachePath": "BE/{BEF39FBD-320C-6C38-C505-80DE73B4A8E2}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "3713120732",
+      "Name": "Play_Birds_Noises",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Birds_Noises",
+      "GUID": "{4087B493-5F4A-4E59-8E9A-0B33E4110CB9}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.5519494",
+      "DurationMax": "0.80437624",
+      "MediaRefs": [
+       {
+        "Id": "171543030"
+       },
+       {
+        "Id": "194890305"
+       },
+       {
+        "Id": "604510434"
+       },
+       {
+        "Id": "849906857"
+       },
+       {
+        "Id": "973897960"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{905803A2-D194-C185-5F3B-31EF46EEEDFC}"
+ }
+}

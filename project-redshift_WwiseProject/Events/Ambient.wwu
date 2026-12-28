@@ -3,28 +3,43 @@
 	<Events>
 		<WorkUnit Name="Ambient" ID="{A8ACFB17-0E28-44C6-8B51-47595FDB2C36}" PersistMode="Standalone">
 			<ChildrenList>
-				<Event Name="Play_sea_noize" ID="{06FB3692-E642-4FC1-AECE-7C90803118F7}">
+				<Folder Name="Sea" ID="{EA73BCCB-B408-4891-8432-8B00F4F0D775}" ShortID="221162549">
 					<ChildrenList>
-						<Action Name="" ID="{ED32989A-2DB9-4E4B-8C42-375DC89671A6}" ShortID="669747553">
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="sea_noize" ID="{251D986D-FD56-402E-88D4-7DEDA08113AF}" WorkUnitID="{B47C828C-CCF7-4A27-BD0E-EF7FEB488774}"/>
-								</Reference>
-							</ReferenceList>
-						</Action>
+						<Event Name="Play_sea_noize" ID="{06FB3692-E642-4FC1-AECE-7C90803118F7}">
+							<ChildrenList>
+								<Action Name="" ID="{ED32989A-2DB9-4E4B-8C42-375DC89671A6}" ShortID="669747553">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="sea_noize" ID="{251D986D-FD56-402E-88D4-7DEDA08113AF}" WorkUnitID="{B47C828C-CCF7-4A27-BD0E-EF7FEB488774}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_Wind_Whoosh" ID="{BD76D6B1-154E-478F-97FD-86AB0FF55E04}">
+							<ChildrenList>
+								<Action Name="" ID="{D5D336BD-8956-425C-AD8B-C5124E226563}" ShortID="325887078">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="wind" ID="{F3DC5660-4BBC-4742-96A0-FB75D6925C89}" WorkUnitID="{B47C828C-CCF7-4A27-BD0E-EF7FEB488774}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_sea_waves" ID="{BAB1D38E-A987-4EC9-ACF8-808464255BE9}">
+							<ChildrenList>
+								<Action Name="" ID="{4A27F9A4-7DB6-4ADE-8E29-69B92FA720E0}" ShortID="891241174">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="sea_waves" ID="{96EA6AA6-E425-4569-BD54-D5852F36FE7F}" WorkUnitID="{B47C828C-CCF7-4A27-BD0E-EF7FEB488774}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
-				</Event>
-				<Event Name="Play_Wind_Whoosh" ID="{BD76D6B1-154E-478F-97FD-86AB0FF55E04}">
-					<ChildrenList>
-						<Action Name="" ID="{D5D336BD-8956-425C-AD8B-C5124E226563}" ShortID="325887078">
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="wind" ID="{F3DC5660-4BBC-4742-96A0-FB75D6925C89}" WorkUnitID="{B47C828C-CCF7-4A27-BD0E-EF7FEB488774}"/>
-								</Reference>
-							</ReferenceList>
-						</Action>
-					</ChildrenList>
-				</Event>
+				</Folder>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

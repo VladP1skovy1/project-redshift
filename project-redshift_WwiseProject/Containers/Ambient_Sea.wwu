@@ -35,7 +35,7 @@
 														</Point>
 														<Point>
 															<XPos>22343.30452</XPos>
-															<YPos>-0</YPos>
+															<YPos>0</YPos>
 															<Flags>0</Flags>
 														</Point>
 														<Point>
@@ -200,6 +200,55 @@
 							</ChildrenList>
 							<ActiveSourceList>
 								<ActiveSource Name="wind" ID="{9B1FD51B-9EA5-43F6-A454-EE78FDA33857}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+					</ChildrenList>
+				</PropertyContainer>
+				<PropertyContainer Name="Sea_Waves" ID="{BF8F3557-2B27-4D56-A247-ABFD81D3F3CF}" ShortID="646531756">
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<Sound Name="sea_waves" ID="{96EA6AA6-E425-4569-BD54-D5852F36FE7F}" ShortID="266550494">
+							<PropertyList>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{FF655A3B-E889-45C9-A268-A1FDD33876A2}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="100"/>
+													<Property Name="Min" Type="Real64" Value="-100"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="sea_waves" ID="{A7D83B91-0A38-41FA-BD28-C9F501757D68}">
+									<Language>SFX</Language>
+									<AudioFile>sea_waves.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="58211221"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="sea_waves" ID="{A7D83B91-0A38-41FA-BD28-C9F501757D68}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>

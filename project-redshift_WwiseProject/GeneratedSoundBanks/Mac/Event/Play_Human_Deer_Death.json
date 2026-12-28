@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "821206999",
+    "Type": "Event",
+    "GUID": "{2CDA9BE0-2FB9-4F7C-A644-5AE2656E9904}",
+    "Language": "SFX",
+    "Hash": "{FB92C5F4-A531-22EB-53CB-4FF6EA24A3DA}",
+    "ObjectPath": "Play_Human_Deer_Death",
+    "ShortName": "Play_Human_Deer_Death",
+    "Path": "Event/Play_Human_Deer_Death.bnk",
+    "Media": [
+     {
+      "Id": "824870008",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "871502__csstudios__scorpions_death.wav",
+      "Path": "Media/824870008.wem",
+      "CachePath": "4E/{4ED8CED3-21A8-E250-B4B5-1D6A15773085}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "821206999",
+      "Name": "Play_Human_Deer_Death",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Human_Deer_Death",
+      "GUID": "{2CDA9BE0-2FB9-4F7C-A644-5AE2656E9904}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.0392712",
+      "DurationMax": "1.2359087",
+      "MediaRefs": [
+       {
+        "Id": "824870008"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{CBD22506-3579-15A4-5BB9-DCA6319ABDDD}"
+ }
+}

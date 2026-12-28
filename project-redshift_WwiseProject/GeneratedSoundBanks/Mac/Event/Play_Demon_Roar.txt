@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	156552706	Play_Demon_Roar			\Default Work Unit\Play_Demon_Roar	
+

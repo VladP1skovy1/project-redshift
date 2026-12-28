@@ -29,7 +29,7 @@
      {
       "Id": "419756495",
       "Name": "Play_sea_noize",
-      "ObjectPath": "\\Events\\Ambient\\Play_sea_noize",
+      "ObjectPath": "\\Events\\Ambient\\Sea\\Play_sea_noize",
       "GUID": "{06FB3692-E642-4FC1-AECE-7C90803118F7}",
       "MaxAttenuation": "50000",
       "DurationType": "Infinite",
@@ -42,6 +42,6 @@
     ]
    }
   ],
-  "FileHash": "{BFAD51B4-F015-F289-CBAC-E6C630CD2957}"
+  "FileHash": "{158A8AF9-CA25-E7B1-5BFA-D26435CCD279}"
  }
 }

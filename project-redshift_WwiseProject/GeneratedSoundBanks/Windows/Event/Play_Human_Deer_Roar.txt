@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	1271683767	Play_Human_Deer_Roar			\Default Work Unit\Play_Human_Deer_Roar	
+

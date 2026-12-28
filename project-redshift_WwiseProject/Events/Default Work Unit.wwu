@@ -62,6 +62,94 @@
 						</Event>
 					</ChildrenList>
 				</Folder>
+				<Event Name="Play_blood_splash" ID="{598CED95-D05A-4682-80AD-B439D64F3710}">
+					<ChildrenList>
+						<Action Name="" ID="{C00EACCC-FA7D-40C0-89DC-0D1F24F3EF22}" ShortID="611802087">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="blood_splash" ID="{D8D3B8A6-76A0-4E27-9D97-209B58B7CA32}" WorkUnitID="{07C6CE4A-8AC7-4B1E-AC5D-2BEC4C7545A3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Demon_Roar" ID="{51777D02-FE52-4F18-8ABF-D90008F288F5}">
+					<ChildrenList>
+						<Action Name="" ID="{3E92FD6F-CBC3-4BB6-AFC7-B82A66814D0E}" ShortID="880535580">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Demon_Roar" ID="{EB47CA0C-8A62-4961-B76D-C2CE1AB13380}" WorkUnitID="{07C6CE4A-8AC7-4B1E-AC5D-2BEC4C7545A3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Birds_Noises" ID="{4087B493-5F4A-4E59-8E9A-0B33E4110CB9}">
+					<ChildrenList>
+						<Action Name="" ID="{4061657B-6F6B-43F9-BFD2-DF4B3FCD545A}" ShortID="352718244">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Birds_Noises" ID="{E358C9B1-B100-4B46-9D5F-6E2357E64266}" WorkUnitID="{65DA5AB4-B68F-4F1B-B2B5-60C98A42BB4D}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_forest_noise" ID="{A66842B7-C763-4DD7-8915-098E9F753EF5}">
+					<ChildrenList>
+						<Action Name="" ID="{54C20EAB-0451-4A5B-96F0-47BAF1DFD7E6}" ShortID="815622241">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="forest_noise" ID="{4ECAAEE8-0A61-40C6-A54A-B2070C0F8623}" WorkUnitID="{607D36B4-865E-4496-9A5B-96DD6F3F8F8B}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Branch_Noise" ID="{356FF93B-5A46-43F3-AE4A-BE667B45F6A9}">
+					<ChildrenList>
+						<Action Name="" ID="{0AE26B85-DBC9-4038-88FB-A918AC9FD733}" ShortID="20873925">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Branch_Noise" ID="{0BCB4234-1684-4FEA-9078-125F4E6BED9A}" WorkUnitID="{607D36B4-865E-4496-9A5B-96DD6F3F8F8B}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Human_Deer_Roar" ID="{656D9654-2552-41BA-B3B9-7CDF7C8A9AD2}">
+					<ChildrenList>
+						<Action Name="" ID="{391FBC26-C019-47F1-BD0B-3DB61816FDD4}" ShortID="778419667">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Human_Deer_Roar" ID="{3CCBB062-EA15-4BF1-9031-1F64D03022D8}" WorkUnitID="{07C6CE4A-8AC7-4B1E-AC5D-2BEC4C7545A3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Human_Deer_Death" ID="{2CDA9BE0-2FB9-4F7C-A644-5AE2656E9904}">
+					<ChildrenList>
+						<Action Name="" ID="{99480735-76D5-4815-B93F-B8E4A2D8E6C3}" ShortID="592434371">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Human_Deer_Death" ID="{CC52499B-972C-429D-ABBE-0D6608D46C46}" WorkUnitID="{07C6CE4A-8AC7-4B1E-AC5D-2BEC4C7545A3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Skelepede_Walk" ID="{8566C05B-62F0-4B43-AAEE-6E556A294381}">
+					<ChildrenList>
+						<Action Name="" ID="{8A4B06D8-8990-48AB-AD46-6318BD9E1C80}" ShortID="535348603">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Skelepede_Walk" ID="{FD186393-DDDF-49B4-856C-4A36334F2F68}" WorkUnitID="{07C6CE4A-8AC7-4B1E-AC5D-2BEC4C7545A3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

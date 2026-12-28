@@ -1,0 +1,60 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "225953453",
+    "Type": "Event",
+    "GUID": "{356FF93B-5A46-43F3-AE4A-BE667B45F6A9}",
+    "Language": "SFX",
+    "Hash": "{884B18C4-019B-B761-18C2-89CDDF1E0A9A}",
+    "ObjectPath": "Play_Branch_Noise",
+    "ShortName": "Play_Branch_Noise",
+    "Path": "Event/Play_Branch_Noise.bnk",
+    "Media": [
+     {
+      "Id": "689761390",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "tree_noize2.wav",
+      "Path": "Media/689761390.wem",
+      "CachePath": "04/{0447E7A2-547D-5D75-8A41-D506B1C8C584}.wem"
+     },
+     {
+      "Id": "765143975",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "tree_noize.wav",
+      "Path": "Media/765143975.wem",
+      "CachePath": "80/{80423EDD-BBF7-9106-E79B-E1540290752C}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "225953453",
+      "Name": "Play_Branch_Noise",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Branch_Noise",
+      "GUID": "{356FF93B-5A46-43F3-AE4A-BE667B45F6A9}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.36667",
+      "DurationMax": "2.5347354",
+      "MediaRefs": [
+       {
+        "Id": "689761390"
+       },
+       {
+        "Id": "765143975"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{CCAAC410-9B15-6555-6991-EEB7595C243B}"
+ }
+}

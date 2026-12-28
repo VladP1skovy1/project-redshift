@@ -1,0 +1,46 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "2018970694",
+    "Type": "Event",
+    "GUID": "{A66842B7-C763-4DD7-8915-098E9F753EF5}",
+    "Language": "SFX",
+    "Hash": "{E21A1236-79FA-B9A9-518B-9F6C5A0B440A}",
+    "ObjectPath": "Play_forest_noise",
+    "ShortName": "Play_forest_noise",
+    "Path": "Event/Play_forest_noise.bnk",
+    "Media": [
+     {
+      "Id": "926114489",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "forest_noise.wav",
+      "Path": "Media/926114489.wem",
+      "CachePath": "42/{4220FE6A-0196-D1A8-0A45-B4DCBCFAC85C}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "2018970694",
+      "Name": "Play_forest_noise",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_forest_noise",
+      "GUID": "{A66842B7-C763-4DD7-8915-098E9F753EF5}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "926114489"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{12E2875D-B6E3-DED7-17BD-B81389623240}"
+ }
+}

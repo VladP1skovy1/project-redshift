@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "307242996",
+    "Type": "Event",
+    "GUID": "{598CED95-D05A-4682-80AD-B439D64F3710}",
+    "Language": "SFX",
+    "Hash": "{6E9A9EFE-4FA5-BDF9-B063-03FBA2932874}",
+    "ObjectPath": "Play_blood_splash",
+    "ShortName": "Play_blood_splash",
+    "Path": "Event/Play_blood_splash.bnk",
+    "Media": [
+     {
+      "Id": "439043160",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "blood_splash.wav",
+      "Path": "Media/439043160.wem",
+      "CachePath": "E2/{E295FF5F-E6CE-C424-8C93-DA785D7A240D}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "307242996",
+      "Name": "Play_blood_splash",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_blood_splash",
+      "GUID": "{598CED95-D05A-4682-80AD-B439D64F3710}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.18456526",
+      "DurationMax": "0.21948631",
+      "MediaRefs": [
+       {
+        "Id": "439043160"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{CBCB5781-8A83-300D-1CFF-5EF4FF656FC3}"
+ }
+}
