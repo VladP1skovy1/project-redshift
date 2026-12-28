@@ -117,6 +117,28 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Human_Deer_Roar" ID="{656D9654-2552-41BA-B3B9-7CDF7C8A9AD2}">
+					<ChildrenList>
+						<Action Name="" ID="{391FBC26-C019-47F1-BD0B-3DB61816FDD4}" ShortID="778419667">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Human_Deer_Roar" ID="{3CCBB062-EA15-4BF1-9031-1F64D03022D8}" WorkUnitID="{07C6CE4A-8AC7-4B1E-AC5D-2BEC4C7545A3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Human_Deer_Death" ID="{2CDA9BE0-2FB9-4F7C-A644-5AE2656E9904}">
+					<ChildrenList>
+						<Action Name="" ID="{99480735-76D5-4815-B93F-B8E4A2D8E6C3}" ShortID="592434371">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Human_Deer_Death" ID="{CC52499B-972C-429D-ABBE-0D6608D46C46}" WorkUnitID="{07C6CE4A-8AC7-4B1E-AC5D-2BEC4C7545A3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>
