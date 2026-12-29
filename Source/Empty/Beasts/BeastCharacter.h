@@ -214,6 +214,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Herd", meta=(ClampMin=0, Units="s"))
 	float HerdShuffleTimeMax = 12.0f;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Beast|Herd")
+	EBeastHerdReaction HerdReaction = EBeastHerdReaction::Individual;
+
 	/** Valid living leader this beast follows, or null */
 	ABeastCharacter* GetValidHerdLeader() const;
 

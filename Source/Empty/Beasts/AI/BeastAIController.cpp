@@ -15,6 +15,7 @@
 #include "DrawDebugHelpers.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "EngineUtils.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/DamageType.h"
 #include "Components/CapsuleComponent.h"
@@ -24,6 +25,18 @@ static TAutoConsoleVariable<bool> CVarBeastsDebug(
 	TEXT("Beasts.Debug"),
 	false,
 	TEXT("Draw beast AI debug info (state, sight radius, home, movement goal)"),
+	ECVF_Cheat);
+
+static TAutoConsoleVariable<bool> CVarBeastsDebugShowHome(
+	TEXT("Beasts.Debug.ShowHome"),
+	true,
+	TEXT("Draw the home point and wander radius when Beasts.Debug is on"),
+	ECVF_Cheat);
+
+static TAutoConsoleVariable<bool> CVarBeastsDebugShowLastKnown(
+	TEXT("Beasts.Debug.ShowLastKnown"),
+	true,
+	TEXT("Draw the last known player position when Beasts.Debug is on"),
 	ECVF_Cheat);
 
 ABeastAIController::ABeastAIController(const FObjectInitializer& ObjectInitializer)
@@ -79,9 +92,12 @@ void ABeastAIController::OnUnPossess()
 
 void ABeastAIController::ApplyPerceptionSettings()
 {
-	SightConfig->SightRadius = Beast->SightRadius;
-	SightConfig->LoseSightRadius = FMath::Max(Beast->LoseSightRadius, Beast->SightRadius);
-	SightConfig->PeripheralVisionAngleDegrees = Beast->VisionHalfAngle;
+	const float HalfHeight = Beast->GetCapsuleComponent() ? Beast->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() : 0.0f;
+	const float HeightMargin = HalfHeight * 2.0f + 200.0f;
+	const float LoseRadius = FMath::Max(Beast->LoseSightRadius, Beast->SightRadius);
+	SightConfig->SightRadius = FMath::Sqrt(FMath::Square(Beast->SightRadius) + FMath::Square(HeightMargin));
+	SightConfig->LoseSightRadius = FMath::Sqrt(FMath::Square(LoseRadius) + FMath::Square(HeightMargin));
+	SightConfig->PeripheralVisionAngleDegrees = 180.0f;
 	BeastPerception->ConfigureSense(*SightConfig);
 	BeastPerception->RequestStimuliListenerUpdate();
 }
@@ -110,6 +126,8 @@ void ABeastAIController::Tick(float DeltaSeconds)
 	{
 		return;
 	}
+
+	EvaluateSight();
 
 	if (State == EBeastAIState::Idle && IsHerdFollower())
 	{
@@ -538,6 +556,13 @@ void ABeastAIController::HandleBeastDamaged(AActor* Attacker)
 		LastKnownTargetLocation = Attacker->GetActorLocation();
 	}
 
+	if (const ABeastCharacter* Leader = Beast->GetValidHerdLeader(); Leader && Leader->HerdReaction == EBeastHerdReaction::LeaderDefends)
+	{
+		StartFlee(Attacker);
+		RaiseHerdAlarm(Attacker);
+		return;
+	}
+
 	switch (Beast->Temperament)
 	{
 	case EBeastTemperament::Skittish:
@@ -558,6 +583,68 @@ void ABeastAIController::HandleBeastDamaged(AActor* Attacker)
 			}
 		}
 		break;
+	}
+
+	RaiseHerdAlarm(Attacker);
+}
+
+void ABeastAIController::RaiseHerdAlarm(AActor* Attacker)
+{
+	if (!Attacker || !Beast)
+	{
+		return;
+	}
+
+	ABeastCharacter* Leader = Beast->GetValidHerdLeader();
+	if (!Leader)
+	{
+		Leader = Beast;
+	}
+
+	if (Leader->HerdReaction != EBeastHerdReaction::LeaderDefends)
+	{
+		return;
+	}
+
+	for (TActorIterator<ABeastCharacter> It(GetWorld()); It; ++It)
+	{
+		ABeastCharacter* Member = *It;
+		if (Member == Beast || Member->IsDead() || Member->GetValidHerdLeader() != Leader)
+		{
+			continue;
+		}
+
+		if (ABeastAIController* MemberAI = Cast<ABeastAIController>(Member->GetController()))
+		{
+			MemberAI->StartFlee(Attacker);
+		}
+	}
+
+	if (Leader != Beast && !Leader->IsDead())
+	{
+		if (ABeastAIController* LeaderAI = Cast<ABeastAIController>(Leader->GetController()))
+		{
+			LeaderAI->DefendHerd(Attacker);
+		}
+	}
+}
+
+void ABeastAIController::DefendHerd(AActor* Attacker)
+{
+	if (!Beast || Beast->IsDead() || !Attacker)
+	{
+		return;
+	}
+
+	const float Now = GetWorld()->GetTimeSeconds();
+	Target = Attacker;
+	LastKnownTargetLocation = Attacker->GetActorLocation();
+	LastProvokeTime = Now;
+	LastSeenTime = Now;
+
+	if (State != EBeastAIState::Chase && State != EBeastAIState::Attack)
+	{
+		StartChase(Attacker, Beast->bNoticeBeforeChase);
 	}
 }
 
@@ -865,7 +952,7 @@ void ABeastAIController::UpdateChase(float DeltaSeconds)
 	}
 
 	// close enough: stop, turn, hit
-	const bool bSameHeight = FMath::Abs(Current->GetActorLocation().Z - Beast->GetActorLocation().Z) < 200.0f;
+	const bool bSameHeight = IsWithinVerticalReach(Current);
 	if (bKnowsWhere && bSameHeight && GetBodyDistance(Current) <= Beast->AttackRange)
 	{
 		if (bHasMoveGoal || bMovingToActor)
@@ -931,7 +1018,7 @@ void ABeastAIController::PerformAttackHit()
 	// the player can step out of reach or to the side during the wind-up
 	const bool bInReach = GetBodyDistance(Victim) <= Beast->AttackRange * 1.3f
 		&& IsFacing(Victim, Beast->AttackFacingAngle + 30.0f)
-		&& FMath::Abs(Victim->GetActorLocation().Z - Beast->GetActorLocation().Z) < 200.0f;
+		&& IsWithinVerticalReach(Victim);
 
 	if (!bInReach)
 	{
@@ -998,7 +1085,72 @@ void ABeastAIController::HandleTargetPerceptionUpdated(AActor* Actor, FAIStimulu
 
 	if (Stimulus.WasSuccessfullySensed())
 	{
-		const bool bNewlySpotted = !bTargetVisible || Target.Get() != Actor;
+		PerceivedActor = Actor;
+		bPerceivedByEngine = true;
+	}
+	else if (PerceivedActor.Get() == Actor)
+	{
+		bPerceivedByEngine = false;
+	}
+
+	EvaluateSight();
+}
+
+bool ABeastAIController::IsInsideVision(const AActor* Actor, float Radius) const
+{
+	if (!Actor || !Beast)
+	{
+		return false;
+	}
+
+	const FVector ToActor = Actor->GetActorLocation() - Beast->GetActorLocation();
+	if (ToActor.Size2D() > Radius)
+	{
+		return false;
+	}
+
+	const float SenseRadius = Beast->GetCapsuleComponent()->GetScaledCapsuleRadius() + Beast->AttackRange + 100.0f;
+	if (Beast->VisionHalfAngle >= 180.0f || ToActor.Size2D() <= SenseRadius)
+	{
+		return true;
+	}
+
+	const FVector Forward = Beast->GetActorForwardVector().GetSafeNormal2D();
+	const float CosAngle = FVector::DotProduct(Forward, ToActor.GetSafeNormal2D());
+	return CosAngle >= FMath::Cos(FMath::DegreesToRadians(Beast->VisionHalfAngle));
+}
+
+bool ABeastAIController::IsWithinVerticalReach(const AActor* Actor) const
+{
+	if (!Actor || !Beast)
+	{
+		return false;
+	}
+
+	float Reach = Beast->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 100.0f;
+	if (const ACharacter* OtherCharacter = Cast<ACharacter>(Actor))
+	{
+		Reach += OtherCharacter->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	}
+
+	return FMath::Abs(Actor->GetActorLocation().Z - Beast->GetActorLocation().Z) < Reach;
+}
+
+void ABeastAIController::EvaluateSight()
+{
+	if (!Beast || Beast->IsDead())
+	{
+		return;
+	}
+
+	AActor* Actor = PerceivedActor.Get();
+	const bool bKeeping = bTargetVisible && Target.Get() == Actor;
+	const float Radius = bKeeping ? FMath::Max(Beast->LoseSightRadius, Beast->SightRadius) : Beast->SightRadius;
+	const bool bVisibleNow = bPerceivedByEngine && Actor && IsInsideVision(Actor, Radius);
+
+	if (bVisibleNow)
+	{
+		const bool bNewlySpotted = !bKeeping;
 
 		Target = Actor;
 		bTargetVisible = true;
@@ -1010,13 +1162,18 @@ void ABeastAIController::HandleTargetPerceptionUpdated(AActor* Actor, FAIStimulu
 			OnTargetSpotted(Actor);
 		}
 	}
-	else if (Target.Get() == Actor && bTargetVisible)
+	else if (bTargetVisible && Target.IsValid())
 	{
+		AActor* LostActor = Target.Get();
 		bTargetVisible = false;
-		LastKnownTargetLocation = Stimulus.StimulusLocation;
+		LastKnownTargetLocation = LostActor->GetActorLocation();
 		LastSeenTime = GetWorld()->GetTimeSeconds();
 
-		OnTargetLost(Actor);
+		OnTargetLost(LostActor);
+	}
+	else if (bTargetVisible)
+	{
+		bTargetVisible = false;
 	}
 }
 
@@ -1067,21 +1224,27 @@ void ABeastAIController::DrawDebug() const
 
 	// sight radius and field of view
 	const FColor SightColor = bTargetVisible ? FColor::Red : FColor::Yellow;
-	DrawDebugCircle(World, Location, Beast->SightRadius, 48, SightColor, false, -1.0f, 0, 2.0f, FVector::ForwardVector, FVector::RightVector, false);
+	const float HalfHeight = Beast->GetCapsuleComponent() ? Beast->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() : 0.0f;
+	const FVector FloorLocation = Location - FVector(0.0f, 0.0f, HalfHeight - 2.0f);
+	const FVector FlatForward = Forward.GetSafeNormal2D();
+	DrawDebugCircle(World, FloorLocation, Beast->SightRadius, 48, SightColor, false, -1.0f, 0, 2.0f, FVector::ForwardVector, FVector::RightVector, false);
 	if (Beast->VisionHalfAngle < 180.0f)
 	{
-		const FVector Left = Forward.RotateAngleAxis(-Beast->VisionHalfAngle, FVector::UpVector);
-		const FVector Right = Forward.RotateAngleAxis(Beast->VisionHalfAngle, FVector::UpVector);
-		DrawDebugLine(World, Location, Location + Left * Beast->SightRadius, SightColor, false, -1.0f, 0, 2.0f);
-		DrawDebugLine(World, Location, Location + Right * Beast->SightRadius, SightColor, false, -1.0f, 0, 2.0f);
+		const FVector Left = FlatForward.RotateAngleAxis(-Beast->VisionHalfAngle, FVector::UpVector);
+		const FVector Right = FlatForward.RotateAngleAxis(Beast->VisionHalfAngle, FVector::UpVector);
+		DrawDebugLine(World, FloorLocation, FloorLocation + Left * Beast->SightRadius, SightColor, false, -1.0f, 0, 2.0f);
+		DrawDebugLine(World, FloorLocation, FloorLocation + Right * Beast->SightRadius, SightColor, false, -1.0f, 0, 2.0f);
 	}
 
 	// home and wander radius
-	const FVector Home = Beast->GetHomeLocation();
-	DrawDebugSphere(World, Home, 25.0f, 8, FColor::Green, false, -1.0f, 0, 2.0f);
-	if (GetEffectiveIdleMovement() == EBeastIdleMovement::WanderAroundHome)
+	if (CVarBeastsDebugShowHome.GetValueOnGameThread())
 	{
-		DrawDebugCircle(World, Home, Beast->WanderRadius, 48, FColor::Green, false, -1.0f, 0, 2.0f, FVector::ForwardVector, FVector::RightVector, false);
+		const FVector Home = Beast->GetHomeLocation();
+		DrawDebugSphere(World, Home, 25.0f, 8, FColor::Green, false, -1.0f, 0, 2.0f);
+		if (GetEffectiveIdleMovement() == EBeastIdleMovement::WanderAroundHome)
+		{
+			DrawDebugCircle(World, Home, Beast->WanderRadius, 48, FColor::Green, false, -1.0f, 0, 2.0f, FVector::ForwardVector, FVector::RightVector, false);
+		}
 	}
 
 	// current movement goal
@@ -1101,7 +1264,7 @@ void ABeastAIController::DrawDebug() const
 	if (State == EBeastAIState::Chase || State == EBeastAIState::Attack)
 	{
 		const float Reach = Beast->GetCapsuleComponent()->GetScaledCapsuleRadius() + Beast->AttackRange;
-		DrawDebugCircle(World, Location, Reach, 32, FColor::Red, false, -1.0f, 0, 2.0f, FVector::ForwardVector, FVector::RightVector, false);
+		DrawDebugCircle(World, FloorLocation, Reach, 32, FColor::Purple, false, -1.0f, 0, 2.0f, FVector::ForwardVector, FVector::RightVector, false);
 
 		FString Info;
 		const float Now = World->GetTimeSeconds();
@@ -1129,7 +1292,7 @@ void ABeastAIController::DrawDebug() const
 	}
 
 	// last known player position
-	if (Target.IsValid() && !bTargetVisible)
+	if (CVarBeastsDebugShowLastKnown.GetValueOnGameThread() && Target.IsValid() && !bTargetVisible)
 	{
 		DrawDebugSphere(World, LastKnownTargetLocation, 30.0f, 8, FColor::Orange, false, -1.0f, 0, 2.0f);
 	}

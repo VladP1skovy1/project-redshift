@@ -56,6 +56,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Beast AI")
 	void StartChase(AActor* NewTarget, bool bPlayNotice = false);
 
+	void DefendHerd(AActor* Attacker);
+
 protected:
 
 	virtual void OnPossess(APawn* InPawn) override;
@@ -86,6 +88,7 @@ protected:
 
 	// herd (following a leader)
 	bool IsHerdFollower() const;
+	void RaiseHerdAlarm(AActor* Attacker);
 	void UpdateHerdFollow();
 	void PickHerdSpot();
 
@@ -113,6 +116,10 @@ protected:
 
 	void DrawDebug() const;
 
+	void EvaluateSight();
+	bool IsInsideVision(const AActor* Actor, float Radius) const;
+	bool IsWithinVerticalReach(const AActor* Actor) const;
+
 	UPROPERTY(VisibleAnywhere, Category="Beast AI")
 	TObjectPtr<UAIPerceptionComponent> BeastPerception;
 
@@ -126,6 +133,8 @@ protected:
 
 	TWeakObjectPtr<AActor> Target;
 	bool bTargetVisible = false;
+	TWeakObjectPtr<AActor> PerceivedActor;
+	bool bPerceivedByEngine = false;
 	FVector LastKnownTargetLocation = FVector::ZeroVector;
 	float LastSeenTime = -1000.0f;
 

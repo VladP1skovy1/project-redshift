@@ -121,6 +121,13 @@ enum class EBeastAIState : uint8
 	Dead
 };
 
+UENUM(BlueprintType)
+enum class EBeastHerdReaction : uint8
+{
+	Individual,
+	LeaderDefends
+};
+
 /** One-shot animation slots */
 UENUM(BlueprintType)
 enum class EBeastAnimSlot : uint8
