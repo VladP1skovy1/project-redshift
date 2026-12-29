@@ -1,6 +1,7 @@
 #include "ShiftingWorld/Director/ShiftingWorldDirector.h"
 #include "ShiftingWorld/Data/ShiftingTrailDefinition.h"
 #include "ShiftingWorld/Generation/ShiftingTerrainSampler.h"
+#include "Session/PlayerSessionStateSubsystem.h"
 #include "Empty.h"
 
 UShiftingWorldDirector::UShiftingWorldDirector()
@@ -14,6 +15,11 @@ void UShiftingWorldDirector::BeginPlay()
 
 	const int32 StartSeed = bUseRandomInitialSeed ? FMath::Rand() : FixedInitialSeed;
 	InitializeSeed(StartSeed);
+
+	if (const UPlayerSessionStateSubsystem* SessionSubsystem = UPlayerSessionStateSubsystem::Get(this))
+	{
+		SessionSubsystem->SyncCompletedTrailsToSet(CompletedTrailIds);
+	}
 }
 
 void UShiftingWorldDirector::InitializeSeed(int32 Seed)
@@ -380,6 +386,11 @@ bool UShiftingWorldDirector::HandlePlayerInteractedWithActor(AActor* TargetActor
 
 	const FName CompletedId = ActiveTrailLayout.Definition->GetEffectiveTrailId();
 	CompletedTrailIds.Add(CompletedId);
+
+	if (UPlayerSessionStateSubsystem* SessionSubsystem = UPlayerSessionStateSubsystem::Get(this))
+	{
+		SessionSubsystem->MarkTrailCompleted(CompletedId);
+	}
 
 	UE_LOG(LogEmpty, Log, TEXT("Completed shifting trail '%s' - it will not appear again."), *CompletedId.ToString());
 
