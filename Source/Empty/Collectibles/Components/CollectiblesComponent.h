@@ -75,4 +75,7 @@ public:
 	/** Clears all collected entries and broadcasts OnCollectiblesReset. */
 	UFUNCTION(BlueprintCallable, Category = "Collectibles")
 	void ClearAll();
+
+	/** Replaces collected entries from a saved session snapshot (preserving order and uniqueness) and broadcasts OnCollectiblesReset. */
+	void RestoreCollectedSnapshot(const TArray<TObjectPtr<const UCollectibleDefinition>>& SavedEntries);
 };

@@ -76,3 +76,18 @@ void UCollectiblesComponent::ClearAll()
 	CollectedEntries.Reset();
 	OnCollectiblesReset.Broadcast();
 }
+
+void UCollectiblesComponent::RestoreCollectedSnapshot(const TArray<TObjectPtr<const UCollectibleDefinition>>& SavedEntries)
+{
+	CollectedEntries.Reset(SavedEntries.Num());
+
+	for (const TObjectPtr<const UCollectibleDefinition>& Entry : SavedEntries)
+	{
+		if (Entry && !HasCollected(Entry.Get()))
+		{
+			CollectedEntries.Add(Entry);
+		}
+	}
+
+	OnCollectiblesReset.Broadcast();
+}

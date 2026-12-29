@@ -130,6 +130,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Inventory")
 	void ClearAllSlots();
 
+	/** Replaces all slots from a saved session snapshot (discarding InitialItems) and broadcasts OnInventoryReset. */
+	void RestoreSlotsSnapshot(const TArray<FInventorySlot>& SavedSlots, int32 SavedCapacity = 0);
+
 	// -------------------------------------------------------------------------
 	// Cross-Inventory & Intra-Inventory Operations
 	// -------------------------------------------------------------------------

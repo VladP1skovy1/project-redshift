@@ -14,6 +14,7 @@ class UPawnNoiseEmitterComponent;
 class UAnimInstance;
 class UItemDefinition;
 class UInventoryComponent;
+struct FShooterCharacterSnapshot;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FBulletCountUpdatedDelegate, int32, MagazineSize, int32, Bullets);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FDamagedDelegate, float, LifePercent);
@@ -260,6 +261,13 @@ protected:
 	/** Set up input action bindings */
 	virtual void SetupPlayerInputComponent(UInputComponent* InputComponent) override;
 
+	/** Wait until AShooterCharacter::BeginPlay finishes before restoring session state */
+	virtual bool IsReadyForSessionRestore() const override { return bShooterBeginPlayCompleted; }
+
+private:
+
+	bool bShooterBeginPlayCompleted = false;
+
 public:
 
 	/** Handle incoming damage */
@@ -433,6 +441,16 @@ public:
 
 	/** Returns the currently equipped weapon (may be null) */
 	AShooterWeapon* GetCurrentWeapon() const { return CurrentWeapon; }
+
+	/** Returns current HP as a 0..1 fraction of MaxHP */
+	UFUNCTION(BlueprintPure, Category="Health")
+	float GetHealthPercent() const { return MaxHP > 0.0f ? FMath::Clamp(CurrentHP / MaxHP, 0.0f, 1.0f) : 0.0f; }
+
+	/** Captures HP, weapon ammo, and equipped weapon state for session-level persistence */
+	FShooterCharacterSnapshot CaptureShooterSnapshot() const;
+
+	/** Restores HP, weapon ammo, and equipped weapon state from a saved session snapshot */
+	void RestoreShooterSnapshot(const FShooterCharacterSnapshot& InSnapshot);
 
 	/** Returns true if the character is dead */
 	bool IsDead() const;

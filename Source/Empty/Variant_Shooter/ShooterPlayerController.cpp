@@ -65,8 +65,16 @@ void AShooterPlayerController::OnPossess(APawn* InPawn)
 		ShooterCharacter->OnDamaged.AddDynamic(this, &AShooterPlayerController::OnPawnDamaged);
 		ShooterCharacter->OnAimDownSightsChanged.AddDynamic(this, &AShooterPlayerController::OnPawnAimDownSightsChanged);
 
-		// force update the life bar
-		ShooterCharacter->OnDamaged.Broadcast(1.0f);
+		// force update the life bar and bullet counter (reflecting any restored session state)
+		ShooterCharacter->OnDamaged.Broadcast(ShooterCharacter->GetHealthPercent());
+		if (const AShooterWeapon* EquippedWeapon = ShooterCharacter->GetCurrentWeapon())
+		{
+			ShooterCharacter->OnBulletCountUpdated.Broadcast(EquippedWeapon->GetMagazineSize(), EquippedWeapon->GetBulletCount());
+		}
+		else
+		{
+			ShooterCharacter->OnBulletCountUpdated.Broadcast(0, 0);
+		}
 	}
 }
 

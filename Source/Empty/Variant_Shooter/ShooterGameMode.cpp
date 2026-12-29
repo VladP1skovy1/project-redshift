@@ -7,6 +7,7 @@
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/PlayerStart.h"
+#include "Session/PlayerSessionStateSubsystem.h"
 #include "ShooterPlayerController.h"
 
 void AShooterGameMode::BeginPlay()
@@ -32,6 +33,15 @@ void AShooterGameMode::BeginPlay()
 
 AActor* AShooterGameMode::ChoosePlayerStart_Implementation(AController* Player)
 {
+	// Respect pending tagged PlayerStart overrides from level-portal travel first.
+	if (UPlayerSessionStateSubsystem* SessionSubsystem = UPlayerSessionStateSubsystem::Get(this))
+	{
+		if (AActor* TaggedStart = SessionSubsystem->FindPendingTaggedPlayerStart(GetWorld(), true))
+		{
+			return TaggedStart;
+		}
+	}
+
 	// build the current player tag
 	FName PlayerTag = FName(*FString::Printf(TEXT("Player%d"), CurrentPlayerStartAssignment));
 

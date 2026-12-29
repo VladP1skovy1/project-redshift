@@ -114,8 +114,25 @@ protected:
 
 protected:
 
+	/** Gameplay initialization */
+	virtual void BeginPlay() override;
+
+	/** Called when possessed by a controller (handles session restore for GameMode-spawned players) */
+	virtual void PossessedBy(AController* NewController) override;
+
+	/** Returns true once this character class and all subclasses have finished BeginPlay initialization */
+	virtual bool IsReadyForSessionRestore() const { return bCharacterBeginPlayCompleted; }
+
+	/** Restores saved session state once this player-controlled character finishes initialization */
+	void TryRestoreSessionState();
+
 	/** Set up input action bindings */
 	virtual void SetupPlayerInputComponent(UInputComponent* InputComponent) override;
+
+private:
+
+	bool bCharacterBeginPlayCompleted = false;
+	bool bHasAttemptedSessionRestore = false;
 	
 
 public:

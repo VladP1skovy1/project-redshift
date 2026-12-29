@@ -254,6 +254,23 @@ void UInventoryComponent::ClearAllSlots()
 	OnInventoryReset.Broadcast();
 }
 
+void UInventoryComponent::RestoreSlotsSnapshot(const TArray<FInventorySlot>& SavedSlots, int32 SavedCapacity)
+{
+	const int32 TargetCapacity = FMath::Max(1, FMath::Max(Capacity, FMath::Max(SavedCapacity, SavedSlots.Num())));
+	Capacity = TargetCapacity;
+
+	Slots.Reset(TargetCapacity);
+	Slots.SetNum(TargetCapacity);
+
+	const int32 CopyCount = FMath::Min(SavedSlots.Num(), TargetCapacity);
+	for (int32 SlotIdx = 0; SlotIdx < CopyCount; ++SlotIdx)
+	{
+		Slots[SlotIdx] = SavedSlots[SlotIdx];
+	}
+
+	OnInventoryReset.Broadcast();
+}
+
 bool UInventoryComponent::TransferSlot(
 	UInventoryComponent* Source,
 	int32 SourceIndex,

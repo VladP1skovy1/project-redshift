@@ -16,6 +16,10 @@ class AEmptyGameMode : public AGameModeBase
 
 public:
 	AEmptyGameMode();
+
+protected:
+	/** Respects pending tagged PlayerStart overrides from UPlayerSessionStateSubsystem before default selection. */
+	virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
 };
 
 

@@ -12,6 +12,7 @@
 #include "Interaction/InteractionComponent.h"
 #include "Inventory/Components/InventoryComponent.h"
 #include "Inventory/World/WorldItemActor.h"
+#include "Session/PlayerSessionStateSubsystem.h"
 #include "Empty.h"
 
 AEmptyCharacter::AEmptyCharacter()
@@ -56,6 +57,50 @@ AEmptyCharacter::AEmptyCharacter()
 	CollectiblesComponent = CreateDefaultSubobject<UCollectiblesComponent>(TEXT("CollectiblesComponent"));
 
 	WorldItemActorClass = AWorldItemActor::StaticClass();
+}
+
+void AEmptyCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+
+	bCharacterBeginPlayCompleted = true;
+	if (IsReadyForSessionRestore() && IsPlayerControlled())
+	{
+		TryRestoreSessionState();
+	}
+}
+
+void AEmptyCharacter::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+
+	if (IsReadyForSessionRestore() && IsPlayerControlled())
+	{
+		TryRestoreSessionState();
+	}
+}
+
+void AEmptyCharacter::TryRestoreSessionState()
+{
+	if (bHasAttemptedSessionRestore || !IsPlayerControlled())
+	{
+		return;
+	}
+
+	bHasAttemptedSessionRestore = true;
+
+	if (UPlayerSessionStateSubsystem* SessionSubsystem = UPlayerSessionStateSubsystem::Get(this))
+	{
+		if (SessionSubsystem->HasPendingPlayerRestore())
+		{
+			SessionSubsystem->RestoreStateToActor(this, true);
+		}
+
+		if (SessionSubsystem->HasPendingSpawnOverride())
+		{
+			SessionSubsystem->ApplyPendingSpawnOverrideToActor(this, true);
+		}
+	}
 }
 
 void AEmptyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)

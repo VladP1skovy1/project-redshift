@@ -486,3 +486,12 @@ const TSubclassOf<UAnimInstance>& AShooterWeapon::GetThirdPersonAnimInstanceClas
 {
 	return ThirdPersonAnimInstanceClass;
 }
+
+void AShooterWeapon::SetAmmoState(int32 InCurrentBullets, int32 InReserveAmmo)
+{
+	CurrentBullets = FMath::Clamp(InCurrentBullets, 0, FMath::Max(0, MagazineSize));
+	if (!bInfiniteReserveAmmo && InReserveAmmo >= 0)
+	{
+		ReserveAmmo = FMath::Clamp(InReserveAmmo, 0, FMath::Max(0, MaxReserveAmmo));
+	}
+}

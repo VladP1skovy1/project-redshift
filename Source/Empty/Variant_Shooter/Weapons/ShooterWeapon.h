@@ -382,6 +382,9 @@ public:
 	UFUNCTION(BlueprintPure, Category="Weapon")
 	int32 GetReserveAmmo() const { return bInfiniteReserveAmmo ? -1 : ReserveAmmo; }
 
+	/** Restores magazine and reserve ammo counts (used by session state persistence across level loads). */
+	void SetAmmoState(int32 InCurrentBullets, int32 InReserveAmmo);
+
 	/** Returns true while reloading */
 	UFUNCTION(BlueprintPure, Category="Weapon")
 	bool IsReloading() const { return bIsReloading; }

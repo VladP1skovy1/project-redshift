@@ -23,6 +23,7 @@
 #include "EmptyPlayerController.h"
 #include "ShooterPlayerController.h"
 #include "Inventory/Components/InventoryComponent.h"
+#include "Session/SessionStateTypes.h"
 #include "ShooterWeaponItemDefinition.h"
 
 // type "Shooter.ADSDebug 1" in the console to see aim down sights debug info
@@ -103,7 +104,13 @@ void AShooterCharacter::BeginPlay()
 		FOnBoneTransformsFinalizedMultiCast::FDelegate::CreateUObject(this, &AShooterCharacter::OnArmsBoneTransformsFinalized));
 
 	// update the HUD
-	OnDamaged.Broadcast(1.0f);
+	OnDamaged.Broadcast(GetHealthPercent());
+
+	bShooterBeginPlayCompleted = true;
+	if (IsPlayerControlled())
+	{
+		TryRestoreSessionState();
+	}
 }
 
 void AShooterCharacter::EndPlay(EEndPlayReason::Type EndPlayReason)
@@ -1225,4 +1232,117 @@ bool AShooterCharacter::IsDead() const
 void AShooterCharacter::SetTeam(uint8 Team)
 {
 	TeamByte = Team;
+}
+
+FShooterCharacterSnapshot AShooterCharacter::CaptureShooterSnapshot() const
+{
+	FShooterCharacterSnapshot Snapshot;
+	Snapshot.bIsValid = true;
+	Snapshot.CurrentHP = CurrentHP;
+
+	for (const AShooterWeapon* Weapon : OwnedWeapons)
+	{
+		if (!IsValid(Weapon))
+		{
+			continue;
+		}
+
+		FWeaponAmmoSnapshot AmmoState;
+		AmmoState.InventoryDefinition = Weapon->GetInventoryDefinition();
+		AmmoState.WeaponClass = Weapon->GetClass();
+		AmmoState.CurrentBullets = Weapon->GetBulletCount();
+		AmmoState.ReserveAmmo = Weapon->GetReserveAmmo();
+		Snapshot.WeaponAmmoStates.Add(AmmoState);
+	}
+
+	if (IsValid(CurrentWeapon))
+	{
+		Snapshot.EquippedWeaponDefinition = CurrentWeapon->GetInventoryDefinition();
+		Snapshot.EquippedWeaponClass = CurrentWeapon->GetClass();
+		Snapshot.bWasHolstered = false;
+	}
+	else
+	{
+		Snapshot.bWasHolstered = (OwnedWeapons.Num() > 0);
+	}
+
+	return Snapshot;
+}
+
+void AShooterCharacter::RestoreShooterSnapshot(const FShooterCharacterSnapshot& InSnapshot)
+{
+	if (!InSnapshot.bIsValid)
+	{
+		return;
+	}
+
+	// Restore hit points (keep at least 1 HP so the character never spawns dead in a new level).
+	CurrentHP = (InSnapshot.CurrentHP > 0.0f)
+		? FMath::Clamp(InSnapshot.CurrentHP, 1.0f, MaxHP)
+		: MaxHP;
+	OnDamaged.Broadcast(GetHealthPercent());
+
+	// Ensure owned weapons reflect the restored inventory before applying ammo/equipment state.
+	SyncWeaponsWithInventory();
+
+	for (AShooterWeapon* Weapon : OwnedWeapons)
+	{
+		if (!IsValid(Weapon))
+		{
+			continue;
+		}
+
+		const UItemDefinition* WeaponItemDef = Weapon->GetInventoryDefinition();
+		const FWeaponAmmoSnapshot* MatchedAmmo = nullptr;
+
+		for (const FWeaponAmmoSnapshot& SavedAmmo : InSnapshot.WeaponAmmoStates)
+		{
+			if (WeaponItemDef && SavedAmmo.InventoryDefinition == WeaponItemDef)
+			{
+				MatchedAmmo = &SavedAmmo;
+				break;
+			}
+			if (!WeaponItemDef && !SavedAmmo.InventoryDefinition && SavedAmmo.WeaponClass == Weapon->GetClass())
+			{
+				MatchedAmmo = &SavedAmmo;
+				break;
+			}
+		}
+
+		if (MatchedAmmo)
+		{
+			Weapon->SetAmmoState(MatchedAmmo->CurrentBullets, MatchedAmmo->ReserveAmmo);
+		}
+	}
+
+	if (InSnapshot.bWasHolstered)
+	{
+		HolsterWeapon();
+	}
+	else
+	{
+		AShooterWeapon* TargetWeapon = nullptr;
+		if (InSnapshot.EquippedWeaponDefinition)
+		{
+			TargetWeapon = FindWeaponForItem(InSnapshot.EquippedWeaponDefinition);
+		}
+		if (!TargetWeapon && InSnapshot.EquippedWeaponClass)
+		{
+			TargetWeapon = FindWeaponOfType(InSnapshot.EquippedWeaponClass);
+		}
+
+		if (TargetWeapon && TargetWeapon != CurrentWeapon)
+		{
+			EquipWeapon(TargetWeapon);
+		}
+	}
+
+	if (IsValid(CurrentWeapon))
+	{
+		OnBulletCountUpdated.Broadcast(CurrentWeapon->GetMagazineSize(), CurrentWeapon->GetBulletCount());
+	}
+	else
+	{
+		OnBulletCountUpdated.Broadcast(0, 0);
+	}
 }
