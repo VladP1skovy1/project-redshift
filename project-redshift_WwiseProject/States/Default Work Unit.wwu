@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{BA4236A2-4D02-41EB-A823-3E94CC546AA2}" SchemaVersion="133">
 	<States>
-		<WorkUnit Name="Default Work Unit" ID="{BA4236A2-4D02-41EB-A823-3E94CC546AA2}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{BA4236A2-4D02-41EB-A823-3E94CC546AA2}" PersistMode="Standalone">
+			<ChildrenList>
+				<StateGroup Name="LocationState" ID="{F99380FE-9980-486A-80B3-9421AAF27327}">
+					<ChildrenList>
+						<State Name="None" ID="{7873EA7B-C724-4492-838D-27D5FFFE206C}"/>
+						<State Name="Cave" ID="{6DE51262-DFC3-4D64-96F1-D7B332690795}"/>
+						<State Name="Beach" ID="{106B64FF-0E8C-4FBC-BD8C-49D4A78751A3}"/>
+						<State Name="Forest" ID="{BBA1C47C-DC5A-491C-BA3B-89E5801BC853}"/>
+					</ChildrenList>
+				</StateGroup>
+			</ChildrenList>
+		</WorkUnit>
 	</States>
 </WwiseDocument>

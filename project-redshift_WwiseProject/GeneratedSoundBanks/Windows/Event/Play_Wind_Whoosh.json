@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{BD76D6B1-154E-478F-97FD-86AB0FF55E04}",
     "Language": "SFX",
-    "Hash": "{BE59B8EB-D5BE-DEB1-C45B-2904463C4B45}",
+    "Hash": "{5EF504CB-7375-2CA0-C905-A494451ACFDB}",
     "ObjectPath": "Play_Wind_Whoosh",
     "ShortName": "Play_Wind_Whoosh",
     "Path": "Event/Play_Wind_Whoosh.bnk",
@@ -43,6 +43,6 @@
     ]
    }
   ],
-  "FileHash": "{30722589-6CA8-A638-A057-218DE101D836}"
+  "FileHash": "{5A299410-BD69-B7A4-CD11-5B123BEE3CEB}"
  }
 }

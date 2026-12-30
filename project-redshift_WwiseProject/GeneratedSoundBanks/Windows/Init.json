@@ -10,11 +10,21 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{CDE9AC3D-2B42-1217-02C1-D64576EB9AF6}",
+    "Hash": "{DA7A1C4C-CD08-3B7E-0765-24AFC48311C7}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
     "Plugins": {
+     "ShareSets": [
+      {
+       "Id": "602546716",
+       "Name": "Room_Large",
+       "ObjectPath": "\\Effects\\Factory Effects\\RoomVerb\\Rooms\\Room_Large",
+       "GUID": "{AD8EFAFC-7121-4D5F-BE4D-B13FBD6CEBAE}",
+       "LibName": "Wwise RoomVerb",
+       "LibId": "7733251"
+      }
+     ],
      "AudioDevices": [
       {
        "Id": "2317455096",
@@ -40,6 +50,61 @@
       "Name": "Main Audio Bus",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus",
       "GUID": "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}"
+     },
+     {
+      "Id": "3545700988",
+      "Name": "Reverbs",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb\\Reverbs",
+      "GUID": "{0467B8FA-221B-41EB-B4CB-E8C79F9FF0F0}"
+     }
+    ],
+    "AuxBusses": [
+     {
+      "Id": "4122393694",
+      "Name": "Cave",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb\\Reverbs\\Cave",
+      "GUID": "{0806F0BC-7978-45F7-A580-B7F4CC176AC8}",
+      "PluginRefs": {
+       "ShareSets": [
+        {
+         "Id": "602546716"
+        }
+       ]
+      }
+     }
+    ],
+    "StateGroups": [
+     {
+      "Id": "2137852303",
+      "Name": "LocationState",
+      "ObjectPath": "\\States\\Default Work Unit\\LocationState",
+      "GUID": "{F99380FE-9980-486A-80B3-9421AAF27327}",
+      "States": [
+       {
+        "Id": "491961918",
+        "Name": "Forest",
+        "ObjectPath": "\\States\\Default Work Unit\\LocationState\\Forest",
+        "GUID": "{BBA1C47C-DC5A-491C-BA3B-89E5801BC853}"
+       },
+       {
+        "Id": "748895195",
+        "Name": "None",
+        "ObjectPath": "\\States\\Default Work Unit\\LocationState\\None",
+        "GUID": "{7873EA7B-C724-4492-838D-27D5FFFE206C}"
+       },
+       {
+        "Id": "4075332698",
+        "Name": "Beach",
+        "ObjectPath": "\\States\\Default Work Unit\\LocationState\\Beach",
+        "GUID": "{106B64FF-0E8C-4FBC-BD8C-49D4A78751A3}"
+       },
+       {
+        "Id": "4122393694",
+        "Name": "Cave",
+        "ObjectPath": "\\States\\Default Work Unit\\LocationState\\Cave",
+        "GUID": "{6DE51262-DFC3-4D64-96F1-D7B332690795}"
+       }
+      ]
      }
     ],
     "SwitchGroups": [
@@ -96,6 +161,6 @@
     ]
    }
   ],
-  "FileHash": "{68D1DE8A-CB9B-600C-1A14-D1008BF24068}"
+  "FileHash": "{DB934E87-1D48-ED4F-AC9A-BD367E50672A}"
  }
 }

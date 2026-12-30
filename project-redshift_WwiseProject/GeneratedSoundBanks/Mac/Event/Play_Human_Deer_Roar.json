@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{656D9654-2552-41BA-B3B9-7CDF7C8A9AD2}",
     "Language": "SFX",
-    "Hash": "{ADFAFD29-DCEA-B54D-89E1-358E43CB39E5}",
+    "Hash": "{D5B21AD3-E6FE-62A3-AA5A-3939CD641827}",
     "ObjectPath": "Play_Human_Deer_Roar",
     "ShortName": "Play_Human_Deer_Roar",
     "Path": "Event/Play_Human_Deer_Roar.bnk",
@@ -55,6 +55,6 @@
     ]
    }
   ],
-  "FileHash": "{53D6CECC-E0BF-E123-9600-D0869791475E}"
+  "FileHash": "{113AD8D4-D7B7-9DBF-02A7-8868E57EDCC7}"
  }
 }

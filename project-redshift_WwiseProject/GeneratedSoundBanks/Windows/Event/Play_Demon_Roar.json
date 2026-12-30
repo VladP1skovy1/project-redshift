@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{51777D02-FE52-4F18-8ABF-D90008F288F5}",
     "Language": "SFX",
-    "Hash": "{7E304D69-0E93-2BFD-2A89-485C44504B0D}",
+    "Hash": "{15AECAF2-EE6B-A836-6C45-1412D08A9DB6}",
     "ObjectPath": "Play_Demon_Roar",
     "ShortName": "Play_Demon_Roar",
     "Path": "Event/Play_Demon_Roar.bnk",
@@ -91,6 +91,6 @@
     ]
    }
   ],
-  "FileHash": "{58DFDD03-5FBC-92BB-3767-0810FB8DF486}"
+  "FileHash": "{7B115F9C-FD13-520E-7F77-A71B7A80BD0D}"
  }
 }

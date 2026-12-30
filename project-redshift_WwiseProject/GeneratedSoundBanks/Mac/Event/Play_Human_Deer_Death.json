@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{2CDA9BE0-2FB9-4F7C-A644-5AE2656E9904}",
     "Language": "SFX",
-    "Hash": "{FB92C5F4-A531-22EB-53CB-4FF6EA24A3DA}",
+    "Hash": "{EAFADC7F-6325-62E0-9333-B69162DD7994}",
     "ObjectPath": "Play_Human_Deer_Death",
     "ShortName": "Play_Human_Deer_Death",
     "Path": "Event/Play_Human_Deer_Death.bnk",
@@ -43,6 +43,6 @@
     ]
    }
   ],
-  "FileHash": "{CBD22506-3579-15A4-5BB9-DCA6319ABDDD}"
+  "FileHash": "{867C8D24-9B0F-9E8E-1AEA-E7CCCCC0B913}"
  }
 }
