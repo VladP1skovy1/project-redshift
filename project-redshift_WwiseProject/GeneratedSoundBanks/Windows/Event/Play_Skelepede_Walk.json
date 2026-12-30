@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{8566C05B-62F0-4B43-AAEE-6E556A294381}",
     "Language": "SFX",
-    "Hash": "{88371C80-040C-E9FC-915B-CB213FEFBE2F}",
+    "Hash": "{D807E323-D2D8-789B-1F0C-BAF432777429}",
     "ObjectPath": "Play_Skelepede_Walk",
     "ShortName": "Play_Skelepede_Walk",
     "Path": "Event/Play_Skelepede_Walk.bnk",
@@ -41,6 +41,6 @@
     ]
    }
   ],
-  "FileHash": "{413615B3-02EA-8092-2247-374EBE0EB424}"
+  "FileHash": "{B9BAEDA8-B3A5-5CE7-AB53-953D43A8799A}"
  }
 }

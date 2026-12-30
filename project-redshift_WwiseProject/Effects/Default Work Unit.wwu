@@ -8,6 +8,7 @@
 						<Property Name="TimeStretch" Type="Real32" Value="89"/>
 					</PropertyList>
 				</Effect>
+				<Effect Name="New_RoomVerb" ID="{E8DC92E2-927F-46B7-B9AF-E962918D5B10}" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3"/>
 			</ChildrenList>
 		</WorkUnit>
 	</Effects>

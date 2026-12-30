@@ -1,5 +1,21 @@
+State Group	ID	Name			Wwise Object Path	Notes
+	2137852303	LocationState			\Default Work Unit\LocationState	
+
+State	ID	Name	State Group			Notes
+	491961918	Forest	LocationState			
+	748895195	None	LocationState			
+	4075332698	Beach	LocationState			
+	4122393694	Cave	LocationState			
+
 Audio Bus	ID	Name			Wwise Object Path	Notes
 	2246998526	Main Audio Bus			\Default Work Unit\Main Audio Bus	
+	3545700988	Reverbs			\Default Work Unit\Main Audio Bus\Reverb\Reverbs	
+
+Auxiliary Bus	ID	Name			Wwise Object Path	Notes
+	4122393694	Cave			\Default Work Unit\Main Audio Bus\Reverb\Reverbs\Cave	
+
+Effect plug-ins	ID	Name	Type				Notes
+	602546716	Room_Large	Wwise RoomVerb			
 
 Audio Devices	ID	Name	Type				Notes
 	2317455096	No_Output	No Output			

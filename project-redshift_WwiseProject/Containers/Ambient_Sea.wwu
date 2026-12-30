@@ -156,6 +156,9 @@
 					</ChildrenList>
 				</PropertyContainer>
 				<PropertyContainer Name="Wind_Whoosh" ID="{C8CC941E-E973-43F2-A678-A9BB10E97113}" ShortID="585086769">
+					<PropertyList>
+						<Property Name="UseGameAuxSends" Type="bool" Value="True"/>
+					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{5F19B62F-FDE2-4273-B8E5-BDE18E1DD198}"/>

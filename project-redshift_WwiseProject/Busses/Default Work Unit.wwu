@@ -9,6 +9,29 @@
 							<ObjectRef Name="System" ID="{EE9A953F-2FC1-4880-9D5B-586E59AA99C7}" WorkUnitID="{2A508335-2D8F-4068-9EEF-EC1666FC8C3D}"/>
 						</Reference>
 					</ReferenceList>
+					<ChildrenList>
+						<Folder Name="Reverb" ID="{19E3D05A-6877-4F0C-A6B3-04B2C5B06D85}" ShortID="1015208487">
+							<ChildrenList>
+								<Bus Name="Reverbs" ID="{0467B8FA-221B-41EB-B4CB-E8C79F9FF0F0}">
+									<ChildrenList>
+										<AuxBus Name="Cave" ID="{0806F0BC-7978-45F7-A580-B7F4CC176AC8}">
+											<ObjectLists>
+												<ObjectList Name="Effects">
+													<EffectSlot Name="" ID="{D5D4069A-2C72-4D3E-B592-7B9A35D9849A}" ShortID="385130566">
+														<ReferenceList>
+															<Reference Name="Effect" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
+																<ObjectRef Name="Room_Large" ID="{AD8EFAFC-7121-4D5F-BE4D-B13FBD6CEBAE}" WorkUnitID="{E8613F7D-BAD3-45CD-A3ED-505576F31277}"/>
+															</Reference>
+														</ReferenceList>
+													</EffectSlot>
+												</ObjectList>
+											</ObjectLists>
+										</AuxBus>
+									</ChildrenList>
+								</Bus>
+							</ChildrenList>
+						</Folder>
+					</ChildrenList>
 				</Bus>
 			</ChildrenList>
 		</WorkUnit>

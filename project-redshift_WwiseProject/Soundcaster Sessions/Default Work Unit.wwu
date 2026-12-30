@@ -10,6 +10,10 @@
 							<Position X="0" Y="0"/>
 						</Module>
 						<Module>
+							<ObjectRef Name="Cave" ID="{0806F0BC-7978-45F7-A580-B7F4CC176AC8}" WorkUnitID="{BEA58F50-D5BC-4A8E-8B3E-C94A638E8BE6}"/>
+							<Position X="0" Y="1"/>
+						</Module>
+						<Module>
 							<ObjectRef Name="Play_sea_noize" ID="{06FB3692-E642-4FC1-AECE-7C90803118F7}" WorkUnitID="{A8ACFB17-0E28-44C6-8B51-47595FDB2C36}"/>
 							<Position X="1" Y="0"/>
 						</Module>

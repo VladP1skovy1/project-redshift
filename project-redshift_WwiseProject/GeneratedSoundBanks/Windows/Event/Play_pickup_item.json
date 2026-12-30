@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{FA05D6C1-AC38-42F3-8D2F-9DFBD6FC94F2}",
     "Language": "SFX",
-    "Hash": "{2E74235D-AAC4-3CB3-8F7A-172C50F8D1C3}",
+    "Hash": "{F52EDCAB-0D50-BBCA-3283-D29D15E38D8C}",
     "ObjectPath": "Play_pickup_item",
     "ShortName": "Play_pickup_item",
     "Path": "Event/Play_pickup_item.bnk",
@@ -43,6 +43,6 @@
     ]
    }
   ],
-  "FileHash": "{8B8CA99F-3221-721C-653B-FA33C5C191DC}"
+  "FileHash": "{E0FB1FAE-96ED-F371-F23A-B2E106B38364}"
  }
 }

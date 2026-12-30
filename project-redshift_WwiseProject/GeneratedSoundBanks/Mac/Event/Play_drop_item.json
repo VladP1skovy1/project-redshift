@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{92E8D722-4AA3-4A03-BA60-623E7F549A0A}",
     "Language": "SFX",
-    "Hash": "{3CFFFBCB-F9A8-D307-63C8-3211483DBC06}",
+    "Hash": "{531C5351-FDF6-C6B0-CB98-14ABD1D28DE5}",
     "ObjectPath": "Play_drop_item",
     "ShortName": "Play_drop_item",
     "Path": "Event/Play_drop_item.bnk",
@@ -43,6 +43,6 @@
     ]
    }
   ],
-  "FileHash": "{B9CE05E3-7A6C-7445-121C-06F49DEB6C65}"
+  "FileHash": "{E6589868-C4B4-D7DD-11D6-55149E4F6210}"
  }
 }

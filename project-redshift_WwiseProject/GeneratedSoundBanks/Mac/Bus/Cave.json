@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "4122393694",
+    "Type": "Bus",
+    "GUID": "{0806F0BC-7978-45F7-A580-B7F4CC176AC8}",
+    "Language": "SFX",
+    "Hash": "{F21F8FAC-DC30-D158-FA52-EB7562CBE743}",
+    "ObjectPath": "Cave",
+    "ShortName": "Cave",
+    "Path": "Bus/Cave.bnk",
+    "Plugins": {
+     "ShareSets": [
+      {
+       "Id": "602546716",
+       "Name": "Room_Large",
+       "ObjectPath": "\\Effects\\Factory Effects\\RoomVerb\\Rooms\\Room_Large",
+       "GUID": "{AD8EFAFC-7121-4D5F-BE4D-B13FBD6CEBAE}",
+       "LibName": "Wwise RoomVerb",
+       "LibId": "7733251"
+      }
+     ]
+    },
+    "AuxBusses": [
+     {
+      "Id": "4122393694",
+      "Name": "Cave",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb\\Reverbs\\Cave",
+      "GUID": "{0806F0BC-7978-45F7-A580-B7F4CC176AC8}",
+      "PluginRefs": {
+       "ShareSets": [
+        {
+         "Id": "602546716"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "FileHash": "{393F04CA-3B8D-FFE4-F944-E3F6C34FA5F4}"
+ }
+}

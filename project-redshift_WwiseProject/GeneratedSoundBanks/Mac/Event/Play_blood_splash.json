@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{598CED95-D05A-4682-80AD-B439D64F3710}",
     "Language": "SFX",
-    "Hash": "{6E9A9EFE-4FA5-BDF9-B063-03FBA2932874}",
+    "Hash": "{8ECBF989-B7C5-AA77-0A6C-AA694BDCE357}",
     "ObjectPath": "Play_blood_splash",
     "ShortName": "Play_blood_splash",
     "Path": "Event/Play_blood_splash.bnk",
@@ -43,6 +43,6 @@
     ]
    }
   ],
-  "FileHash": "{62C1FFA7-A273-A6F8-FF30-1166EAB6E2D9}"
+  "FileHash": "{A42F9999-6EDB-7180-3266-1963820C3D4F}"
  }
 }
